@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "activeThemeKey": "大肥鱼·深海工坊",
   "themes": {
     "原版黑色": {
@@ -224,7 +224,31 @@
           "--dsw-radius-md": "8px",
           "--dsw-radius-lg": "12px",
           "--dsw-radius-xl": "16px",
-          "--dsw-radius-panel": "20px"
+          "--dsw-radius-panel": "20px",
+          "--dsw-alias-card-fill": {
+            "light": "#f0eee6",
+            "dark": "#30302e"
+          },
+          "--dsw-alias-card-fill-hover": {
+            "light": "#e5e2d8",
+            "dark": "#3a3a37"
+          },
+          "--dsw-alias-card-tile-fill": {
+            "light": "rgba(31, 30, 29, 0.05)",
+            "dark": "rgba(250, 249, 245, 0.06)"
+          },
+          "--dsw-alias-hovercard-bg": {
+            "light": "#f0eee6",
+            "dark": "#30302e"
+          },
+          "--dsw-alias-appearance-selected-fill": {
+            "light": "#e5e2d8",
+            "dark": "#3a3a37"
+          },
+          "--dsw-alias-appearance-selected-border": {
+            "light": "#b4b2a7",
+            "dark": "#73726c"
+          }
         },
         "backdrop": {
           "fit": "cover",
@@ -424,6 +448,30 @@
           "--dsw-specific-sidebar-wash-bottom-clear": {
             "light": "rgba(242, 247, 255, 0)",
             "dark": "rgba(7, 19, 34, 0)"
+          },
+          "--dsw-alias-card-fill": {
+            "light": "#ecf5ff",
+            "dark": "#122b45"
+          },
+          "--dsw-alias-card-fill-hover": {
+            "light": "#e1edf9",
+            "dark": "#193a59"
+          },
+          "--dsw-alias-card-tile-fill": {
+            "light": "rgba(30, 67, 107, 0.08)",
+            "dark": "rgba(127, 197, 255, 0.12)"
+          },
+          "--dsw-alias-hovercard-bg": {
+            "light": "#f4f9ff",
+            "dark": "#0d2136"
+          },
+          "--dsw-alias-appearance-selected-fill": {
+            "light": "#dcecff",
+            "dark": "rgba(61, 141, 205, 0.22)"
+          },
+          "--dsw-alias-appearance-selected-border": {
+            "light": "#b58f4b",
+            "dark": "#c9a45c"
           }
         },
         "backdrop": {
@@ -487,6 +535,27 @@
         "position": "center",
         "autoLength": false,
         "length": 157
+      },
+      "composerBorderColor": "#f8e45c",
+      "composerBorderOpacity": 58,
+      "uiColors": {
+        "settingsNavActiveBg": "",
+        "settingsNavActiveText": "",
+        "settingsNavIdleText": "",
+        "settingsNavHoverBg": "",
+        "settingsCardBg": "",
+        "settingsCardBorder": "",
+        "settingsInputBg": "",
+        "settingsInputBorder": "",
+        "settingsTextPrimary": "",
+        "settingsTextSecondary": "",
+        "settingsTextMuted": "",
+        "changedFilesFill": "",
+        "changedFilesBorder": "",
+        "composerPlusBg": "",
+        "composerPlusIcon": "",
+        "selectedOptionBg": "",
+        "selectedOptionBorder": ""
       }
     },
     "原版黑色": {
@@ -524,6 +593,27 @@
         "position": "center",
         "autoLength": true,
         "length": 160
+      },
+      "composerBorderColor": "#deba75",
+      "composerBorderOpacity": 0,
+      "uiColors": {
+        "settingsNavActiveBg": "",
+        "settingsNavActiveText": "",
+        "settingsNavIdleText": "",
+        "settingsNavHoverBg": "",
+        "settingsCardBg": "",
+        "settingsCardBorder": "",
+        "settingsInputBg": "",
+        "settingsInputBorder": "",
+        "settingsTextPrimary": "",
+        "settingsTextSecondary": "",
+        "settingsTextMuted": "",
+        "changedFilesFill": "",
+        "changedFilesBorder": "",
+        "composerPlusBg": "",
+        "composerPlusIcon": "",
+        "selectedOptionBg": "",
+        "selectedOptionBorder": ""
       }
     },
     "暖纸": {
@@ -561,6 +651,27 @@
         "position": "center",
         "autoLength": true,
         "length": 160
+      },
+      "composerBorderColor": "#deba75",
+      "composerBorderOpacity": 0,
+      "uiColors": {
+        "settingsNavActiveBg": "",
+        "settingsNavActiveText": "",
+        "settingsNavIdleText": "",
+        "settingsNavHoverBg": "",
+        "settingsCardBg": "",
+        "settingsCardBorder": "",
+        "settingsInputBg": "",
+        "settingsInputBorder": "",
+        "settingsTextPrimary": "",
+        "settingsTextSecondary": "",
+        "settingsTextMuted": "",
+        "changedFilesFill": "",
+        "changedFilesBorder": "",
+        "composerPlusBg": "",
+        "composerPlusIcon": "",
+        "selectedOptionBg": "",
+        "selectedOptionBorder": ""
       }
     }
   }

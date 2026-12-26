@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-dafeiyu-studio",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "Standalone DSH theme plugin for the Big Fish deep-sea workshop, with full presets, wallpaper, logo, nameplate, palette, Custom CSS, backgrounds, and transparency.",
+  "description": "Standalone Big Fish theme plugin with full presets, a per-element color center with palette picker, composer border, customizable send/thinking icons, and per-theme settings-entry art.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

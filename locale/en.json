@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Big Fish workshop",
-    "description": "Standalone complete theme plugin with three built-in presets: Original Dark, Parchment, and Big Fish · Deep Sea Atelier. It manages the main wallpaper, logo, brand name and nameplate, base palette, custom CSS, decorative font, panel backgrounds, transparency, and workshop settings. Switching a preset replaces the whole theme without the Custom themes plugin."
+    "description": "Standalone Big Fish theme plugin with three presets; a per-element color center with palette picks, composer border color and opacity, replaceable sending/thinking icons, a customizable settings-entry bowl, plus wallpaper, logo, nameplate, base palette, custom CSS, fonts, and panel backgrounds."
   }
 }
