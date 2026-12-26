@@ -27,6 +27,12 @@ window.__ModuleLoader__.load({
       'composerSendDefault',
       'brandFont',
     ]
+    const CROP_TARGETS = {
+      rightPanelBackground: { selector: '[data-session-panel]', fallback: 0.7 },
+      composerBackground: { selector: '[data-composer-card]', fallback: 5.5 },
+      rightSidebarBackground: { selector: '[data-sidebar-right-panel]', fallback: 1 },
+      settingsBackground: { selector: '[data-shortcut-modal="settings"]', fallback: 1 },
+    }
     const LABEL_KEYS = ['workspace', 'newSession', 'plugins', 'automation', 'more']
     const MAX_IMAGE_BYTES = 20 * 1024 * 1024
     const MAX_FONT_BYTES = 20 * 1024 * 1024
@@ -170,6 +176,15 @@ window.__ModuleLoader__.load({
         'asset.replace': '更换图片',
         'asset.clear': '清除',
         'asset.busy': '处理中…',
+        'asset.crop': '裁剪',
+        'asset.cropTitle': '选择背景区域',
+        'asset.cropHint': '金框已按当前背景区域的比例锁定。拖动金框选择要保留的区域，用滑块调整范围；确认后会生成一张新的图片。',
+        'asset.cropZoom': '裁剪范围',
+        'asset.cropCancel': '取消',
+        'asset.cropConfirm': '使用这个区域',
+        'asset.cropBusy': '裁剪中…',
+        'asset.cropAnimated': '动图裁剪后会变成静态图片。',
+        'asset.cropError': '裁剪失败，请重试。',
         'range.editHint': '双击数值可直接输入',
       },
       en: {
@@ -289,6 +304,15 @@ window.__ModuleLoader__.load({
         'asset.replace': 'Replace image',
         'asset.clear': 'Clear',
         'asset.busy': 'Working…',
+        'asset.crop': 'Crop',
+        'asset.cropTitle': 'Choose background area',
+        'asset.cropHint': 'The frame is locked to the current background aspect. Drag it to choose the area to keep and use the slider to resize; confirming saves a new cropped image.',
+        'asset.cropZoom': 'Crop size',
+        'asset.cropCancel': 'Cancel',
+        'asset.cropConfirm': 'Use this area',
+        'asset.cropBusy': 'Cropping…',
+        'asset.cropAnimated': 'Cropping an animated image saves a static image.',
+        'asset.cropError': 'Could not crop the image. Try again.',
         'range.editHint': 'Double-click a value to type it',
       },
     }
@@ -1508,6 +1532,125 @@ window.__ModuleLoader__.load({
   object-fit: cover;
   border-radius: 6px;
 }
+.dfy-crop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 8, 16, 0.78);
+  backdrop-filter: blur(3px);
+}
+.dfy-crop-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(840px, 100%);
+  max-height: calc(100vh - 48px);
+  padding: 18px;
+  overflow: auto;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: 14px;
+  background: var(--dsw-alias-bg-layer-1, #0b1c2d);
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.48);
+}
+.dfy-crop-head {
+  display: grid;
+  gap: 4px;
+}
+.dfy-crop-head h3 {
+  margin: 0;
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.dfy-crop-head p {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 12px;
+  line-height: 18px;
+}
+.dfy-crop-stage {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+}
+.dfy-crop-canvas {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-height: 58vh;
+  overflow: hidden;
+  line-height: 0;
+  border-radius: 6px;
+  background: #02060d;
+  touch-action: none;
+  user-select: none;
+}
+.dfy-crop-canvas > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(760px, 78vw);
+  max-height: 58vh;
+  pointer-events: none;
+  user-select: none;
+}
+.dfy-crop-selection {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #f3d48d;
+  border-radius: 2px;
+  box-shadow: 0 0 0 9999px rgba(2, 8, 16, 0.62);
+  cursor: grab;
+  touch-action: none;
+}
+.dfy-crop-selection:active {
+  cursor: grabbing;
+}
+.dfy-crop-zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 12px;
+}
+.dfy-crop-zoom > input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--dsw-alias-state-business-primary, #7fc5ff);
+}
+.dfy-crop-zoom > output {
+  flex: none;
+  min-width: 44px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.dfy-crop-warning {
+  margin: 0;
+  color: var(--dsw-alias-state-warning-primary, #e8c879);
+  font-size: 12px;
+  line-height: 18px;
+}
+.dfy-crop-error {
+  margin: 0;
+  color: var(--dsw-alias-state-error-primary, #ff9b9b);
+  font-size: 12px;
+  line-height: 18px;
+}
+.dfy-crop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
 .dfy-studio-asset-none {
   color: var(--dsw-alias-label-tertiary, #7e9cbd);
   font-size: 12px;
@@ -1794,7 +1937,7 @@ body [data-shortcut-modal="settings"]::before {
   pointer-events: none;
   background-image: linear-gradient(rgba(4, 15, 30, 0.38), rgba(4, 15, 30, 0.38)), url(${cssString(settingsBackgroundUrl)});
   background-size: cover;
-  background-position: center;
+  background-position: center bottom;
   background-repeat: no-repeat;
   filter: blur(${settings.settingsBackgroundBlur}px);
 }
@@ -2234,6 +2377,200 @@ body [data-changed-files] {
       )
     }
 
+    function cropTargetAspect(key) {
+      const target = CROP_TARGETS[key]
+      if (!target) return 1
+      try {
+        const element = document.querySelector(target.selector)
+        if (element) {
+          const rect = element.getBoundingClientRect()
+          if (rect.width > 10 && rect.height > 10) return rect.width / rect.height
+        }
+      } catch (error) {}
+      return target.fallback
+    }
+
+    function CropDialog({ t, asset, label, aspect, busy, onCancel, onConfirm }) {
+      const [natural, setNatural] = useState(null)
+      const [crop, setCrop] = useState(null)
+      const [zoom, setZoom] = useState(100)
+      const [localError, setLocalError] = useState('')
+      const imageRef = useRef(null)
+      const dragRef = useRef(null)
+      const targetAspect = aspect > 0 ? aspect : 1
+      const isAnimated = asset.type === 'image/gif' || asset.type === 'image/apng'
+
+      function maxCrop(width, height) {
+        const sourceAspect = width / height
+        const widthFraction = sourceAspect >= targetAspect ? targetAspect / sourceAspect : 1
+        const heightFraction = sourceAspect >= targetAspect ? 1 : sourceAspect / targetAspect
+        return { x: (1 - widthFraction) / 2, y: (1 - heightFraction) / 2, w: widthFraction, h: heightFraction }
+      }
+
+      function handleLoad(event) {
+        const image = event.currentTarget
+        if (!image.naturalWidth || !image.naturalHeight) return
+        setNatural({ w: image.naturalWidth, h: image.naturalHeight })
+        setCrop(maxCrop(image.naturalWidth, image.naturalHeight))
+        setZoom(100)
+      }
+
+      function changeZoom(value) {
+        const percent = Math.max(15, Math.min(100, Number(value) || 100))
+        if (!natural) return
+        const maximum = maxCrop(natural.w, natural.h)
+        const scale = percent / 100
+        const width = maximum.w * scale
+        const height = maximum.h * scale
+        setCrop((current) => {
+          const centerX = (current ? current.x + current.w / 2 : maximum.x + maximum.w / 2)
+          const centerY = (current ? current.y + current.h / 2 : maximum.y + maximum.h / 2)
+          return {
+            x: Math.min(1 - width, Math.max(0, centerX - width / 2)),
+            y: Math.min(1 - height, Math.max(0, centerY - height / 2)),
+            w: width,
+            h: height,
+          }
+        })
+        setZoom(percent)
+      }
+
+      function startDrag(event) {
+        if (!crop || busy) return
+        event.preventDefault()
+        if (event.currentTarget.setPointerCapture) event.currentTarget.setPointerCapture(event.pointerId)
+        dragRef.current = { startX: event.clientX, startY: event.clientY, crop }
+      }
+
+      function moveDrag(event) {
+        const drag = dragRef.current
+        const image = imageRef.current
+        if (!drag || !image) return
+        const rect = image.getBoundingClientRect()
+        if (!rect.width || !rect.height) return
+        const dx = (event.clientX - drag.startX) / rect.width
+        const dy = (event.clientY - drag.startY) / rect.height
+        setCrop({
+          ...drag.crop,
+          x: Math.min(1 - drag.crop.w, Math.max(0, drag.crop.x + dx)),
+          y: Math.min(1 - drag.crop.h, Math.max(0, drag.crop.y + dy)),
+        })
+      }
+
+      function endDrag(event) {
+        dragRef.current = null
+        if (event.currentTarget.releasePointerCapture) {
+          try { event.currentTarget.releasePointerCapture(event.pointerId) } catch (error) {}
+        }
+      }
+
+      async function handleConfirm() {
+        if (!crop || !natural || busy) return
+        setLocalError('')
+        const image = imageRef.current
+        const sourceX = Math.max(0, Math.round(crop.x * natural.w))
+        const sourceY = Math.max(0, Math.round(crop.y * natural.h))
+        const sourceWidth = Math.max(1, Math.min(natural.w - sourceX, Math.round(crop.w * natural.w)))
+        const sourceHeight = Math.max(1, Math.min(natural.h - sourceY, Math.round(crop.h * natural.h)))
+        const canvas = document.createElement('canvas')
+        canvas.width = sourceWidth
+        canvas.height = sourceHeight
+        const context = canvas.getContext('2d')
+        if (!context) {
+          setLocalError(t('asset.cropError'))
+          return
+        }
+        context.imageSmoothingEnabled = true
+        context.imageSmoothingQuality = 'high'
+        context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, sourceWidth, sourceHeight)
+        let blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.95))
+        let extension = 'webp'
+        let type = 'image/webp'
+        if (!blob) {
+          blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+          extension = 'png'
+          type = 'image/png'
+        }
+        if (!blob) {
+          setLocalError(t('asset.cropError'))
+          return
+        }
+        const base = (asset.name || 'background').replace(/\.[^.]+$/, '') || 'background'
+        const file = new File([blob], `${base}-crop.${extension}`, { type })
+        try {
+          await onConfirm(file)
+        } catch (error) {
+          setLocalError(t('asset.cropError'))
+        }
+      }
+
+      return h('div', { className: 'dfy-crop-overlay' },
+        h('div', {
+          className: 'dfy-crop-panel',
+          role: 'dialog',
+          'aria-modal': 'true',
+          'aria-label': t('asset.cropTitle'),
+        },
+        h('div', { className: 'dfy-crop-head' },
+          h('h3', null, `${t('asset.cropTitle')} · ${label}`),
+          h('p', null, t('asset.cropHint'))
+        ),
+        h('div', { className: 'dfy-crop-stage' },
+          h('div', { className: 'dfy-crop-canvas' },
+            h('img', {
+              ref: imageRef,
+              src: asset.url,
+              alt: '',
+              draggable: false,
+              onLoad: handleLoad,
+            }),
+            crop ? h('div', {
+              className: 'dfy-crop-selection',
+              style: {
+                left: `${crop.x * 100}%`,
+                top: `${crop.y * 100}%`,
+                width: `${crop.w * 100}%`,
+                height: `${crop.h * 100}%`,
+              },
+              onPointerDown: startDrag,
+              onPointerMove: moveDrag,
+              onPointerUp: endDrag,
+              onPointerCancel: endDrag,
+            }) : null
+          )
+        ),
+        crop ? h('label', { className: 'dfy-crop-zoom' },
+          h('span', null, t('asset.cropZoom')),
+          h('input', {
+            type: 'range',
+            min: 15,
+            max: 100,
+            step: 1,
+            value: zoom,
+            'aria-label': t('asset.cropZoom'),
+            onChange: (event) => changeZoom(event.target.value),
+          }),
+          h('output', null, `${zoom}%`)
+        ) : null,
+        isAnimated ? h('p', { className: 'dfy-crop-warning' }, t('asset.cropAnimated')) : null,
+        localError ? h('p', { className: 'dfy-crop-error' }, localError) : null,
+        h('div', { className: 'dfy-crop-actions' },
+          h('button', {
+            type: 'button',
+            className: 'dfy-studio-button',
+            disabled: busy,
+            onClick: onCancel,
+          }, t('asset.cropCancel')),
+          h('button', {
+            type: 'button',
+            className: 'dfy-studio-button',
+            disabled: busy || !crop,
+            onClick: handleConfirm,
+          }, busy ? t('asset.cropBusy') : t('asset.cropConfirm'))
+        )
+      ))
+    }
+
     function SegmentedControl({ value, options, label, onChange }) {
       return h('div', { className: 'dfy-studio-segment', role: 'group', 'aria-label': label },
         options.map((option) => h('button', {
@@ -2252,6 +2589,7 @@ body [data-changed-files] {
       const [, bump] = useReducer((value) => value + 1, 0)
       const [error, setError] = useState('')
       const [busy, setBusy] = useState('')
+      const [cropTarget, setCropTarget] = useState(null)
       useEffect(() => subscribe(() => bump()), [])
       const settings = state.settings
       const assets = state.assets
@@ -2311,6 +2649,28 @@ body [data-changed-files] {
         }
       }
 
+      function openCrop(key, asset, label) {
+        setError('')
+        setCropTarget({ key, asset, label, aspect: cropTargetAspect(key) })
+      }
+
+      async function saveCrop(file) {
+        if (!cropTarget) return
+        const target = cropTarget
+        setError('')
+        setBusy(target.key)
+        try {
+          await replaceAsset(target.key, file)
+          setCropTarget(null)
+        } catch (error) {
+          console.error('[dafeiyu-studio] failed to save cropped image', error)
+          setError(t('error.storage'))
+          throw error
+        } finally {
+          setBusy('')
+        }
+      }
+
       const icon = assets.statusIcon
       const environmentBackground = assets.rightPanelBackground
       const composerBackground = assets.composerBackground
@@ -2337,6 +2697,12 @@ body [data-changed-files] {
                   disabled: busy !== '',
                   onPick: (file) => pickAsset(key, file),
                 }),
+                asset && CROP_TARGETS[key] ? h('button', {
+                  type: 'button',
+                  className: 'dfy-studio-button',
+                  disabled: busy !== '',
+                  onClick: () => openCrop(key, asset, label),
+                }, t('asset.crop')) : null,
                 asset ? h('button', {
                   type: 'button',
                   className: 'dfy-studio-button',
@@ -2749,6 +3115,17 @@ body [data-changed-files] {
             )
           )
         ),
+        cropTarget ? h(CropDialog, {
+          t,
+          asset: cropTarget.asset,
+          label: cropTarget.label,
+          aspect: cropTarget.aspect,
+          busy: busy === cropTarget.key,
+          onCancel: () => {
+            if (busy !== cropTarget.key) setCropTarget(null)
+          },
+          onConfirm: saveCrop,
+        }) : null,
         h('footer', { className: 'dfy-studio-footer' },
           h('div', null, t('page.autoSave')),
           h('div', null, t('page.localOnly'))
