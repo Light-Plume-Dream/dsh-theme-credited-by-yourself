@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Big Fish workshop",
-    "description": "Standalone Big Fish theme plugin: three built-in presets, create/delete custom themes with confirmation, a per-element color center with a colored-circle spectrum picker and quick palette, composer border/opacity, send/thinking/continue icons, customizable settings-entry art, collapsible settings panels, wallpapers, logos, nameplates, base palette, custom CSS, fonts, and panel backgrounds."
+    "description": "Standalone Big Fish theme plugin: three built-in presets, create/delete custom themes with confirmation, a per-element color center with a colored-circle spectrum picker and quick palette, composer border/opacity, plus background/icon opacity, send/thinking/continue icons, customizable settings-entry art, collapsible settings panels, wallpapers, logos, nameplates, base palette, custom CSS, fonts, and panel backgrounds."
   }
 }

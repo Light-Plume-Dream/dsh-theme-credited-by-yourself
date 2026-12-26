@@ -239,6 +239,8 @@ window.__ModuleLoader__.load({
         'colors.changedFilesBorder': '已编辑文件卡片边框',
         'colors.composerPlusBg': '输入框 “+” 按钮（添加文件或调用指令）背景',
         'colors.composerPlusIcon': '输入框 “+” 按钮（添加文件或调用指令）图标',
+        'colors.composerPlusBgOpacity': '输入框 “+” 按钮背景不透明度',
+        'colors.composerPlusIconOpacity': '输入框 “+” 图标不透明度',
         'colors.composerBorder': '输入框边框颜色',
         'colors.composerBorderOpacity': '输入框边框不透明度',
         'colors.composerBorderHint': '不透明度为 0 时边框隐藏；调整后会覆盖主题自带的边框颜色。',
@@ -462,6 +464,8 @@ window.__ModuleLoader__.load({
         'colors.changedFilesBorder': 'Edited-files card border',
         'colors.composerPlusBg': 'Composer “+” button (Add files or run commands) background',
         'colors.composerPlusIcon': 'Composer “+” button (Add files or run commands) icon',
+        'colors.composerPlusBgOpacity': 'Composer “+” button background opacity',
+        'colors.composerPlusIconOpacity': 'Composer “+” icon opacity',
         'colors.composerBorder': 'Composer border color',
         'colors.composerBorderOpacity': 'Composer border opacity',
         'colors.composerBorderHint': 'Opacity 0 hides the border; an opacity above 0 overrides the theme border color.',
@@ -594,6 +598,8 @@ window.__ModuleLoader__.load({
       userBubbleOpacity: 100,
       composerBorderColor: '#deba75',
       composerBorderOpacity: 0,
+      composerPlusBgOpacity: 100,
+      composerPlusIconOpacity: 100,
       uiColors: { ...UI_COLOR_DEFAULTS },
       brandLogoSize: 40,
       thinking: {
@@ -663,6 +669,8 @@ window.__ModuleLoader__.load({
         composerBorderOpacity: clampNumber(
           input.composerBorderOpacity,
           0, 100, DEFAULT_SETTINGS.composerBorderOpacity),
+        composerPlusBgOpacity: clampNumber(input.composerPlusBgOpacity, 0, 100, 100),
+        composerPlusIconOpacity: clampNumber(input.composerPlusIconOpacity, 0, 100, 100),
         uiColors: normalizedUiColors,
         brandLogoSize: clampNumber(input.brandLogoSize, 24, 64, 40),
         thinking: {
@@ -1486,9 +1494,13 @@ body::before {
       const settingsCardOpacity = settings.settingsCardOpacity
       if (settingsCardBg || settingsCardOpacity < 100) {
         const base = settingsCardBg || 'var(--dsw-alias-settings-card-fill)'
+        // The untinted base must stay on the modal while the tinted variable lives on descendants;
+        // defining both on the same element creates a CSS custom-property cycle.
         css += `
 [data-shortcut-modal="settings"] {
   --dfy-settings-card-base: ${base};
+}
+[data-shortcut-modal="settings"] * {
   --dsw-alias-settings-card-fill: color-mix(in srgb, var(--dfy-settings-card-base) ${settingsCardOpacity}%, transparent) !important;
 }
 `
@@ -1537,13 +1549,33 @@ body [data-changed-files] {
         css += `\nbody [data-changed-files] { border-color: ${changedFilesBorder} !important; }`
       }
 
+      const composerPlusBase = "body [data-composer-card] button[class*='add'], body [data-composer-card] button:has(> svg[data-icon='dsw-icon-plus-outline-medium'])"
+      const composerPlusHover = "body [data-composer-card] button[class*='add']:hover:not(:disabled), body [data-composer-card] button[class*='add']:active:not(:disabled)"
       const composerPlusBg = color('composerPlusBg')
-      if (composerPlusBg) {
-        css += `\nbody [data-composer-card] button[class*='add'], body [data-composer-card] button:has(> svg[data-icon='dsw-icon-plus-outline-medium']), body [data-composer-card] button[class*='add']:hover:not(:disabled), body [data-composer-card] button[class*='add']:active:not(:disabled) { background-color: ${composerPlusBg} !important; }`
+      const composerPlusBgOpacity = settings.composerPlusBgOpacity
+      if (composerPlusBg || composerPlusBgOpacity < 100) {
+        const paint = (base, opacity) => (opacity >= 100
+          ? base
+          : `color-mix(in srgb, ${base} ${opacity}%, transparent)`)
+        if (composerPlusBg) {
+          const background = paint(composerPlusBg, composerPlusBgOpacity)
+          css += `\n${composerPlusBase}, ${composerPlusHover} { background-color: ${background} !important; }`
+        } else {
+          const background = paint('var(--dsw-specific-selector, #353638)', composerPlusBgOpacity)
+          const hoverBackground = paint('var(--dsw-alias-interactive-bg-hover-solid, var(--dsw-specific-selector, #353638))', composerPlusBgOpacity)
+          css += `\n${composerPlusBase} { background-color: ${background} !important; }`
+          css += `\n${composerPlusHover} { background-color: ${hoverBackground} !important; }`
+        }
       }
       const composerPlusIcon = color('composerPlusIcon')
-      if (composerPlusIcon) {
-        css += `\nbody [data-composer-card] button[class*='add'], body [data-composer-card] button:has(> svg[data-icon='dsw-icon-plus-outline-medium']), body [data-composer-card] button[class*='add']:hover:not(:disabled), body [data-composer-card] button[class*='add']:active:not(:disabled) { color: ${composerPlusIcon} !important; }`
+      const composerPlusIconOpacity = settings.composerPlusIconOpacity
+      if (composerPlusIcon || composerPlusIconOpacity < 100) {
+        const paint = (base, opacity) => (opacity >= 100
+          ? base
+          : `color-mix(in srgb, ${base} ${opacity}%, transparent)`)
+        const iconBase = composerPlusIcon || 'var(--dsw-alias-label-primary, currentColor)'
+        const icon = paint(iconBase, composerPlusIconOpacity)
+        css += `\n${composerPlusBase}, ${composerPlusHover} { color: ${icon} !important; }`
       }
 
       const composerBorderColor = isHexColor(settings.composerBorderColor)
@@ -4356,7 +4388,25 @@ body [data-changed-files] {
           uiColorField('changedFilesFill', t('colors.changedFilesFill'), t('colors.changedFilesFillHint')),
           uiColorField('changedFilesBorder', t('colors.changedFilesBorder')),
           uiColorField('composerPlusBg', t('colors.composerPlusBg')),
+          h(FieldRow, { label: t('colors.composerPlusBgOpacity') },
+            h(RangeControl, {
+              value: settings.composerPlusBgOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('colors.composerPlusBgOpacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('composerPlusBgOpacity', value),
+            })
+          ),
           uiColorField('composerPlusIcon', t('colors.composerPlusIcon')),
+          h(FieldRow, { label: t('colors.composerPlusIconOpacity') },
+            h(RangeControl, {
+              value: settings.composerPlusIconOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('colors.composerPlusIconOpacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('composerPlusIconOpacity', value),
+            })
+          ),
           h(FieldRow, { label: t('colors.composerBorder'), hint: t('colors.composerBorderHint') },
             h(ColorField, {
               t,
