@@ -129,9 +129,13 @@ window.__ModuleLoader__.load({
         'page.title': '大肥鱼工坊',
         'page.description': '这里管理当前主题的完整外观：预设切换、主页壁纸、Logo、品牌名与铭牌、基础配色、颜色中心、输入框边框、发送状态图标、字体、页面背景和透明效果都在本插件里。切换预设会整套替换，不依赖其他主题插件。点击面板标题可以展开或折叠。',
         'theme.select': '主题预设',
-        'theme.hint': '切换预设会同时更换主页壁纸、Logo、名称、基础配色和整套工坊设置。',
+        'theme.hint': '切换预设会同时更换主页壁纸、Logo、名称、基础配色和整套工坊设置。每张主题卡都可以单独调整底色和不透明度。',
         'theme.active': '当前使用',
         'theme.new': '新建自定义主题',
+        'theme.optionTone': '底色',
+        'theme.optionTonePicker': '调整主题卡底色',
+        'theme.optionOpacity': '背景不透明度',
+        'theme.optionToneReset': '恢复主题色调',
         'theme.newTitle': '新建自定义主题',
         'theme.newHint': '将复制当前主题的外观、素材和工坊设置，之后可以继续修改。',
         'theme.namePlaceholder': '输入新主题名称',
@@ -354,9 +358,13 @@ window.__ModuleLoader__.load({
         'page.title': 'Big Fish workshop',
         'page.description': 'This page owns the complete appearance of the active theme: preset switching, main wallpaper, logo, brand name and nameplate, base palette, color center, composer border, send-state icons, fonts, page backgrounds, and transparency. Switching a preset replaces the whole theme without another theme plugin. Click a panel title to expand or collapse it.',
         'theme.select': 'Theme presets',
-        'theme.hint': 'Switching a preset also replaces the main wallpaper, logo, name, base palette, and the whole workshop configuration.',
+        'theme.hint': 'Switching a preset also replaces the main wallpaper, logo, name, base palette, and the whole workshop configuration. Each preset card can adjust its own base color and opacity.',
         'theme.active': 'Active',
         'theme.new': 'New custom theme',
+        'theme.optionTone': 'Base color',
+        'theme.optionTonePicker': 'Adjust preset card base color',
+        'theme.optionOpacity': 'Background opacity',
+        'theme.optionToneReset': 'Reset to theme tone',
         'theme.newTitle': 'New custom theme',
         'theme.newHint': 'Copies the current theme’s appearance, assets, and workshop settings; you can modify them afterwards.',
         'theme.namePlaceholder': 'Enter a new theme name',
@@ -800,6 +808,14 @@ window.__ModuleLoader__.load({
       }
     }
 
+    function normalizeThemeOptionTile(input) {
+      const source = input && typeof input === 'object' ? input : {}
+      return {
+        color: isHexColor(source.color) ? source.color.toLowerCase() : '',
+        opacity: clampNumber(source.opacity, 0, 100, 20),
+      }
+    }
+
     function canonicalThemeKey(themeKey) {
       return LEGACY_THEME_ALIASES[themeKey] || themeKey
     }
@@ -812,6 +828,7 @@ window.__ModuleLoader__.load({
         builtIn: true,
         appearance: normalizeThemeAppearance(source.appearance),
         customCss: source.customCssFile ? (BUILTIN_THEME_CSS[themeKey] || '') : '',
+        optionTile: normalizeThemeOptionTile(source.optionTile),
       }
     }
 
@@ -822,6 +839,7 @@ window.__ModuleLoader__.load({
         builtIn: source.builtIn === true,
         appearance: normalizeThemeAppearance(source.appearance),
         customCss: typeof source.customCss === 'string' ? source.customCss : '',
+        optionTile: normalizeThemeOptionTile(source.optionTile),
       }
     }
 
@@ -1051,6 +1069,20 @@ window.__ModuleLoader__.load({
       }
       saveThemeStore()
       refreshThemeCssResolution()
+      notify()
+    }
+
+    function setThemeOptionTile(themeKey, patch) {
+      const theme = state.themes[themeKey]
+      if (!theme) return
+      state.themes = {
+        ...state.themes,
+        [themeKey]: normalizeThemeRecord(themeKey, {
+          ...theme,
+          optionTile: { ...theme.optionTile, ...patch },
+        }),
+      }
+      saveThemeStore()
       notify()
     }
 
@@ -2030,39 +2062,109 @@ body [data-changed-files] {
 }
 .dfy-studio-theme-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 8px;
+}
+.dfy-studio-theme-wrap {
+  --dfy-option-tone: var(--dfy-option-tone-light, #4176e6);
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  overflow: hidden;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: var(--dsw-radius-lg, 12px);
+  background-color: var(--dsw-alias-bg-module-platform, rgba(11, 28, 47, 0.52));
+  background-color: color-mix(in srgb, var(--dfy-option-tone) var(--dfy-option-tone-opacity, 20%), transparent);
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+body[data-ds-dark-theme] .dfy-studio-theme-wrap {
+  --dfy-option-tone: var(--dfy-option-tone-dark, var(--dfy-option-tone-light, #4176e6));
+}
+.dfy-studio-theme-wrap:hover {
+  border-color: color-mix(in srgb, var(--dfy-option-tone) 55%, transparent);
+}
+.dfy-studio-theme-wrap.is-active {
+  border-color: var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
+  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
 }
 .dfy-studio-theme {
   box-sizing: border-box;
   display: grid;
   align-content: center;
   gap: 4px;
-  min-height: 62px;
-  padding: 10px 12px;
-  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
-  border-radius: var(--dsw-radius-lg, 12px);
-  background: var(--dsw-alias-bg-module-platform, rgba(11, 28, 47, 0.52));
-  color: var(--dsw-alias-label-primary, #eaf3ff);
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px 4px;
+  border: 0;
+  border-radius: var(--dsw-radius-lg, 12px) var(--dsw-radius-lg, 12px) 0 0;
+  background: transparent;
+  color: inherit;
   font: inherit;
   text-align: center;
   cursor: pointer;
 }
-.dfy-studio-theme:hover:not(.is-active) {
-  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 197, 255, 0.10));
-}
-.dfy-studio-theme.is-active {
-  border-color: var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
-  background: var(--dsw-alias-appearance-selected-fill, var(--dsw-alias-state-business-tertiary, rgba(61, 141, 205, 0.22)));
-  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
-}
-.dfy-studio-theme-wrap {
-  position: relative;
-  display: grid;
-  min-width: 0;
-}
 .dfy-studio-theme.is-custom {
   padding-right: 34px;
+}
+.dfy-studio-theme:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
+  outline-offset: -2px;
+}
+.dfy-studio-theme-options {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 10px 8px;
+}
+.dfy-studio-theme-tone {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.dfy-studio-theme-tone:hover {
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+}
+.dfy-studio-theme-tone:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
+  outline-offset: 2px;
+}
+.dfy-studio-theme-tone-dot {
+  box-sizing: border-box;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+}
+.dfy-studio-theme-opacity {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--dsw-alias-state-business-primary, #7fc5ff);
+}
+.dfy-studio-theme-opacity-value {
+  flex: none;
+  min-width: 30px;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
 }
 .dfy-studio-theme-delete {
   position: absolute;
@@ -2537,16 +2639,28 @@ body [data-changed-files] {
   justify-content: center;
   min-height: 30px;
   padding: 0 12px;
-  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-business-primary, #7fc5ff) 38%, transparent);
   border-radius: 8px;
   background: var(--dsw-alias-bg-module-platform, var(--dsw-alias-bg-layer-2, #0d2136));
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #7fc5ff) 20%, transparent);
   color: var(--dsw-alias-label-primary, #eaf3ff);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .dfy-studio-button:hover:not(:disabled) {
-  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 197, 255, 0.10));
+  border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #7fc5ff) 55%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #7fc5ff) 30%, transparent);
+}
+.dfy-studio-button.dfy-studio-button-danger {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ff8a8a) 48%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ff8a8a) 14%, transparent);
+}
+.dfy-studio-button.dfy-studio-button-danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ff8a8a) 64%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ff8a8a) 22%, transparent);
 }
 .dfy-studio-button:focus-visible {
   outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
@@ -3799,6 +3913,36 @@ body [data-changed-files] {
       return `#${channel(r)}${channel(g)}${channel(b)}`
     }
 
+    function cssColorToHex(value, fallback) {
+      if (isHexColor(value)) return value.toLowerCase()
+      if (typeof value !== 'string') return fallback
+      const match = /^rgba?\(([^)]+)\)$/i.exec(value.trim())
+      if (!match) return fallback
+      const channels = match[1].split(',').map((part) => Number.parseFloat(part.trim()))
+      if (channels.length < 3 || channels.slice(0, 3).some((part) => !Number.isFinite(part))) return fallback
+      return rgbToHex(channels[0] / 255, channels[1] / 255, channels[2] / 255)
+    }
+
+    function themePrimaryTonePair(theme) {
+      const variables = theme && theme.appearance && theme.appearance.variables
+      const primary = variables && variables['--dsw-alias-state-business-primary']
+      if (primary && typeof primary === 'object') {
+        return {
+          light: cssColorToHex(primary.light || primary.dark, '#4176e6'),
+          dark: cssColorToHex(primary.dark || primary.light, '#4176e6'),
+        }
+      }
+      const tone = cssColorToHex(primary, '#4176e6')
+      return { light: tone, dark: tone }
+    }
+
+    function themePrimaryTone(theme) {
+      const pair = themePrimaryTonePair(theme)
+      const dark = typeof document !== 'undefined' && document.body
+        && document.body.hasAttribute('data-ds-dark-theme')
+      return dark ? pair.dark : pair.light
+    }
+
     function sampleBackgroundHex(element, fallback) {
       if (!element || typeof getComputedStyle !== 'function') return fallback
       const computed = getComputedStyle(element).backgroundColor || ''
@@ -3849,7 +3993,7 @@ body [data-changed-files] {
       return rgbToHex(r + offset, g + offset, b + offset)
     }
 
-    function ColorPickerDialog({ t, label, value, palette, onCancel, onConfirm }) {
+    function ColorPickerDialog({ t, label, value, palette, onCancel, onConfirm, onReset, resetLabel }) {
       const [hsv, setHsv] = useState(() => hexToHsv(value))
       const dragRef = useRef(false)
       const color = hsvToHex(hsv.h, hsv.s, hsv.v)
@@ -3948,6 +4092,11 @@ body [data-changed-files] {
             )
           ),
           h('div', { className: 'dfy-crop-actions' },
+            onReset ? h('button', {
+              type: 'button',
+              className: 'dfy-studio-button',
+              onClick: onReset,
+            }, resetLabel || t('colors.followTheme')) : null,
             h('button', {
               type: 'button',
               className: 'dfy-studio-button',
@@ -4058,6 +4207,7 @@ body [data-changed-files] {
       const [cropTarget, setCropTarget] = useState(null)
       const [legacyThemeActive, setLegacyThemeActive] = useState(false)
       const [themeDialog, setThemeDialog] = useState(null)
+      const [themeOptionDialog, setThemeOptionDialog] = useState(null)
       const [newThemeName, setNewThemeName] = useState('')
       const [themeDialogError, setThemeDialogError] = useState('')
       const [themeDialogBusy, setThemeDialogBusy] = useState(false)
@@ -4082,6 +4232,16 @@ body [data-changed-files] {
         const right = order.indexOf(b)
         return (left === -1 ? 99 : left) - (right === -1 ? 99 : right) || a.localeCompare(b)
       })
+
+      function openThemeOptionTone(themeKey) {
+        const target = state.themes[themeKey]
+        if (!target) return
+        setThemeOptionDialog({
+          themeKey,
+          name: target.name || themeKey,
+          value: target.optionTile.color || themePrimaryTone(target),
+        })
+      }
 
       async function pickAsset(key, file) {
         setError('')
@@ -4326,39 +4486,88 @@ body [data-changed-files] {
         h(StudioCard, { title: t('theme.select'), defaultOpen: true },
           h('p', { className: 'dfy-studio-hint dfy-studio-theme-hint' }, t('theme.hint')),
           h('div', { className: 'dfy-studio-theme-grid' },
-            themeKeys.map((key) => h('div', {
-              key,
-              className: 'dfy-studio-theme-wrap',
-            },
-              h('button', {
-                type: 'button',
+            themeKeys.map((key) => {
+              const themeRecord = state.themes[key]
+              const tile = themeRecord.optionTile || { color: '', opacity: 20 }
+              const tone = tile.color || themePrimaryTone(themeRecord)
+              const tonePair = tile.color ? { light: tile.color, dark: tile.color } : themePrimaryTonePair(themeRecord)
+              const active = key === state.activeThemeKey
+              const isCustom = !themeRecord.builtIn
+              return h('div', {
+                key,
                 className: [
-                  'dfy-studio-theme',
-                  key === state.activeThemeKey ? 'is-active' : '',
-                  !state.themes[key].builtIn ? 'is-custom' : '',
+                  'dfy-studio-theme-wrap',
+                  active ? 'is-active' : '',
+                  isCustom ? 'is-custom' : '',
                 ].filter(Boolean).join(' '),
-                'aria-pressed': key === state.activeThemeKey,
-                onClick: () => {
-                  void selectTheme(key).catch((error) => {
-                    console.error('[dafeiyu-studio] failed to switch theme', error)
-                    setError(t('error.storage'))
-                  })
+                style: {
+                  '--dfy-option-tone-light': tonePair.light,
+                  '--dfy-option-tone-dark': tonePair.dark,
+                  '--dfy-option-tone-opacity': `${tile.opacity}%`,
                 },
               },
-                h('span', { className: 'dfy-studio-theme-name' }, state.themes[key].name || key),
-                key === state.activeThemeKey ? h('span', { className: 'dfy-studio-theme-state' }, t('theme.active')) : null
-              ),
-              !state.themes[key].builtIn ? h('button', {
-                type: 'button',
-                className: 'dfy-studio-theme-delete',
-                title: t('theme.delete'),
-                'aria-label': `${t('theme.delete')} ${state.themes[key].name || key}`,
-                onClick: (event) => {
-                  event.stopPropagation()
-                  openDeleteThemeDialog(key)
+                h('button', {
+                  type: 'button',
+                  className: [
+                    'dfy-studio-theme',
+                    active ? 'is-active' : '',
+                    isCustom ? 'is-custom' : '',
+                  ].filter(Boolean).join(' '),
+                  'aria-pressed': active,
+                  onClick: () => {
+                    void selectTheme(key).catch((error) => {
+                      console.error('[dafeiyu-studio] failed to switch theme', error)
+                      setError(t('error.storage'))
+                    })
+                  },
                 },
-              }, '×') : null
-            ))
+                  h('span', { className: 'dfy-studio-theme-name' }, themeRecord.name || key),
+                  active ? h('span', { className: 'dfy-studio-theme-state' }, t('theme.active')) : null
+                ),
+                h('div', { className: 'dfy-studio-theme-options' },
+                  h('button', {
+                    type: 'button',
+                    className: 'dfy-studio-theme-tone',
+                    title: t('theme.optionTonePicker'),
+                    'aria-label': `${t('theme.optionTonePicker')} · ${themeRecord.name || key}`,
+                    onClick: (event) => {
+                      event.stopPropagation()
+                      openThemeOptionTone(key)
+                    },
+                  },
+                    h('span', {
+                      className: 'dfy-studio-theme-tone-dot',
+                      style: { backgroundColor: 'var(--dfy-option-tone, ' + tone + ')' },
+                    }),
+                    h('span', null, t('theme.optionTone'))
+                  ),
+                  h('input', {
+                    type: 'range',
+                    className: 'dfy-studio-theme-opacity',
+                    min: 0,
+                    max: 100,
+                    step: 1,
+                    value: tile.opacity,
+                    'aria-label': `${t('theme.optionOpacity')} · ${themeRecord.name || key}`,
+                    title: t('theme.optionOpacity'),
+                    onChange: (event) => {
+                      setThemeOptionTile(key, { opacity: Number(event.target.value) })
+                    },
+                  }),
+                  h('output', { className: 'dfy-studio-theme-opacity-value' }, `${tile.opacity}%`)
+                ),
+                isCustom ? h('button', {
+                  type: 'button',
+                  className: 'dfy-studio-theme-delete',
+                  title: t('theme.delete'),
+                  'aria-label': `${t('theme.delete')} ${themeRecord.name || key}`,
+                  onClick: (event) => {
+                    event.stopPropagation()
+                    openDeleteThemeDialog(key)
+                  },
+                }, '×') : null
+              )
+            })
           ),
           h('div', { className: 'dfy-studio-theme-actions' },
             h('button', {
@@ -4942,6 +5151,24 @@ body [data-changed-files] {
             )
           )
         ) : null,
+        themeOptionDialog ? h(ColorPickerDialog, {
+          t,
+          label: `${t('theme.optionTonePicker')} · ${themeOptionDialog.name}`,
+          value: themeOptionDialog.value,
+          palette: colorPalette,
+          onCancel: () => setThemeOptionDialog(null),
+          onConfirm: (value) => {
+            const target = themeOptionDialog
+            setThemeOptionDialog(null)
+            if (target) setThemeOptionTile(target.themeKey, { color: value })
+          },
+          onReset: () => {
+            const target = themeOptionDialog
+            setThemeOptionDialog(null)
+            if (target) setThemeOptionTile(target.themeKey, { color: '' })
+          },
+          resetLabel: t('theme.optionToneReset'),
+        }) : null,
         h('footer', { className: 'dfy-studio-footer' },
           h('div', null, t('page.autoSave')),
           h('div', null, t('page.localOnly'))
