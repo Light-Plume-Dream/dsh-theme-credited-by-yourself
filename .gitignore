@@ -24,6 +24,3 @@ coverage/
 .DS_Store
 .vscode/
 .idea/
-
-# Generated UI preview screenshots inside the theme asset folder
-theme/*-preview.png
