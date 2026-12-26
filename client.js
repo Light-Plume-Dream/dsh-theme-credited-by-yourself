@@ -2176,19 +2176,38 @@ body [data-changed-files] {
   min-width: 0;
 }
 .dfy-studio-theme {
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   display: grid;
   align-content: center;
   gap: 4px;
   min-height: 62px;
   padding: 10px 12px;
-  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  overflow: hidden;
+  border: 0.5px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--dsw-radius-lg, 12px);
   background: transparent;
-  color: var(--dsw-alias-label-primary, #eaf3ff);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
   font: inherit;
   text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72), 0 0 8px rgba(0, 0, 0, 0.35);
   cursor: pointer;
+}
+.dfy-studio-theme::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.24));
+}
+.dfy-studio-theme > span {
+  position: relative;
+  z-index: 1;
 }
 .dfy-studio-theme:hover:not(.is-active) {
   border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #7fc5ff) 50%, transparent);
@@ -2249,7 +2268,7 @@ body [data-changed-files] {
   font-weight: 600;
 }
 .dfy-studio-theme-state {
-  color: var(--dsw-alias-label-secondary, #a5c0df);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 11px;
 }
 .dfy-studio-source {
@@ -4004,6 +4023,30 @@ body [data-changed-files] {
       return `#${channel(r)}${channel(g)}${channel(b)}`
     }
 
+    function cssColorToHex(value, fallback) {
+      if (isHexColor(value)) return value.toLowerCase()
+      if (typeof value !== 'string') return fallback
+      const match = /^rgba?\(([^)]+)\)$/i.exec(value.trim())
+      if (!match) return fallback
+      const channels = match[1].split(',').map((part) => Number.parseFloat(part.trim()))
+      if (channels.length < 3 || channels.slice(0, 3).some((part) => !Number.isFinite(part))) return fallback
+      return rgbToHex(channels[0] / 255, channels[1] / 255, channels[2] / 255)
+    }
+
+    function themePreviewFallback(themeKey, theme) {
+      if (themeKey === BUILTIN_ORIGINAL_KEY) return '#000000'
+      if (themeKey === BUILTIN_PARCHMENT_KEY) return '#8b5a2b'
+      const variables = theme && theme.appearance && theme.appearance.variables
+      const primary = variables && variables['--dsw-alias-state-business-primary']
+      const dark = typeof document !== 'undefined' && document.body
+        && document.body.hasAttribute('data-ds-dark-theme')
+      let raw = primary
+      if (primary && typeof primary === 'object') {
+        raw = dark ? (primary.dark || primary.light) : (primary.light || primary.dark)
+      }
+      return cssColorToHex(raw, themeKey === DEFAULT_THEME_KEY ? '#0b1c2f' : '#1a1a1a')
+    }
+
     function sampleBackgroundHex(element, fallback) {
       if (!element || typeof getComputedStyle !== 'function') return fallback
       const computed = getComputedStyle(element).backgroundColor || ''
@@ -4270,6 +4313,7 @@ body [data-changed-files] {
       const [batchColor, setBatchColor] = useState('#2b75b2')
       const [batchOpacity, setBatchOpacity] = useState(100)
       const [batchBlur, setBatchBlur] = useState(0)
+      const [themePreviews, setThemePreviews] = useState({})
       useEffect(() => subscribe(() => bump()), [])
       useEffect(() => {
         const legacyStyle = [...document.querySelectorAll('style')].some(
@@ -4291,6 +4335,40 @@ body [data-changed-files] {
         const right = order.indexOf(b)
         return (left === -1 ? 99 : left) - (right === -1 ? 99 : right) || a.localeCompare(b)
       })
+      const themeSignature = themeKeys.join('|')
+      const activeBackdropUrl = assets.themeBackdrop && assets.themeBackdrop.url
+
+      useEffect(() => {
+        let cancelled = false
+        const created = []
+        setThemePreviews({})
+        ;(async () => {
+          const next = {}
+          for (const key of themeKeys) {
+            if (cancelled) break
+            if (key === state.activeThemeKey && activeBackdropUrl) {
+              next[key] = activeBackdropUrl
+              continue
+            }
+            try {
+              const record = await dbGet(assetDbKey(key, 'themeBackdrop'))
+              if (cancelled) break
+              if (record && record.blob instanceof Blob) {
+                const url = URL.createObjectURL(record.blob)
+                created.push(url)
+                next[key] = url
+              }
+            } catch (error) {
+              console.warn('[dafeiyu-studio] could not load theme preview', key, error)
+            }
+          }
+          if (!cancelled) setThemePreviews(next)
+        })()
+        return () => {
+          cancelled = true
+          for (const url of created) URL.revokeObjectURL(url)
+        }
+      }, [themeSignature, state.activeThemeKey, activeBackdropUrl])
 
       function toggleBatchTarget(key, checked) {
         setBatchTargets((current) => {
@@ -4571,39 +4649,48 @@ body [data-changed-files] {
         h(StudioCard, { title: t('theme.select'), defaultOpen: true },
           h('p', { className: 'dfy-studio-hint dfy-studio-theme-hint' }, t('theme.hint')),
           h('div', { className: 'dfy-studio-theme-grid' },
-            themeKeys.map((key) => h('div', {
-              key,
-              className: 'dfy-studio-theme-wrap',
-            },
-              h('button', {
-                type: 'button',
-                className: [
-                  'dfy-studio-theme',
-                  key === state.activeThemeKey ? 'is-active' : '',
-                  !state.themes[key].builtIn ? 'is-custom' : '',
-                ].filter(Boolean).join(' '),
-                'aria-pressed': key === state.activeThemeKey,
-                onClick: () => {
-                  void selectTheme(key).catch((error) => {
-                    console.error('[dafeiyu-studio] failed to switch theme', error)
-                    setError(t('error.storage'))
-                  })
-                },
+            themeKeys.map((key) => {
+              const themeRecord = state.themes[key]
+              const previewUrl = themePreviews[key]
+              const fallback = themePreviewFallback(key, themeRecord)
+              return h('div', {
+                key,
+                className: 'dfy-studio-theme-wrap',
               },
-                h('span', { className: 'dfy-studio-theme-name' }, state.themes[key].name || key),
-                key === state.activeThemeKey ? h('span', { className: 'dfy-studio-theme-state' }, t('theme.active')) : null
-              ),
-              !state.themes[key].builtIn ? h('button', {
-                type: 'button',
-                className: 'dfy-studio-theme-delete',
-                title: t('theme.delete'),
-                'aria-label': `${t('theme.delete')} ${state.themes[key].name || key}`,
-                onClick: (event) => {
-                  event.stopPropagation()
-                  openDeleteThemeDialog(key)
+                h('button', {
+                  type: 'button',
+                  className: [
+                    'dfy-studio-theme',
+                    key === state.activeThemeKey ? 'is-active' : '',
+                    !themeRecord.builtIn ? 'is-custom' : '',
+                  ].filter(Boolean).join(' '),
+                  'aria-pressed': key === state.activeThemeKey,
+                  style: {
+                    backgroundColor: fallback,
+                    backgroundImage: previewUrl ? `url(${cssString(previewUrl)})` : undefined,
+                  },
+                  onClick: () => {
+                    void selectTheme(key).catch((error) => {
+                      console.error('[dafeiyu-studio] failed to switch theme', error)
+                      setError(t('error.storage'))
+                    })
+                  },
                 },
-              }, '×') : null
-            ))
+                  h('span', { className: 'dfy-studio-theme-name' }, themeRecord.name || key),
+                  key === state.activeThemeKey ? h('span', { className: 'dfy-studio-theme-state' }, t('theme.active')) : null
+                ),
+                !themeRecord.builtIn ? h('button', {
+                  type: 'button',
+                  className: 'dfy-studio-theme-delete',
+                  title: t('theme.delete'),
+                  'aria-label': `${t('theme.delete')} ${themeRecord.name || key}`,
+                  onClick: (event) => {
+                    event.stopPropagation()
+                    openDeleteThemeDialog(key)
+                  },
+                }, '×') : null
+              )
+            })
           ),
           h('div', { className: 'dfy-studio-theme-actions' },
             h('button', {
