@@ -1,14 +1,15 @@
 {
   "name": "@local/dsh-dafeiyu-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Per-theme-preset workshop for the Big Fish theme and compatible custom themes.",
+  "description": "Standalone DSH theme plugin for the Big Fish deep-sea workshop, with full presets, wallpaper, logo, nameplate, palette, Custom CSS, backgrounds, and transparency.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./assets/*": "./lib/assets/*"
   },
   "files": [
     "index.js",
@@ -16,7 +17,10 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "theme",
+    "lib/assets",
+    "scripts"
   ],
   "dsh": {
     "bundle": {

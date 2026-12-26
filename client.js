@@ -9,10 +9,14 @@ window.__ModuleLoader__.load({
     const LOCALE_NS = 'dafeiyu-studio'
     const STORAGE_KEY = 'dafeiyu-studio:settings:v1'
     const PRESET_STORAGE_KEY = 'dafeiyu-studio:presets:v1'
-    const THEME_SETTINGS_URL = 'api/dsh-custom-themes/settings'
-    const BUILTIN_THEMES = {
-      default: { zh: '默认', en: 'Default' },
-      parchment: { zh: '暖纸', en: 'Parchment' },
+    const THEME_STORAGE_KEY = 'dafeiyu-studio:themes:v1'
+    const DEFAULT_THEME_KEY = '大肥鱼·深海工坊'
+    const BUILTIN_ORIGINAL_KEY = '原版黑色'
+    const BUILTIN_PARCHMENT_KEY = '暖纸'
+    const BUILTIN_THEME_ORDER = [BUILTIN_ORIGINAL_KEY, BUILTIN_PARCHMENT_KEY, DEFAULT_THEME_KEY]
+    const LEGACY_THEME_ALIASES = {
+      default: BUILTIN_ORIGINAL_KEY,
+      parchment: BUILTIN_PARCHMENT_KEY,
     }
     const DB_NAME = 'dafeiyu-studio'
     const DB_STORE = 'assets'
@@ -26,6 +30,9 @@ window.__ModuleLoader__.load({
       'cornerBackground',
       'composerSendDefault',
       'brandFont',
+      'themeBackdrop',
+      'brandLogo',
+      'heroImage',
     ]
     const CROP_TARGETS = {
       rightPanelBackground: { selector: '[data-session-panel]', fallback: 0.7 },
@@ -58,14 +65,54 @@ window.__ModuleLoader__.load({
     ])
     const FONT_ACCEPT = '.woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf'
 
+    // Generated from theme/builtin-themes.json, theme/theme-custom.css and theme/asset-urls.json.
+    // Keep the theme folder as the source of truth; update this block when the built-in theme changes.
+    const BUILTIN_THEME_PACK = {"version":1,"activeThemeKey":"大肥鱼·深海工坊","themes":{"原版黑色":{"name":"原版黑色","builtIn":true,"appearance":{"variables":{},"backdrop":{"fit":"cover","blur":0,"opacity":80},"brand":{"name":"","hideName":false,"nameStyle":"text"},"hero":{"headline":"","hideCode":false}},"customCssFile":null,"assets":{}},"暖纸":{"name":"暖纸","builtIn":true,"appearance":{"variables":{"--dsw-alias-bg-base":{"light":"#faf9f5","dark":"#262624"},"--dsw-alias-bg-layer-1":{"light":"#ffffff","dark":"#30302e"},"--dsw-alias-bg-layer-2":{"light":"#ffffff","dark":"#30302e"},"--dsw-alias-bg-layer-3":{"light":"#ffffff","dark":"#3a3a37"},"--dsw-alias-bg-overlay":{"light":"#f0eee6","dark":"#3a3a37"},"--dsw-alias-bg-module-platform":{"light":"#f5f4ed","dark":"#1f1e1d"},"--dsw-specific-sidebar-fill":{"light":"#f5f4ed","dark":"#1f1e1d"},"--dsw-specific-sidebar-nav-item-active":{"light":"#ebe9e0","dark":"#30302e"},"--dsw-specific-input-major":{"light":"#ffffff","dark":"#30302e"},"--dsw-specific-bubble":{"light":"#f0eee6","dark":"#141413"},"--dsw-specific-menu":{"light":"rgba(255, 255, 255, 0.96)","dark":"rgba(48, 48, 46, 0.96)"},"--dsw-specific-selector":{"light":"#f0eee6","dark":"#30302e"},"--dsw-specific-tip":{"light":"#f0eee6","dark":"#30302e"},"--dsw-alias-bg-skeleton":{"light":"rgba(31, 30, 29, 0.05)","dark":"rgba(250, 249, 245, 0.06)"},"--dsw-alias-label-primary":{"light":"#141413","dark":"#faf9f5"},"--dsw-alias-label-primary-dimmed":{"light":"#2b2a27","dark":"#e8e6dc"},"--dsw-alias-label-secondary":{"light":"#3d3d3a","dark":"#c2c0b6"},"--dsw-alias-label-tertiary":{"light":"#73726c","dark":"#9c9a92"},"--dsw-alias-label-caption":{"light":"#9c9a92","dark":"#73726c"},"--dsw-alias-label-primary-foreground":{"light":"#ffffff","dark":"#141413"},"--dsw-alias-border-l1":{"light":"rgba(31, 30, 29, 0.05)","dark":"rgba(250, 249, 245, 0.05)"},"--dsw-alias-border-l2":{"light":"rgba(31, 30, 29, 0.1)","dark":"rgba(250, 249, 245, 0.1)"},"--dsw-alias-border-l3":{"light":"rgba(31, 30, 29, 0.14)","dark":"rgba(250, 249, 245, 0.14)"},"--dsw-alias-border-l4":{"light":"rgba(31, 30, 29, 0.18)","dark":"rgba(250, 249, 245, 0.18)"},"--dsw-alias-brand-primary":{"light":"#1f1e1d","dark":"#faf9f5"},"--dsw-alias-button-primary-fill":{"light":"#1f1e1d","dark":"#faf9f5"},"--dsw-alias-button-primary-hover":{"light":"#3d3d3a","dark":"#e8e6dc"},"--dsw-alias-button-info-fill":{"light":"#c6613f","dark":"#d97757"},"--dsw-alias-button-info-hover":{"light":"#b05730","dark":"#e08a6d"},"--dsw-alias-state-business-primary":{"light":"#c6613f","dark":"#d97757"},"--dsw-alias-state-business-tertiary":{"light":"#f5e3da","dark":"#4a3129"},"--dsw-alias-interactive-bg-hover":{"light":"rgba(31, 30, 29, 0.05)","dark":"rgba(250, 249, 245, 0.06)"},"--dsw-alias-interactive-bg-active":{"light":"rgba(31, 30, 29, 0.09)","dark":"rgba(250, 249, 245, 0.1)"},"--dsw-alias-interactive-bg-hover-solid":{"light":"#f0eee6","dark":"#3a3a37"},"--dsw-alias-button-ghost-active-fill":{"light":"#ebe9e0","dark":"#3a3a37"},"--dsw-alias-button-ghost-active-hover":{"light":"#e5e2d8","dark":"#44443f"},"--dsw-alias-button-ghost-active-border":{"light":"#b4b2a7","dark":"#73726c"},"--dsw-specific-sidebar-tint":{"light":"#f5f4ed","dark":"#1f1e1d"},"--dsw-specific-sidebar-glass-fill":{"light":"rgba(255, 255, 255, 0.6)","dark":"rgba(250, 249, 245, 0.1)"},"--dsw-specific-sidebar-glass-hover":{"light":"rgba(255, 255, 255, 0.4)","dark":"rgba(250, 249, 245, 0.15)"},"--dsw-specific-sidebar-wash-top":{"light":"transparent","dark":"transparent"},"--dsw-specific-sidebar-wash-top-clear":{"light":"transparent","dark":"transparent"},"--dsw-specific-sidebar-wash-bottom":{"light":"transparent","dark":"transparent"},"--dsw-specific-sidebar-wash-bottom-clear":{"light":"transparent","dark":"transparent"},"--dsh-sidebar-label-gap":"10px","--custom-themes-new-session-height":"32px","--custom-themes-new-session-border":"none","--custom-themes-new-session-fill":"transparent","--dsh-chat-user-width":"768px","--dsl-markdown-paragraph-gap":"12px","--custom-themes-reply-font":"'Tiempos Text', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', serif","--custom-themes-heading-weight":"600","--custom-themes-bubble-radius":"12px","--custom-themes-composer-radius":"20px","--custom-themes-send-radius":"8px","--custom-themes-button-height":"32px","--custom-themes-button-padding":"12px","--custom-themes-button-weight":"500","--dsw-radius-sm":"6px","--dsw-radius-md":"8px","--dsw-radius-lg":"12px","--dsw-radius-xl":"16px","--dsw-radius-panel":"20px"},"backdrop":{"fit":"cover","blur":0,"opacity":80},"brand":{"name":"","hideName":false,"nameStyle":"text"},"hero":{"headline":"","hideCode":false}},"customCssFile":null,"assets":{}},"大肥鱼·深海工坊":{"name":"大肥鱼·深海工坊","builtIn":true,"appearance":{"variables":{"--dsw-alias-bg-base":{"light":"#f2f7ff","dark":"#071322"},"--dsw-specific-sidebar-fill":{"light":"#e8f1fc","dark":"#091a2d"},"--dsw-specific-sidebar-nav-item-active":{"light":"#d6e7fb","dark":"#163a5d"},"--dsw-specific-input-major":{"light":"#fbfdff","dark":"#0c2238"},"--dsw-specific-bubble":{"light":"#dbeaff","dark":"#153a5e"},"--dsw-alias-bg-layer-1":{"light":"#fbfdff","dark":"#0a1a2b"},"--dsw-alias-bg-layer-2":{"light":"#f4f9ff","dark":"#0d2136"},"--dsw-alias-bg-layer-3":{"light":"#ecf5ff","dark":"#122b45"},"--dsw-alias-bg-module-platform":{"light":"#f6faff","dark":"#0b1c2f"},"--dsw-alias-bg-overlay":{"light":"#ffffff","dark":"#071522"},"--dsw-specific-menu":{"light":"#fbfdff","dark":"#0d2237"},"--dsw-specific-selector":{"light":"#f3f9ff","dark":"#0f2741"},"--dsw-specific-tip":{"light":"#e8f2ff","dark":"#12304c"},"--dsw-alias-bg-skeleton":{"light":"#dbe8f7","dark":"#17314b"},"--dsw-alias-label-primary":{"light":"#0b2036","dark":"#eaf3ff"},"--dsw-alias-label-primary-dimmed":{"light":"#284664","dark":"#c9dcf3"},"--dsw-alias-label-secondary":{"light":"#4a6887","dark":"#a5c0df"},"--dsw-alias-label-tertiary":{"light":"#6f8aa6","dark":"#7e9cbd"},"--dsw-alias-label-caption":{"light":"#8297ae","dark":"#6d889f"},"--dsw-alias-label-primary-foreground":{"light":"#ffffff","dark":"#071322"},"--dsw-alias-border-l1":{"light":"rgba(30, 67, 107, 0.10)","dark":"rgba(158, 196, 232, 0.10)"},"--dsw-alias-border-l2":{"light":"rgba(30, 67, 107, 0.16)","dark":"rgba(158, 196, 232, 0.16)"},"--dsw-alias-border-l3":{"light":"rgba(30, 67, 107, 0.24)","dark":"rgba(158, 196, 232, 0.24)"},"--dsw-alias-border-l4":{"light":"rgba(30, 67, 107, 0.34)","dark":"rgba(201, 164, 92, 0.40)"},"--dsw-alias-brand-primary":{"light":"#235f9c","dark":"#7fc5ff"},"--dsw-alias-button-primary-fill":{"light":"#286ba1","dark":"#2f73aa"},"--dsw-alias-button-primary-hover":{"light":"#3381bb","dark":"#3a86c2"},"--dsw-alias-button-info-fill":{"light":"#a77b36","dark":"#c8a45c"},"--dsw-alias-button-info-hover":{"light":"#b98d45","dark":"#dab875"},"--dsw-alias-state-business-primary":{"light":"#23669e","dark":"#8bd0ff"},"--dsw-alias-state-business-tertiary":{"light":"rgba(43, 117, 178, 0.12)","dark":"rgba(61, 141, 205, 0.22)"},"--dsw-alias-interactive-bg-hover":{"light":"rgba(31, 97, 150, 0.07)","dark":"rgba(127, 197, 255, 0.10)"},"--dsw-alias-interactive-bg-active":{"light":"rgba(31, 97, 150, 0.12)","dark":"rgba(127, 197, 255, 0.16)"},"--dsw-alias-interactive-bg-hover-solid":{"light":"#e1edf9","dark":"#12304a"},"--dsw-alias-button-ghost-active-fill":{"light":"rgba(180, 138, 68, 0.14)","dark":"rgba(201, 164, 92, 0.16)"},"--dsw-alias-button-ghost-active-hover":{"light":"rgba(180, 138, 68, 0.22)","dark":"rgba(201, 164, 92, 0.24)"},"--dsw-alias-button-ghost-active-border":{"light":"rgba(168, 126, 59, 0.45)","dark":"rgba(201, 164, 92, 0.55)"},"--dsw-specific-sidebar-tint":{"light":"#edf5ff","dark":"#0a1c30"},"--dsw-specific-sidebar-glass-fill":{"light":"rgba(255, 255, 255, 0.55)","dark":"rgba(132, 176, 224, 0.10)"},"--dsw-specific-sidebar-glass-hover":{"light":"rgba(255, 255, 255, 0.80)","dark":"rgba(132, 176, 224, 0.16)"},"--dsw-specific-sidebar-wash-top":{"light":"rgba(242, 247, 255, 0.95)","dark":"rgba(7, 19, 34, 0.92)"},"--dsw-specific-sidebar-wash-top-clear":{"light":"rgba(242, 247, 255, 0)","dark":"rgba(7, 19, 34, 0)"},"--dsw-specific-sidebar-wash-bottom":{"light":"rgba(242, 247, 255, 0.95)","dark":"rgba(7, 19, 34, 0.92)"},"--dsw-specific-sidebar-wash-bottom-clear":{"light":"rgba(242, 247, 255, 0)","dark":"rgba(7, 19, 34, 0)"}},"backdrop":{"fit":"cover","blur":0,"opacity":10},"brand":{"name":"大肥鱼","hideName":false,"nameStyle":"badge"},"hero":{"headline":"大肥鱼 · 深海工坊","hideCode":true}},"customCssFile":"theme-custom.css","assets":{"themeBackdrop":"theme-backdrop.webp","brandLogo":"theme-logo.png","heroImage":"theme-chibi.png","settingsBackground":"settings-background.webp","brandFont":"fonts/ZCOOLKuaiLe-Regular.ttf"}}},"workshopPresets":{"大肥鱼·深海工坊":{"labels":{"workspace":"餐桌","newSession":"再来一碗","plugins":"插件","automation":"自动化任务","more":"更多"},"backgroundMotion":false,"borderColor":"#f8e45c","cornerColor":"#f6d32d","brandAlign":"center","environmentGlassBlur":0,"composerGlassBlur":5,"rightSidebarButtonOpacity":19,"settingsBackgroundBlur":0,"settingsCardOpacity":5,"changedFilesOpacity":100,"changedFilesBlur":0,"userBubbleOpacity":20,"brandLogoSize":40,"thinking":{"phrases":"正在吞噬白米饭；干饭！干饭！；今天的饭好香～；最喜欢主人了！","showTimer":true,"iconHeight":40},"badge":{"enabled":true,"background":"#f9f06b","text":"#99c1f1","backgroundOpacity":0,"borderColor":"#f8e45c","position":"center","autoLength":false,"length":157}},"原版黑色":{"labels":{"workspace":"餐桌","newSession":"再来一碗","plugins":"插件","automation":"自动化任务","more":"更多"},"backgroundMotion":false,"borderColor":"#deba75","cornerColor":"#deba75","brandAlign":"center","environmentGlassBlur":0,"composerGlassBlur":0,"rightSidebarButtonOpacity":100,"settingsBackgroundBlur":0,"settingsCardOpacity":100,"changedFilesOpacity":100,"changedFilesBlur":0,"userBubbleOpacity":100,"brandLogoSize":40,"thinking":{"phrases":"正在吞噬白米饭","showTimer":true,"iconHeight":40},"badge":{"enabled":false,"background":"#c9a45c","text":"#071322","backgroundOpacity":100,"borderColor":"#deba75","position":"center","autoLength":true,"length":160}},"暖纸":{"labels":{"workspace":"餐桌","newSession":"再来一碗","plugins":"插件","automation":"自动化任务","more":"更多"},"backgroundMotion":false,"borderColor":"#deba75","cornerColor":"#deba75","brandAlign":"center","environmentGlassBlur":0,"composerGlassBlur":0,"rightSidebarButtonOpacity":100,"settingsBackgroundBlur":0,"settingsCardOpacity":100,"changedFilesOpacity":100,"changedFilesBlur":0,"userBubbleOpacity":100,"brandLogoSize":40,"thinking":{"phrases":"正在吞噬白米饭","showTimer":true,"iconHeight":40},"badge":{"enabled":false,"background":"#c9a45c","text":"#071322","backgroundOpacity":0,"borderColor":"#deba75","position":"center","autoLength":true,"length":160}}}}
+    const BUILTIN_THEME_CSS = {"大肥鱼·深海工坊":"\n/* Dafeiyu · Deep Sea Atelier custom layer (performance-tuned) */\n:root {\n  --dfy-gold: #d9b877;\n  --dfy-gold-bright: #f0d59a;\n  --dfy-gold-line: rgba(222, 186, 117, 0.58);\n  --dfy-bowl-empty: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0iaXJvbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2I4Nzk0Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiMzYTQ0NTAiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTgyMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyaW0iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzg3NjkzYyIvPgogICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmNGQ5OWUiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlkN2M0MyIvPgogIDwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHBhdGggZD0iTTYgMjlDOCA0MyAxNyA1NyAzMiA1N3MyNC0xNCAyNi0yOFoiIGZpbGw9InVybCgjaXJvbikiIHN0cm9rZT0iIzFhMjIyZCIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxwYXRoIGQ9Ik0xNCAzN2MzIDEwIDggMTQgMTUgMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmYjJjNCIgc3Ryb2tlLW9wYWNpdHk9Ii40NSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8ZWxsaXBzZSBjeD0iMzIiIGN5PSIyOSIgcng9IjI2IiByeT0iNi41IiBmaWxsPSIjMDkxMjFiIiBzdHJva2U9InVybCgjcmltKSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzAuMiIgcng9IjIwIiByeT0iNCIgZmlsbD0iIzA0MGExMCIvPgo8ZWxsaXBzZSBjeD0iMjIiIGN5PSIyNyIgcng9IjkiIHJ5PSIyLjIiIGZpbGw9IiMyZDM5NDUiIG9wYWNpdHk9Ii4zNSIvPgo8L3N2Zz4=\");\n  --dfy-bowl-rice: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0iaXJvbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2I4Nzk0Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiMzYTQ0NTAiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTgyMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyaW0iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzg3NjkzYyIvPgogICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmNGQ5OWUiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlkN2M0MyIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJyaWNlIiBjeD0iLjQ1IiBjeT0iMC4yIiByPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmRmNiIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTJkNWI2Ii8+CiAgPC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8cGF0aCBkPSJNNiAyOUM4IDQzIDE3IDU3IDMyIDU3czI0LTE0IDI2LTI4WiIgZmlsbD0idXJsKCNpcm9uKSIgc3Ryb2tlPSIjMWEyMjJkIiBzdHJva2Utd2lkdGg9IjEiLz4KPGVsbGlwc2UgY3g9IjMyIiBjeT0iMjkiIHJ4PSIyNiIgcnk9IjYuNSIgZmlsbD0iIzA5MTIxYiIgc3Ryb2tlPSJ1cmwoI3JpbSkiIHN0cm9rZS13aWR0aD0iMi4yIi8+CjxlbGxpcHNlIGN4PSIzMiIgY3k9IjMwLjIiIHJ4PSIyMCIgcnk9IjQiIGZpbGw9IiMwNDBhMTAiLz4KPGVsbGlwc2UgY3g9IjIyIiBjeT0iMjciIHJ4PSI5IiByeT0iMi4yIiBmaWxsPSIjMmQzOTQ1IiBvcGFjaXR5PSIuMzUiLz4KPHBhdGggZD0iTTEyIDI5LjVDMTUgMTggMjIgMTEuNSAzMiAxMS41UzQ5IDE4IDUyIDI5LjVDNDAgMzEuOCAyNCAzMS44IDEyIDI5LjVaIiBmaWxsPSJ1cmwoI3JpY2UpIiBzdHJva2U9IiNkMmMxYTIiIHN0cm9rZS13aWR0aD0iMSIvPgo8ZyBmaWxsPSIjZmZmZGY3IiBzdHJva2U9IiNkOGM5YWIiIHN0cm9rZS13aWR0aD0iLjQ1Ij4KICA8ZWxsaXBzZSBjeD0iMjIiIGN5PSIyMiIgcng9IjMuMiIgcnk9IjEuNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTI4IDIyIDIyKSIvPgogIDxlbGxpcHNlIGN4PSIzMCIgY3k9IjE2LjUiIHJ4PSIzLjEiIHJ5PSIxLjYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDMwIDE2LjUpIi8+CiAgPGVsbGlwc2UgY3g9IjM5IiBjeT0iMjAiIHJ4PSIzLjIiIHJ5PSIxLjYiIHRyYW5zZm9ybT0icm90YXRlKDM0IDM5IDIwKSIvPgogIDxlbGxpcHNlIGN4PSIyNyIgY3k9IjI2LjUiIHJ4PSIzLjQiIHJ5PSIxLjciIHRyYW5zZm9ybT0icm90YXRlKC04IDI3IDI2LjUpIi8+CiAgPGVsbGlwc2UgY3g9IjM3IiBjeT0iMjUuNSIgcng9IjMuMiIgcnk9IjEuNyIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgMzcgMjUuNSkiLz4KICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIyMi41IiByeD0iMy4xIiByeT0iMS43IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMzIgMjIuNSkiLz4KPC9nPgo8L3N2Zz4K\");\n  --dfy-icon-new: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTNjNDg2IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNMy41IDEyLjJjMi40LTQuNCA3LTUuNCAxMC42LTMuMUwxOS4yIDZ2MTJsLTUuMS0zLjFDMTAuNSAxNy4yIDUuOSAxNi4yIDMuNSAxMi4yWiIgZmlsbD0icmdiYSg4NywxNTAsMjEzLC4yMikiLz4KICA8Y2lyY2xlIGN4PSI3LjQiIGN5PSIxMS41IiByPSIuOCIgZmlsbD0iI2UzYzQ4NiIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTTE4LjIgMi43djQuNk0xNS45IDVoNC42Ii8+Cjwvc3ZnPg==\");\n  --dfy-icon-plugins: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTNjNDg2IiBzdHJva2Utd2lkdGg9IjEuNTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0iTTUgNS4yaDQuN2ExLjkgMS45IDAgMSAxIDMuOCAwSDE5djQuNWExLjkgMS45IDAgMSAxIDAgMy44VjE5aC00LjRhMS45IDEuOSAwIDEgMC0zLjggMEg1di00LjRhMS45IDEuOSAwIDEgMCAwLTMuOFY1LjJaIi8+CiAgPGNpcmNsZSBjeD0iMTEuNCIgY3k9IjExLjQiIHI9IjEuMSIgZmlsbD0iIzc0YmRmYSIgc3Ryb2tlPSJub25lIiBvcGFjaXR5PSIuODUiLz4KPC9zdmc+\");\n  --dfy-icon-automation: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTNjNDg2IiBzdHJva2Utd2lkdGg9IjEuNTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOC4zIi8+CiAgPHBhdGggZD0iTTEyIDcuMlYxMmwzLjIgMi4xIi8+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMS4xIiBmaWxsPSIjNzRiZGZhIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJNNy40IDMuNWgzLjFNMTMuNSAzLjVoMy4xIiBvcGFjaXR5PSIuNjUiLz4KPC9zdmc+\");\n  --dfy-icon-more: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTNjNDg2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI3LjgiLz4KICA8Y2lyY2xlIGN4PSI4LjYiIGN5PSIxMiIgcj0iLjkiIGZpbGw9IiNlM2M0ODYiIHN0cm9rZT0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9Ii45IiBmaWxsPSIjNzRiZGZhIiBzdHJva2U9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxNS40IiBjeT0iMTIiIHI9Ii45IiBmaWxsPSIjZTNjNDg2IiBzdHJva2U9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=\");\n  --dfy-fish: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgOTAwIiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjkwMCI+CjxkZWZzPgogIDxnIGlkPSJmaXNoIj4KICAgIDxwYXRoIGQ9Ik0tMzQgMEMtMjItMTYgNi0yMCAyNC02TDQ0LTIwIDQwIDAgNDQgMjAgMjQgNkM2IDIwLTIyIDE2LTM0IDBaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KICAgIDxjaXJjbGUgY3g9Ii0xOSIgY3k9Ii00IiByPSIyLjQiIGZpbGw9IiMwNzEzMjIiIG9wYWNpdHk9Ii43NSIvPgogICAgPHBhdGggZD0iTS04IC04Qy0yIC0xMyA2IC0xMyAxMiAtOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjIyIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9kZWZzPjx1c2UgaHJlZj0iI2Zpc2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzMCAxODApIHJvdGF0ZSgtMTgpIHNjYWxlKDEuMikiIGNvbG9yPSIjZTNjNDg2IiBvcGFjaXR5PSIwLjU1Ii8+PHVzZSBocmVmPSIjZmlzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTMwIDEzMCkgcm90YXRlKDEyKSBzY2FsZSgwLjg1KSIgY29sb3I9IiM3NGJkZmEiIG9wYWNpdHk9IjAuNDIiLz48dXNlIGhyZWY9IiNmaXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjAgNDIwKSByb3RhdGUoMTk4KSBzY2FsZSgxLjM1KSIgY29sb3I9IiNlM2M0ODYiIG9wYWNpdHk9IjAuNCIvPjx1c2UgaHJlZj0iI2Zpc2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1MCA1MjApIHJvdGF0ZSgtMzUpIHNjYWxlKDAuNzUpIiBjb2xvcj0iIzc0YmRmYSIgb3BhY2l0eT0iMC4zNSIvPjx1c2UgaHJlZj0iI2Zpc2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0MCA3NjApIHJvdGF0ZSgtOCkgc2NhbGUoMS4xKSIgY29sb3I9IiNlM2M0ODYiIG9wYWNpdHk9IjAuMzgiLz48dXNlIGhyZWY9IiNmaXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzAgODcwKSByb3RhdGUoMjApIHNjYWxlKDAuOCkiIGNvbG9yPSIjNzRiZGZhIiBvcGFjaXR5PSIwLjMiLz48L3N2Zz4=\");\n  --dfy-bubbles: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCI+PGNpcmNsZSBjeD0iODAiIGN5PSIxMDAiIHI9IjE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9IjczLjciIGN5PSI5My43IiByPSIzLjk2IiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMzAwIiByPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSIxOTYuNSIgY3k9IjI5Ni41IiByPSIyLjIiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMjgiLz48Y2lyY2xlIGN4PSI0MjAiIGN5PSIxMjAiIHI9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4zNSIvPjxjaXJjbGUgY3g9IjQxMS42IiBjeT0iMTExLjYiIHI9IjUuMjgiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMjgiLz48Y2lyY2xlIGN4PSI1MjAiIGN5PSIzNjAiIHI9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9IjUxNS4xIiBjeT0iMzU1LjEiIHI9IjMuMDgiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI0ODAiIHI9IjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4zIi8+PGNpcmNsZSBjeD0iMTAwLjIiIGN5PSI0NzAuMiIgcj0iNi4xNiIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjU0MCIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjMwNy41NSIgY3k9IjUzNy41NSIgcj0iMS41NCIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC40MCIvPjxjaXJjbGUgY3g9IjQ3MCIgY3k9IjU2MCIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjMyIi8+PGNpcmNsZSBjeD0iNDYzLjAiIGN5PSI1NTMuMCIgcj0iNC40IiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjI2Ii8+PGNpcmNsZSBjeD0iMjgwIiBjeT0iODAiIHI9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iMjc3LjkiIGN5PSI3Ny45IiByPSIxLjMyIiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNTYwIiBjeT0iNjAiIHI9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjQiLz48Y2lyY2xlIGN4PSI1NTguNiIgY3k9IjU4LjYiIHI9IjEiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMzIiLz48Y2lyY2xlIGN4PSIzMzAiIGN5PSIyODAiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjM1Ii8+PGNpcmNsZSBjeD0iMzI4LjI1IiBjeT0iMjc4LjI1IiByPSIxLjEiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMjgiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwMCIgcj0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMyIvPjxjaXJjbGUgY3g9IjU4LjYiIGN5PSIyOTguNiIgcj0iMSIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjQwMCIgcj0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjI4Ii8+PGNpcmNsZSBjeD0iMzk1LjgiIGN5PSIzOTUuOCIgcj0iMi42NCIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yMiIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9IjU4MCIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuNCIvPjxjaXJjbGUgY3g9IjE3OC4yNSIgY3k9IjU3OC4yNSIgcj0iMS4xIiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjMyIi8+PGNpcmNsZSBjeD0iNTUwIiBjeT0iNTkwIiByPSI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4yOCIvPjxjaXJjbGUgY3g9IjU0Ny4yIiBjeT0iNTg3LjIiIHI9IjEuNzYiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMjIiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjIzMCIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSI4OC45NSIgY3k9IjIyOC45NSIgcj0iMSIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yOCIvPjxjaXJjbGUgY3g9IjIzMCIgY3k9IjIwMCIgcj0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMjgiLz48Y2lyY2xlIGN4PSIyMjguNiIgY3k9IjE5OC42IiByPSIxIiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjIyIi8+PGNpcmNsZSBjeD0iMzYwIiBjeT0iMTgwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMjIiLz48Y2lyY2xlIGN4PSIzNTIuNjUiIGN5PSIxNzIuNjUiIHI9IjQuNjIiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMTgiLz48Y2lyY2xlIGN4PSI0ODAiIGN5PSIyNjAiIHI9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjI1Ii8+PGNpcmNsZSBjeD0iNDc3LjkiIGN5PSIyNTcuOSIgcj0iMS4zMiIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yMCIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjQ0MCIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMyIvPjxjaXJjbGUgY3g9IjE1OC45NSIgY3k9IjQzOC45NSIgcj0iMSIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yNCIvPjwvc3ZnPg==\");\n  --dfy-corner: url(\"data:image/webp;base64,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\");\n}\n\n/* 1. Send button: iron bowl; empty when the draft is empty, rice when it has content. */\n[data-composer-card] button[class*='primary']:not([data-sending]):not(:has(> svg > rect)) {\n  width: 42px;\n  height: 40px;\n  min-width: 42px;\n  padding: 0;\n  border: none;\n  border-radius: 0;\n  background-color: transparent !important;\n  background-image: var(--dfy-bowl-empty);\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: 40px 40px;\n  box-shadow: none !important;\n  color: transparent;\n  opacity: 0.8;\n  transition: opacity 140ms ease, filter 140ms ease;\n}\n[data-composer-card] button[class*='primary']:not([data-sending]):not(:has(> svg > rect)):not(:disabled) {\n  background-image: var(--dfy-bowl-rice);\n  opacity: 1;\n}\n[data-composer-card] button[class*='primary']:not([data-sending]):not(:has(> svg > rect)) > svg {\n  display: none !important;\n}\n[data-composer-card] button[class*='primary']:not([data-sending]):not(:has(> svg > rect)):hover:not(:disabled) {\n  background-color: transparent !important;\n  filter: drop-shadow(0 0 6px rgba(244, 217, 158, 0.55));\n}\n\n/* 2. Right-side environment panel: nearly transparent, gold outline. */\n[data-session-panel] {\n  background: linear-gradient(180deg, rgba(13, 36, 62, 0.14), rgba(6, 18, 32, 0.06)) !important;\n  box-shadow: 0 0 0 1px var(--dfy-gold-line), 0 16px 38px rgba(0, 0, 0, 0.30) !important;\n}\n[data-session-panel] [data-session-panel-section] {\n  background: transparent !important;\n}\n\n/* 3. Composer: remove the black bottom seat, nearly transparent card, gold edge. */\n[data-composer-seat] {\n  background: transparent !important;\n}\n[data-composer-card] {\n  background-color: rgba(7, 19, 34, 0.10) !important;\n  background-image: linear-gradient(180deg, rgba(19, 48, 79, 0.12), rgba(6, 18, 32, 0.05));\n  border: 1px solid var(--dfy-gold-line);\n  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(222, 186, 117, 0.11) !important;\n}\n\n/* 4. Gold borders on primary surfaces. */\n:is(:dsh(ui-primitives/UserMessageBubble.bubble)) {\n  border: 1px solid rgba(222, 186, 117, 0.42);\n  background-color: color-mix(in srgb, var(--dsw-specific-bubble) var(--dfy-user-bubble-opacity, 100%), transparent) !important;\n  box-shadow: 0 0 0 1px rgba(222, 186, 117, 0.08) inset;\n}\n:is(:dsh(ui-sidebar/SidebarRoot.newSession)) {\n  border-color: var(--dfy-gold-line) !important;\n  background-color: rgba(7, 19, 34, 0.12) !important;\n  box-shadow: 0 0 15px rgba(222, 186, 117, 0.12), inset 0 0 0 1px rgba(222, 186, 117, 0.13) !important;\n}\n:is(:dsh(ui-sidebar/SidebarRoot.newSession)):hover {\n  background-color: rgba(19, 48, 79, 0.20) !important;\n}\n:is(:dsh(ui-layout/AppFrame.sidebarCol)) {\n  border-right-color: rgba(222, 186, 117, 0.42) !important;\n  box-shadow: inset -1px 0 0 rgba(222, 186, 117, 0.16);\n}\n:is(:dsh(ui-sidebar/SidebarRoot.root)) {\n  background-image: var(--dfy-corner) !important;\n  background-position: top right !important;\n  background-size: 128px 128px !important;\n  background-repeat: no-repeat !important;\n}\n.dfy-theme-brand-name {\n  color: var(--dfy-gold-bright) !important;\n  text-shadow: 0 0 12px rgba(222, 186, 117, 0.28);\n}\n\n/* 5. Sidebar small icons: gold fish, puzzle, clock, bubbles. */\n:is(:dsh(ui-sidebar/SidebarRoot.panelGlyph)) {\n  color: var(--dfy-gold) !important;\n}\n[class*='panelList'] button[aria-label='插件'] [class*='panelGlyph'] {\n  background-image: var(--dfy-icon-plugins) !important;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: contain;\n}\n[class*='panelList'] button[aria-label='自动化任务'] [class*='panelGlyph'] {\n  background-image: var(--dfy-icon-automation) !important;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: contain;\n}\n[class*='panelList'] button[aria-label='更多'] [class*='panelGlyph'] {\n  background-image: var(--dfy-icon-more) !important;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: contain;\n}\n[class*='panelList'] button[aria-label='插件'] [class*='panelGlyph'] > *,\n[class*='panelList'] button[aria-label='自动化任务'] [class*='panelGlyph'] > *,\n[class*='panelList'] button[aria-label='更多'] [class*='panelGlyph'] > * {\n  opacity: 0 !important;\n}\n[class*='newSessionContent'] > svg {\n  display: none !important;\n}\n[class*='newSessionContent']::before {\n  content: '';\n  flex: none;\n  width: 16px;\n  height: 16px;\n  background: var(--dfy-icon-new) center / contain no-repeat;\n}\n\n/* 6. Ambient fish school and bubbles behind the UI (static for performance). */\nbody::after {\n  content: '';\n  position: fixed;\n  inset: 0;\n  z-index: -1;\n  pointer-events: none;\n  background-image: var(--dfy-fish), var(--dfy-bubbles);\n  background-size: 900px 900px, 600px 600px;\n  background-repeat: repeat, repeat;\n  background-position: 0 0, 0 0;\n  opacity: 0.55;\n}\n\n/* Replace the sidebar's closing scroll fade with a fine gold divider. */\n[class*='scrollFade'] {\n  height: 1px !important;\n  bottom: 0 !important;\n  background: linear-gradient(90deg, transparent, var(--dfy-gold-line), transparent) !important;\n}\n"}
+    const BUILTIN_ASSET_URLS = {"fonts/ZCOOLKuaiLe-Regular.ttf":"plugins/@local/dsh-dafeiyu-studio/assets/ZCOOLKuaiLe-Regular-73a68704e176.ttf","settings-background.webp":"plugins/@local/dsh-dafeiyu-studio/assets/settings-background-18509d00109e.webp","theme-backdrop.webp":"plugins/@local/dsh-dafeiyu-studio/assets/theme-backdrop-4bb4c8c2a1bf.webp","theme-chibi.png":"plugins/@local/dsh-dafeiyu-studio/assets/theme-chibi-df0ccbf40bf3.png","theme-logo.png":"plugins/@local/dsh-dafeiyu-studio/assets/theme-logo-5fbaf1027d48.png"}
+
     const DICT = {
       zh: {
         section: '大肥鱼工坊',
         'page.title': '大肥鱼工坊',
-        'page.description': '这里调整的是当前主题预设自己的工坊配置。切换「自定义主题」里的预设时，页面会跟着切到那一套设置。主题背景、Logo 图片、界面不透明度和主配色仍在「自定义主题」里调整。',
+        'page.description': '这里管理当前主题的完整外观：预设切换、主页壁纸、Logo、品牌名与铭牌、基础配色、字体、页面背景和透明效果都在本插件里。切换预设会整套替换，不依赖其他主题插件。',
+        'theme.select': '主题预设',
+        'theme.hint': '切换预设会同时更换主页壁纸、Logo、名称、基础配色和整套工坊设置。',
+        'theme.active': '当前使用',
+        'theme.builtin': '内置',
+        'theme.backdrop.title': '主页壁纸',
+        'theme.backdrop.image': '壁纸图片',
+        'theme.backdrop.imageHint': '铺满整个界面的主背景图；留空时只使用主题配色。',
+        'theme.backdrop.fit': '铺放方式',
+        'theme.backdrop.fitCover': '铺满',
+        'theme.backdrop.fitContain': '适应',
+        'theme.backdrop.fitTile': '平铺',
+        'theme.backdrop.blur': '壁纸模糊',
+        'theme.backdrop.opacity': '面板不透明度',
+        'theme.brand.logo': 'Logo 图片',
+        'theme.brand.logoHint': '显示在左上角品牌区；留空时保留 DSH 默认标志。',
+        'theme.brand.name': '名称',
+        'theme.brand.nameHint': '显示在品牌区；铭牌样式时使用这段文字。',
+        'theme.brand.hideName': '隐藏名称',
+        'theme.brand.nameStyle': '名称样式',
+        'theme.brand.styleText': '文字',
+        'theme.brand.styleBadge': '铭牌',
+        'theme.hero.title': '欢迎页',
+        'theme.hero.image': '欢迎页图片',
+        'theme.hero.imageHint': '显示在欢迎页上方；留空时使用 DSH 默认图案。',
+        'theme.hero.headline': '欢迎页标题',
+        'theme.hero.headlineHint': '留空时使用 DSH 默认标题。',
+        'theme.hero.hideCode': '隐藏欢迎页代码图',
+        'theme.save': '保存',
+        'theme.jsonError': 'JSON 格式无效，请检查后再保存。',
+        'theme.variables.title': '基础配色变量（高级）',
+        'theme.variables.hint': '直接编辑当前主题的配色变量 JSON；颜色使用 light / dark 两个值，其余变量使用字符串。保存后立即应用。',
+        'theme.customCss.title': 'Custom CSS（高级）',
+        'theme.customCss.hint': '当前主题附带的 CSS，与内置预设一起保存；切换预设时会使用各自的内容。',
+        'legacy.active': '检测到旧的「自定义主题」插件仍在运行。它和本插件都会管理主题样式，可能互相覆盖；请到「插件」里停用它，然后刷新页面。',
         'logo.title': '品牌 Logo',
         'logo.size': 'Logo 大小',
-        'logo.hint': '调整左上角 Q 版大肥鱼 Logo 的显示大小；调大时品牌栏会自动撑开。Logo 图片仍在「自定义主题」里更换。',
+        'logo.hint': '调整左上角品牌 Logo 的显示大小；调大时品牌栏会自动撑开。Logo 图片在下方选择。',
         'brand.title': '铭牌文字',
         'brand.align': '文字对齐',
         'brand.alignHint': '仅当「名称样式」选择「文字」时生效；铭牌样式中的文字固定居中，位置和长度在下方「铭牌样式」里调整。',
@@ -85,9 +132,6 @@ window.__ModuleLoader__.load({
         'brand.fontSample': '大肥鱼',
         'page.autoSave': '修改会立即生效，并保存在当前主题预设里。',
         'page.localOnly': '图片与偏好只保存在本机浏览器；更换浏览器或清除站点数据后需要重新设置。',
-        'preset.title': '工坊增强',
-        'preset.enable': '启用这个预设的工坊增强',
-        'preset.hint': '自定义主题默认开启；「默认」「暖纸」等内置预设默认关闭。关闭后会恢复 DSH 官方的文案和思考状态。',
         'error.type': '只支持 GIF、WebP、PNG、JPEG 或 AVIF 图片。',
         'error.size': '图片不能超过 20 MB。',
         'error.storage': '图片保存失败；请检查浏览器的存储空间或隐私设置。',
@@ -170,7 +214,7 @@ window.__ModuleLoader__.load({
         'badge.autoLengthHint': '跟随文字内容自动收窄；关闭后使用下方的固定长度。拉长时文字会自动拉开字距，贴近两侧边框。',
         'badge.length': '铭牌长度',
         'badge.lengthHint': '关闭上方的「自动长度」后生效；数值是整块铭牌的宽度，超过左侧栏可用空间时会受限。',
-        'badge.hint': '在「自定义主题 → 名称样式」选择「铭牌」后生效。自动长度时文字居中；固定长度拉长后，文字会自动拉开字距贴近两侧边框。整块铭牌的位置和长度仍可单独调整。',
+        'badge.hint': '在「名称样式」选择「铭牌」后生效。自动长度时文字居中；固定长度拉长后，文字会自动拉开字距贴近两侧边框。整块铭牌的位置和长度仍可单独调整。',
         'asset.none': '尚未选择',
         'asset.choose': '选择图片',
         'asset.replace': '更换图片',
@@ -190,10 +234,44 @@ window.__ModuleLoader__.load({
       en: {
         section: 'Big Fish workshop',
         'page.title': 'Big Fish workshop',
-        'page.description': 'These settings belong to the active theme preset. Switching presets under Custom themes switches the whole workshop configuration. The backdrop, logo image, UI opacity, and main palette remain under Custom themes.',
+        'page.description': 'This page owns the complete appearance of the active theme: preset switching, main wallpaper, logo, brand name and nameplate, base palette, fonts, page backgrounds, and transparency. Switching a preset replaces the whole theme without another theme plugin.',
+        'theme.select': 'Theme presets',
+        'theme.hint': 'Switching a preset also replaces the main wallpaper, logo, name, base palette, and the whole workshop configuration.',
+        'theme.active': 'Active',
+        'theme.builtin': 'Built in',
+        'theme.backdrop.title': 'Main wallpaper',
+        'theme.backdrop.image': 'Wallpaper image',
+        'theme.backdrop.imageHint': 'Main background image behind the entire interface; leave empty to use the preset palette alone.',
+        'theme.backdrop.fit': 'Fit',
+        'theme.backdrop.fitCover': 'Cover',
+        'theme.backdrop.fitContain': 'Contain',
+        'theme.backdrop.fitTile': 'Tile',
+        'theme.backdrop.blur': 'Wallpaper blur',
+        'theme.backdrop.opacity': 'Panel opacity',
+        'theme.brand.logo': 'Logo image',
+        'theme.brand.logoHint': 'Shown in the top-left brand row; leave empty to keep the default DSH mark.',
+        'theme.brand.name': 'Name',
+        'theme.brand.nameHint': 'Shown in the brand row; badge style uses this text.',
+        'theme.brand.hideName': 'Hide name',
+        'theme.brand.nameStyle': 'Name style',
+        'theme.brand.styleText': 'Text',
+        'theme.brand.styleBadge': 'Badge',
+        'theme.hero.title': 'Welcome screen',
+        'theme.hero.image': 'Welcome image',
+        'theme.hero.imageHint': 'Shown above the welcome content; leave empty to keep the default DSH art.',
+        'theme.hero.headline': 'Welcome headline',
+        'theme.hero.headlineHint': 'Leave empty to use the default DSH headline.',
+        'theme.hero.hideCode': 'Hide welcome code art',
+        'theme.save': 'Save',
+        'theme.jsonError': 'Invalid JSON. Check it and save again.',
+        'theme.variables.title': 'Base palette variables (advanced)',
+        'theme.variables.hint': 'Edit the active theme palette JSON directly; colors use light / dark values, other variables use strings. It applies immediately.',
+        'theme.customCss.title': 'Custom CSS (advanced)',
+        'theme.customCss.hint': 'CSS stored with this theme preset; each preset uses its own text when switching.',
+        'legacy.active': 'The old Custom themes plugin is still running. Both plugins manage theme styles and can override each other. Disable it under Plugins, then reload this page.',
         'logo.title': 'Brand logo',
         'logo.size': 'Logo size',
-        'logo.hint': 'Adjusts the top-left chibi Big Fish logo; the brand row grows with larger sizes. The logo image itself stays under Custom themes.',
+        'logo.hint': 'Adjusts the top-left brand logo; the brand row grows with larger sizes. Choose the logo image below.',
         'brand.title': 'Nameplate text',
         'brand.align': 'Text alignment',
         'brand.alignHint': 'Only when Name style is set to “Text”. Nameplate text is always centered; use the position and length controls under Nameplate style.',
@@ -213,9 +291,6 @@ window.__ModuleLoader__.load({
         'brand.fontSample': 'Big Fish',
         'page.autoSave': 'Changes take effect immediately and are stored with the active theme preset.',
         'page.localOnly': 'Images and preferences stay in this browser. Switching browsers or clearing site data resets them.',
-        'preset.title': 'Workshop enhancement',
-        'preset.enable': 'Enable workshop enhancement for this preset',
-        'preset.hint': 'Custom themes start enabled; the built-in Default and Parchment presets start disabled. Disabling restores DSH’s own labels and thinking status.',
         'error.type': 'Only GIF, WebP, PNG, JPEG, or AVIF images are supported.',
         'error.size': 'Images must be 20 MB or smaller.',
         'error.storage': 'The image could not be saved. Check the browser’s storage space or privacy settings.',
@@ -298,7 +373,7 @@ window.__ModuleLoader__.load({
         'badge.autoLengthHint': 'Follows the text length automatically; turn off to use the fixed length below. When lengthened, the characters spread out to meet both side frames.',
         'badge.length': 'Nameplate length',
         'badge.lengthHint': 'Active after turning off “Automatic length” above; this is the full nameplate width, limited by the sidebar’s available space.',
-        'badge.hint': 'Applies when Name style is set to “Badge” under Custom themes. Text is centered in automatic mode; when the fixed length is stretched, the characters spread out to meet both side frames. The whole plate position and length are adjustable.',
+        'badge.hint': 'Applies when Name style is set to “Badge”. Text is centered in automatic mode; when the fixed length is stretched, the characters spread out to meet both side frames. The whole plate position and length are adjustable.',
         'asset.none': 'No image selected',
         'asset.choose': 'Choose image',
         'asset.replace': 'Replace image',
@@ -318,7 +393,6 @@ window.__ModuleLoader__.load({
     }
 
     const DEFAULT_SETTINGS = {
-      enabled: true,
       labels: {
         workspace: '餐桌',
         newSession: '再来一碗',
@@ -378,7 +452,6 @@ window.__ModuleLoader__.load({
           : DEFAULT_SETTINGS.labels[key]
       }
       return {
-        enabled: input.enabled !== false,
         labels: normalizedLabels,
         backgroundMotion: input.backgroundMotion === true,
         borderColor: isHexColor(input.borderColor) ? input.borderColor : '#deba75',
@@ -489,86 +562,142 @@ window.__ModuleLoader__.load({
 
     let ctxRef = null
 
-    function isBuiltinThemeKey(themeKey) {
-      return typeof themeKey === 'string'
-        && Object.prototype.hasOwnProperty.call(BUILTIN_THEMES, themeKey.toLowerCase())
-    }
-
-    function themeLocaleCode() {
+    function cloneJson(value) {
       try {
-        const active = ctxRef && ctxRef.locale && typeof ctxRef.locale.getSnapshot === 'function'
-          ? ctxRef.locale.getSnapshot().active
-          : 'zh'
-        return String(active || 'zh').toLowerCase().startsWith('zh') ? 'zh' : 'en'
+        return JSON.parse(JSON.stringify(value))
       } catch (error) {
-        return 'zh'
+        return {}
       }
     }
 
-    function presetNameForTheme(themeKey) {
-      if (!themeKey) return ''
-      const builtin = BUILTIN_THEMES[String(themeKey).toLowerCase()]
-      if (builtin) return builtin[themeLocaleCode()]
-      return String(themeKey)
+    function normalizeThemeAppearance(input) {
+      const source = input && typeof input === 'object' ? input : {}
+      const backdrop = source.backdrop && typeof source.backdrop === 'object' ? source.backdrop : {}
+      const brand = source.brand && typeof source.brand === 'object' ? source.brand : {}
+      const hero = source.hero && typeof source.hero === 'object' ? source.hero : {}
+      const variables = source.variables && typeof source.variables === 'object' && !Array.isArray(source.variables)
+        ? cloneJson(source.variables)
+        : {}
+      return {
+        variables,
+        backdrop: {
+          fit: ['cover', 'contain', 'tile'].includes(backdrop.fit) ? backdrop.fit : 'cover',
+          blur: clampNumber(backdrop.blur, 0, 50, 0),
+          opacity: clampNumber(backdrop.opacity, 0, 100, 80),
+        },
+        brand: {
+          name: typeof brand.name === 'string' ? brand.name : '',
+          hideName: brand.hideName === true,
+          nameStyle: brand.nameStyle === 'badge' ? 'badge' : 'text',
+        },
+        hero: {
+          headline: typeof hero.headline === 'string' ? hero.headline : '',
+          hideCode: hero.hideCode === true,
+        },
+      }
     }
 
-    function workshopTitleForPresetName(name) {
-      const trimmed = String(name || '').trim()
-      if (!trimmed) return ''
-      if (/工坊$/u.test(trimmed) || /workshop$/iu.test(trimmed)) return trimmed
-      return trimmed + (themeLocaleCode() === 'zh' ? '工坊' : ' workshop')
+    function canonicalThemeKey(themeKey) {
+      return LEGACY_THEME_ALIASES[themeKey] || themeKey
     }
 
-    function currentWorkshopTitle(t) {
-      if (!state.activeThemeKey) return t('section')
-      return workshopTitleForPresetName(presetNameForTheme(state.activeThemeKey))
+    function builtInThemeRecord(themeKey) {
+      const source = BUILTIN_THEME_PACK.themes && BUILTIN_THEME_PACK.themes[themeKey]
+      if (!source) return null
+      return {
+        name: themeKey,
+        builtIn: true,
+        appearance: normalizeThemeAppearance(source.appearance),
+        customCss: source.customCssFile ? (BUILTIN_THEME_CSS[themeKey] || '') : '',
+      }
     }
 
-    function loadPresetStore() {
+    function normalizeThemeRecord(themeKey, input) {
+      const source = input && typeof input === 'object' ? input : {}
+      return {
+        name: typeof source.name === 'string' && source.name.trim() ? source.name : themeKey,
+        builtIn: source.builtIn === true,
+        appearance: normalizeThemeAppearance(source.appearance),
+        customCss: typeof source.customCss === 'string' ? source.customCss : '',
+      }
+    }
+
+    function loadThemeStore() {
+      let stored = null
+      try {
+        stored = JSON.parse(localStorage.getItem(THEME_STORAGE_KEY) || 'null')
+      } catch (error) {
+        console.warn('[dafeiyu-studio] could not read theme presets', error)
+      }
+      const themes = {}
+      if (stored && stored.themes && typeof stored.themes === 'object') {
+        for (const [key, value] of Object.entries(stored.themes)) {
+          themes[key] = normalizeThemeRecord(key, value)
+        }
+      }
+      for (const themeKey of BUILTIN_THEME_ORDER) {
+        const builtIn = builtInThemeRecord(themeKey)
+        if (!builtIn) continue
+        if (!themes[themeKey]) {
+          themes[themeKey] = builtIn
+        } else if (themes[themeKey].builtIn && !themes[themeKey].customCss && builtIn.customCss) {
+          themes[themeKey].customCss = builtIn.customCss
+        }
+      }
+      const storedActive = stored && typeof stored.activeThemeKey === 'string'
+        ? canonicalThemeKey(stored.activeThemeKey)
+        : null
+      const activeThemeKey = storedActive && themes[storedActive] ? storedActive : DEFAULT_THEME_KEY
+      const assetSeedVersion = stored && Number.isInteger(stored.assetSeedVersion)
+        ? stored.assetSeedVersion
+        : 0
+      return { activeThemeKey, themes, assetSeedVersion }
+    }
+
+    function loadPresetStore(preferredActiveKey) {
+      let parsed = null
       try {
         const stored = localStorage.getItem(PRESET_STORAGE_KEY)
         if (stored) {
-          const parsed = JSON.parse(stored)
-          if (parsed && parsed.presets && typeof parsed.presets === 'object') {
-            const presets = {}
-            for (const [key, value] of Object.entries(parsed.presets)) {
-              presets[key] = normalizeSettings(value)
-            }
-            const activeThemeKey = typeof parsed.activeThemeKey === 'string' ? parsed.activeThemeKey : null
-            return {
-              activeThemeKey,
-              presets,
-              settings: activeThemeKey && presets[activeThemeKey]
-                ? presets[activeThemeKey]
-                : normalizeSettings(DEFAULT_SETTINGS),
-              fromLegacy: false,
-            }
-          }
+          parsed = JSON.parse(stored)
         }
       } catch (error) {
         console.warn('[dafeiyu-studio] could not read preset settings', error)
       }
+      const presets = {}
+      if (parsed && parsed.presets && typeof parsed.presets === 'object') {
+        for (const [rawKey, value] of Object.entries(parsed.presets)) {
+          const key = canonicalThemeKey(rawKey)
+          if (!presets[key]) presets[key] = normalizeSettings(value)
+        }
+      }
+      for (const [themeKey, value] of Object.entries(BUILTIN_THEME_PACK.workshopPresets || {})) {
+        if (!presets[themeKey]) presets[themeKey] = normalizeSettings(value)
+      }
+      const storedActive = parsed && typeof parsed.activeThemeKey === 'string'
+        ? canonicalThemeKey(parsed.activeThemeKey)
+        : null
+      const activeThemeKey = preferredActiveKey && presets[preferredActiveKey]
+        ? preferredActiveKey
+        : storedActive && presets[storedActive]
+          ? storedActive
+          : DEFAULT_THEME_KEY
       return {
-        activeThemeKey: null,
-        presets: {},
-        settings: loadSettings(),
-        fromLegacy: true,
+        activeThemeKey,
+        presets,
+        settings: presets[activeThemeKey] || normalizeSettings(DEFAULT_SETTINGS),
+        fromLegacy: false,
       }
     }
 
-    function createPresetForTheme(themeKey, sourceSettings) {
-      const preset = normalizeSettings(sourceSettings || DEFAULT_SETTINGS)
-      if (isBuiltinThemeKey(themeKey)) preset.enabled = false
-      else if (!sourceSettings) preset.enabled = true
-      return preset
-    }
-
-    const loadedPresetStore = loadPresetStore()
+    const loadedThemeStore = loadThemeStore()
+    const loadedPresetStore = loadPresetStore(loadedThemeStore.activeThemeKey)
     const state = {
       activeThemeKey: loadedPresetStore.activeThemeKey,
       presets: loadedPresetStore.presets,
       settings: loadedPresetStore.settings,
-      legacyImport: loadedPresetStore.fromLegacy,
+      themes: loadedThemeStore.themes,
+      assetSeedVersion: loadedThemeStore.assetSeedVersion,
       assets: {
         statusIcon: null,
         rightPanelBackground: null,
@@ -578,6 +707,9 @@ window.__ModuleLoader__.load({
         cornerBackground: null,
         composerSendDefault: null,
         brandFont: null,
+        themeBackdrop: null,
+        brandLogo: null,
+        heroImage: null,
       },
     }
     const listeners = new Set()
@@ -592,6 +724,23 @@ window.__ModuleLoader__.load({
       } catch (error) {
         console.warn('[dafeiyu-studio] could not save preset settings', error)
       }
+    }
+
+    function saveThemeStore() {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify({
+          version: 1,
+          activeThemeKey: state.activeThemeKey,
+          assetSeedVersion: state.assetSeedVersion,
+          themes: state.themes,
+        }))
+      } catch (error) {
+        console.warn('[dafeiyu-studio] could not save theme presets', error)
+      }
+    }
+
+    function activeThemeRecord() {
+      return state.themes[state.activeThemeKey] || null
     }
 
     function subscribe(listener) {
@@ -615,7 +764,6 @@ window.__ModuleLoader__.load({
       state.settings = normalized
       if (state.activeThemeKey) {
         state.presets = { ...state.presets, [state.activeThemeKey]: normalized }
-        state.legacyImport = false
         savePresetStore()
       } else {
         saveSettings(normalized)
@@ -646,6 +794,54 @@ window.__ModuleLoader__.load({
         ...state.settings,
         badge: { ...state.settings.badge, [key]: value },
       })
+    }
+
+    function commitActiveTheme(theme) {
+      state.themes = {
+        ...state.themes,
+        [state.activeThemeKey]: normalizeThemeRecord(state.activeThemeKey, theme),
+      }
+      saveThemeStore()
+      refreshThemeCssResolution()
+      notify()
+    }
+
+    function updateActiveThemeAppearance(section, patch) {
+      const theme = activeThemeRecord()
+      if (!theme) return
+      const appearance = normalizeThemeAppearance(theme.appearance)
+      if (section === 'variables') {
+        appearance.variables = { ...appearance.variables, ...patch }
+      } else {
+        appearance[section] = { ...appearance[section], ...patch }
+      }
+      const next = normalizeThemeAppearance(appearance)
+      commitActiveTheme({ ...theme, appearance: next })
+    }
+
+    function setThemeBackdropValue(key, value) {
+      updateActiveThemeAppearance('backdrop', { [key]: value })
+    }
+
+    function setThemeBrandValue(key, value) {
+      updateActiveThemeAppearance('brand', { [key]: value })
+    }
+
+    function setThemeHeroValue(key, value) {
+      updateActiveThemeAppearance('hero', { [key]: value })
+    }
+
+    function setActiveThemeVariables(variables) {
+      const theme = activeThemeRecord()
+      if (!theme) return
+      const appearance = normalizeThemeAppearance({ ...theme.appearance, variables })
+      commitActiveTheme({ ...theme, appearance })
+    }
+
+    function setActiveThemeCustomCss(text) {
+      const theme = activeThemeRecord()
+      if (!theme) return
+      commitActiveTheme({ ...theme, customCss: typeof text === 'string' ? text : '' })
     }
 
     let dbPromise = null
@@ -714,6 +910,7 @@ window.__ModuleLoader__.load({
         URL.revokeObjectURL(previous.url)
       }
       state.assets = { ...state.assets, [key]: asset }
+      if (key === 'themeBackdrop') refreshThemeCssResolution()
       notify()
     }
 
@@ -791,8 +988,12 @@ window.__ModuleLoader__.load({
         cornerBackground: null,
         composerSendDefault: null,
         brandFont: null,
+        themeBackdrop: null,
+        brandLogo: null,
+        heroImage: null,
         ...loaded,
       }
+      refreshThemeCssResolution()
       notify()
     }
 
@@ -810,25 +1011,19 @@ window.__ModuleLoader__.load({
         cornerBackground: null,
         composerSendDefault: null,
         brandFont: null,
+        themeBackdrop: null,
+        brandLogo: null,
+        heroImage: null,
       }
     }
 
     // ---------------------------------------------------------------------
-    // Follow the preset selected in the installed Custom themes plugin
+    // Local theme presets. This plugin owns every visual layer.
     // ---------------------------------------------------------------------
 
-    let refreshNavLabel = () => {}
     let assetsLoadedForTheme = null
 
-    function themeEndpoint(query = '') {
-      return new URL(`/api/dsh-custom-themes/settings${query}`, window.location.origin).href
-    }
-
-    function themeRequestHeaders() {
-      return { 'X-DSH-Custom-Themes': '1' }
-    }
-
-    const CUSTOM_THEME_CSS_ANCHOR = '#dsh-custom-themes'
+    const THEME_CSS_ANCHOR = '#dafeiyu-studio'
     let customThemeCssSource = ''
     let customThemeCssResolved = ''
 
@@ -858,23 +1053,110 @@ window.__ModuleLoader__.load({
         (_, last, moduleName, localName) => {
           const found = moduleClass(moduleName, localName)
           if (!found) return ':not(*)'
-          const own = `:is(.${found}, ${CUSTOM_THEME_CSS_ANCHOR})`
+          const own = `:is(.${found}, ${THEME_CSS_ANCHOR})`
           return last ? `${own}:is([class="${found}"], [class$=" ${found}"])` : own
         },
       )
     }
 
+    function themeVariableCss(variables) {
+      const shared = []
+      const light = []
+      const dark = []
+      const safe = (value) => typeof value === 'string' && !/[;{}]|<\/style/i.test(value)
+      for (const [name, value] of Object.entries(variables || {})) {
+        if (!/^--[A-Za-z0-9_-]+$/.test(name)) continue
+        if (typeof value === 'string') {
+          if (safe(value)) shared.push(`${name}: ${value}`)
+        } else if (value && typeof value === 'object') {
+          if (safe(value.light)) light.push(`${name}: ${value.light}`)
+          if (safe(value.dark)) dark.push(`${name}: ${value.dark}`)
+        }
+      }
+      let css = ''
+      if (shared.length) css += `body {\n${shared.map((line) => `  ${line};`).join('\n')}\n}\n`
+      if (light.length) css += `body:not([data-ds-dark-theme]) {\n${light.map((line) => `  ${line};`).join('\n')}\n}\n`
+      if (dark.length) css += `body[data-ds-dark-theme] {\n${dark.map((line) => `  ${line};`).join('\n')}\n}\n`
+      if (variables && variables['--dsw-alias-bg-base']) css += 'body { background-color: var(--dsw-alias-bg-base); }\n'
+      return css
+    }
+
+    function themeBackdropCss(theme, imageUrl) {
+      if (!imageUrl) return ''
+      const backdrop = theme.appearance.backdrop
+      const fits = {
+        cover: 'center / cover no-repeat',
+        contain: 'center / contain no-repeat',
+        tile: 'top left / auto repeat',
+      }
+      const blur = backdrop.blur
+      const opacity = backdrop.opacity
+      return `
+body::before {
+  content: '';
+  position: fixed;
+  inset: ${-2 * blur}px;
+  z-index: -1;
+  pointer-events: none;
+  background: url(${cssString(imageUrl)}) ${fits[backdrop.fit] || fits.cover};
+  ${blur ? `filter: blur(${blur}px);` : ''}
+}
+:is(:dsh(ui-layout/AppFrame.frame), :dsh(ui-layout/AppFrame.centerCol), :dsh(ui-sidebar/SidebarRoot.root)) {
+  background: transparent;
+}
+:is(:dsh(ui-layout/AppFrame.sidebarCol)) {
+  background: color-mix(in srgb, var(--dsw-specific-sidebar-fill) ${opacity}%, transparent);
+}
+:is(:dsh(ui-conversation/skeleton/ConversationRoot.root), :dsh(ui-layout/AppFrame.mainPanel)[data-global-panel]) {
+  background: color-mix(in srgb, var(--dsw-alias-bg-base) ${opacity}%, transparent);
+}
+:is(:dsh(ui-layout/AppFrame.mainPanel)[data-global-panel]) :is(:dsh(ui-conversation/skeleton/ConversationRoot.root)) {
+  background: transparent;
+}
+`
+    }
+
+    function themeHeroCss(theme) {
+      const hero = theme.appearance.hero
+      let css = ''
+      if (hero.headline) {
+        css += `
+:is(:dsh(ui-conversation/skeleton/HeroShell.titleGroup)) > * {
+  display: none;
+}
+:is(:dsh(ui-conversation/skeleton/HeroShell.titleGroup))::after {
+  content: ${cssString(hero.headline)};
+}
+`
+      }
+      if (hero.hideCode) {
+        css += `
+:is(:dsh(ui-brand-official/home-whale/PixelWhale.canvas)) {
+  display: none;
+}
+`
+      }
+      return css
+    }
+
+    function activeThemeCssSource() {
+      const theme = activeThemeRecord()
+      if (!theme) return ''
+      const parts = [
+        themeVariableCss(theme.appearance.variables),
+        themeBackdropCss(theme, state.assets.themeBackdrop && state.assets.themeBackdrop.url),
+        themeHeroCss(theme),
+        typeof theme.customCss === 'string' ? theme.customCss : '',
+      ]
+      return parts.filter((part) => part && part.trim()).join('\n')
+    }
+
     function refreshThemeCssResolution() {
+      customThemeCssSource = activeThemeCssSource()
       const next = resolveDshSelectors(customThemeCssSource)
       if (next === customThemeCssResolved) return
       customThemeCssResolved = next
       if (runtimeActive) renderRuntimeStyle()
-    }
-
-    function updateCustomThemeCss(text) {
-      if (typeof text !== 'string' || text === customThemeCssSource) return
-      customThemeCssSource = text
-      refreshThemeCssResolution()
     }
 
     function mixHexColor(from, to, amount) {
@@ -918,152 +1200,91 @@ window.__ModuleLoader__.load({
 `)
     }
 
-    async function adoptThemeKey(themeKey) {
-      if (typeof themeKey !== 'string' || !themeKey) return
-      let changed = false
-      if (!state.activeThemeKey) {
-        if (state.legacyImport) {
-          const migrated = normalizeSettings(state.settings)
-          if (isBuiltinThemeKey(themeKey)) migrated.enabled = false
-          state.presets = { ...state.presets, [themeKey]: migrated }
-          state.activeThemeKey = themeKey
-          state.settings = migrated
-          state.legacyImport = false
-          savePresetStore()
-        } else {
-          const preset = state.presets[themeKey] || createPresetForTheme(themeKey)
-          state.presets = { ...state.presets, [themeKey]: preset }
-          state.activeThemeKey = themeKey
-          state.settings = preset
-          savePresetStore()
-        }
-        changed = true
-      } else if (state.activeThemeKey !== themeKey) {
-        state.presets = { ...state.presets, [state.activeThemeKey]: state.settings }
-        const preset = state.presets[themeKey] || createPresetForTheme(themeKey)
-        state.presets = { ...state.presets, [themeKey]: preset }
-        state.activeThemeKey = themeKey
-        state.settings = preset
-        state.legacyImport = false
-        savePresetStore()
-        changed = true
-      }
+    const BUILTIN_ASSET_SEED_VERSION = 1
 
-      if (state.activeThemeKey === themeKey && assetsLoadedForTheme !== themeKey) {
-        if (state.legacyImport || changed) await migrateLegacyAssets(themeKey)
-        const requested = themeKey
-        await loadAssetsForTheme(requested)
-        if (state.activeThemeKey === requested) assetsLoadedForTheme = requested
-      }
-
-      if (changed) {
-        notify()
-        refreshNavLabel()
-      }
-    }
-
-    async function syncActiveThemeFromServer(signal) {
-      const response = await fetch(themeEndpoint(), {
-        headers: themeRequestHeaders(),
-        credentials: 'same-origin',
-        cache: 'no-store',
-        signal,
-      })
-      if (!response.ok) return
-      const payload = await response.json()
-      const customCss = payload && payload.settings && payload.settings.css
-      if (customCss && typeof customCss.text === 'string') {
-        updateCustomThemeCss(customCss.text)
-      }
-      const activeTheme = payload && typeof payload.activeTheme === 'string'
-        ? payload.activeTheme
-        : null
-      if (activeTheme) await adoptThemeKey(activeTheme)
-    }
-
-    function startThemeSync(ctx) {
-      const controller = new AbortController()
-      let stopped = false
-      let queued = false
-      let running = false
-      let retryTimer = 0
-      let retryDelay = 1500
-
-      function sleep(ms) {
-        return new Promise((resolve) => {
-          retryTimer = window.setTimeout(resolve, ms)
-        })
-      }
-
-      function requestSync() {
-        queued = true
-        if (running) return
-        running = true
-        void (async () => {
-          while (!stopped && queued) {
-            queued = false
-            try {
-              await syncActiveThemeFromServer(controller.signal)
-            } catch (error) {
-              if (!stopped && !controller.signal.aborted) {
-                console.warn('[dafeiyu-studio] could not read active theme preset', error)
-              }
-            }
-          }
-          running = false
-        })()
-      }
-
-      async function watchLoop() {
-        while (!stopped) {
+    async function seedBuiltinThemeAssets() {
+      if (state.assetSeedVersion >= BUILTIN_ASSET_SEED_VERSION) return
+      let complete = true
+      for (const [themeKey, source] of Object.entries(BUILTIN_THEME_PACK.themes || {})) {
+        const assets = source.assets && typeof source.assets === 'object' ? source.assets : {}
+        for (const [assetKey, sourceName] of Object.entries(assets)) {
+          if (!ASSET_KEYS.includes(assetKey)) continue
+          const dbKey = assetDbKey(themeKey, assetKey)
           try {
-            const response = await fetch(themeEndpoint('?watch'), {
-              headers: themeRequestHeaders(),
-              credentials: 'same-origin',
-              cache: 'no-store',
-              signal: controller.signal,
+            const existing = await dbGet(dbKey)
+            if (existing && existing.blob instanceof Blob) continue
+            const reference = BUILTIN_ASSET_URLS[sourceName]
+            if (!reference) continue
+            const response = await fetch(new URL(reference, document.baseURI).href)
+            if (!response.ok) throw new Error(`HTTP ${response.status}`)
+            const blob = await response.blob()
+            await dbPut(dbKey, {
+              blob,
+              name: sourceName.split('/').pop() || assetKey,
+              type: blob.type || '',
             })
-            if (!response.ok || !response.body) throw new Error('theme watch unavailable')
-            retryDelay = 1500
-            const reader = response.body.getReader()
-            const decoder = new TextDecoder()
-            let buffer = ''
-            while (!stopped) {
-              const { done, value } = await reader.read()
-              if (done) break
-              buffer += decoder.decode(value, { stream: true })
-              if (buffer.includes('data:')) {
-                buffer = ''
-                requestSync()
-              }
-              if (buffer.length > 8192) buffer = buffer.slice(-1024)
-            }
           } catch (error) {
-            if (stopped || controller.signal.aborted) break
+            complete = false
+            console.warn('[dafeiyu-studio] could not seed built-in asset', themeKey, assetKey, error)
           }
-          if (stopped) break
-          await sleep(retryDelay)
-          retryDelay = Math.min(retryDelay * 1.6, 15000)
         }
       }
-
-      if (state.activeThemeKey && assetsLoadedForTheme !== state.activeThemeKey) {
-        const requested = state.activeThemeKey
-        loadAssetsForTheme(requested).then(() => {
-          if (state.activeThemeKey === requested) assetsLoadedForTheme = requested
-        }).catch((error) => {
-          console.warn('[dafeiyu-studio] could not load initial images', error)
-        })
+      if (complete) {
+        state.assetSeedVersion = BUILTIN_ASSET_SEED_VERSION
+        saveThemeStore()
       }
-      refreshNavLabel()
-      requestSync()
-      void watchLoop()
+    }
 
-      return () => {
-        stopped = true
-        controller.abort()
-        if (retryTimer) window.clearTimeout(retryTimer)
+    async function selectTheme(themeKey) {
+      if (typeof themeKey !== 'string' || !state.themes[themeKey] || state.activeThemeKey === themeKey) return false
+      if (state.activeThemeKey) {
+        state.presets = { ...state.presets, [state.activeThemeKey]: state.settings }
       }
+      let preset = state.presets[themeKey]
+      if (!preset) {
+        const seeded = BUILTIN_THEME_PACK.workshopPresets && BUILTIN_THEME_PACK.workshopPresets[themeKey]
+        preset = normalizeSettings(seeded || DEFAULT_SETTINGS)
+        state.presets = { ...state.presets, [themeKey]: preset }
+      }
+      state.activeThemeKey = themeKey
+      state.settings = preset
+      savePresetStore()
+      saveThemeStore()
+      releaseAssets()
+      assetsLoadedForTheme = null
+      refreshThemeCssResolution()
+      notify()
+      const requested = themeKey
+      await loadAssetsForTheme(requested)
+      if (state.activeThemeKey === requested) {
+        assetsLoadedForTheme = requested
+        refreshThemeCssResolution()
+        notify()
+      }
+      return true
+    }
+
+    function startThemeRuntime() {
+      if (!state.themes[state.activeThemeKey]) state.activeThemeKey = DEFAULT_THEME_KEY
+      if (!state.presets[state.activeThemeKey]) {
+        const seeded = BUILTIN_THEME_PACK.workshopPresets && BUILTIN_THEME_PACK.workshopPresets[state.activeThemeKey]
+        state.presets = { ...state.presets, [state.activeThemeKey]: normalizeSettings(seeded || DEFAULT_SETTINGS) }
+        state.settings = state.presets[state.activeThemeKey]
+      }
+      savePresetStore()
+      saveThemeStore()
+      refreshThemeCssResolution()
+      const requested = state.activeThemeKey
+      void (async () => {
+        await seedBuiltinThemeAssets()
+        if (assetsLoadedForTheme !== state.activeThemeKey) await loadAssetsForTheme(state.activeThemeKey)
+        if (state.activeThemeKey === requested) assetsLoadedForTheme = requested
+        refreshThemeCssResolution()
+        notify()
+      })().catch((error) => {
+        console.warn('[dafeiyu-studio] could not initialize theme assets', error)
+      })
+      return () => {}
     }
 
     // ---------------------------------------------------------------------
@@ -1128,41 +1349,41 @@ window.__ModuleLoader__.load({
 /* The host's brand row gives its name area the remaining width after the logo.
    Use that width for both text and nameplate styles, with a setting-driven
    alignment. The nameplate is a compact slot wrapper rather than a full bar. */
-[class*="brandIdentity"]:has(.dsh-custom-themes-brand-name) {
+[class*="brandIdentity"]:has(.dfy-theme-brand-name) {
   flex: 1 1 auto !important;
   min-width: 0 !important;
   height: auto !important;
 }
-[class*="brandName"]:has(.dsh-custom-themes-brand-name) {
+[class*="brandName"]:has(.dfy-theme-brand-name) {
   flex: 1 1 auto !important;
   min-width: 0 !important;
   height: auto !important;
   justify-content: var(--dfy-brand-align, center) !important;
 }
-[class*="brandName"]:has(.dsh-custom-themes-brand-name[data-badge]) {
+[class*="brandName"]:has(.dfy-theme-brand-name[data-badge]) {
   justify-content: var(--dfy-badge-align, center) !important;
 }
-.dsh-custom-themes-brand-name {
+.dfy-theme-brand-name {
   font-family: var(--dfy-brand-font, inherit) !important;
 }
-[class*="brandIdentity"] .dsh-custom-themes-brand-mark {
+[class*="brandIdentity"] .dfy-theme-brand-mark {
   height: var(--dfy-brand-logo-size, 40px) !important;
   width: var(--dfy-brand-logo-size, 40px) !important;
   max-width: none !important;
   max-height: none !important;
   object-fit: contain !important;
 }
-[class*="brandIdentity"]:has(.dsh-custom-themes-brand-mark) {
+[class*="brandIdentity"]:has(.dfy-theme-brand-mark) {
   height: auto !important;
   min-height: var(--dfy-brand-logo-size, 40px) !important;
 }
-[class*="logoRow"]:has(.dsh-custom-themes-brand-mark) {
+[class*="logoRow"]:has(.dfy-theme-brand-mark) {
   height: auto !important;
   min-height: 60px !important;
 }
 /* Compact plaque: the direct slot wrapper owns the carved frame/fill and the
    inner base badge becomes transparent text. Rails stop at the crescent sides. */
-[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) {
+[class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge]) {
   position: relative !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -1187,7 +1408,7 @@ window.__ModuleLoader__.load({
   color: var(--dfy-badge-text, var(--dsw-alias-label-primary-inverted)) !important;
   isolation: isolate;
 }
-[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) > .dsh-custom-themes-brand-name[data-badge] {
+[class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge]) > .dfy-theme-brand-name[data-badge] {
   position: relative;
   z-index: 1;
   display: block !important;
@@ -1214,8 +1435,8 @@ window.__ModuleLoader__.load({
   text-overflow: ellipsis !important;
 }
 /* Carved crescent sides; the top/bottom frame rails remain on the plate. */
-[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::before,
-[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::after {
+[class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge])::before,
+[class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge])::after {
   content: "";
   position: absolute;
   top: 0;
@@ -1229,10 +1450,10 @@ window.__ModuleLoader__.load({
   background-repeat: no-repeat !important;
   transform-origin: center;
 }
-[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::before {
+[class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge])::before {
   left: 0;
 }
-[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::after {
+[class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge])::after {
   right: 0;
   transform: scaleX(-1);
 }
@@ -1306,6 +1527,62 @@ window.__ModuleLoader__.load({
   color: var(--dsw-alias-label-secondary, #a5c0df);
   font-size: 12px;
   line-height: 1.5;
+}
+.dfy-studio-theme-hint {
+  margin-bottom: 10px;
+}
+.dfy-studio-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+.dfy-studio-theme {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-height: 62px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: var(--dsw-radius-lg, 12px);
+  background: var(--dsw-alias-bg-module-platform, rgba(11, 28, 47, 0.52));
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.dfy-studio-theme:hover:not(.is-active) {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 197, 255, 0.10));
+}
+.dfy-studio-theme.is-active {
+  border-color: var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
+  background: var(--dsw-alias-appearance-selected-fill, var(--dsw-alias-state-business-tertiary, rgba(61, 141, 205, 0.22)));
+  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
+}
+.dfy-studio-theme-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dfy-studio-theme-state {
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 11px;
+}
+.dfy-studio-source {
+  display: grid;
+  gap: 8px;
+}
+.dfy-studio-source textarea {
+  min-height: 190px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.dfy-studio-editor-actions {
+  display: flex;
+  justify-content: flex-end;
 }
 .dfy-studio-check {
   display: inline-flex;
@@ -1689,6 +1966,16 @@ window.__ModuleLoader__.load({
   font-size: 12px;
   overflow-wrap: anywhere;
 }
+.dfy-studio-warning {
+  padding: 10px 12px;
+  border: 0.5px solid var(--dsw-alias-state-warn-primary, #d6a54a);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #d6a54a) 12%, transparent);
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 .dfy-studio-footer {
   display: grid;
   gap: 2px;
@@ -1713,7 +2000,6 @@ window.__ModuleLoader__.load({
     function buildRuntimeCss() {
       const settings = state.settings
       let css = PAGE_CSS
-      if (!settings.enabled) return css
       if (customThemeCssResolved) css += `\n${customThemeCssResolved}`
       const borderCss = borderOverrideCss()
       if (borderCss) css += `\n${borderCss}`
@@ -1728,9 +2014,9 @@ window.__ModuleLoader__.load({
       css += STATUS_CSS + NAMEPLATE_CSS
       css += `\n:root { --dfy-status-icon-height: ${settings.thinking.iconHeight}px; --dfy-user-bubble-opacity: ${settings.userBubbleOpacity}%; --dfy-brand-logo-size: ${settings.brandLogoSize}px; --dfy-corner-color: ${cssColor(settings.cornerColor, '#deba75')}; }`
       const brandAlign = { center: 'center', left: 'flex-start', right: 'flex-end' }[settings.brandAlign] || 'center'
-      css += `\n[class*="brandName"]:has(.dsh-custom-themes-brand-name) { --dfy-brand-align: ${brandAlign}; }`
+      css += `\n[class*="brandName"]:has(.dfy-theme-brand-name) { --dfy-brand-align: ${brandAlign}; }`
       const badgeAlign = { center: 'center', left: 'flex-start', right: 'flex-end' }[settings.badge.position] || 'center'
-      css += `\n[class*="brandName"]:has(.dsh-custom-themes-brand-name[data-badge]) { --dfy-badge-align: ${badgeAlign}; }`
+      css += `\n[class*="brandName"]:has(.dfy-theme-brand-name[data-badge]) { --dfy-badge-align: ${badgeAlign}; }`
       const brandFont = state.assets.brandFont
       if (brandFont && brandFont.url) {
         const format = fontFormatForAsset(brandFont)
@@ -1819,7 +2105,7 @@ body [data-composer-card] {
         ? cssColor(badge.text, '#071322')
         : 'var(--dsw-alias-label-primary-inverted)'
       css += `
-[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) {
+[class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge]) {
   --dfy-badge-color: ${badgeBackground};
   --dfy-badge-text: ${badgeText};
   --dfy-badge-opacity: ${badge.backgroundOpacity}%;
@@ -1830,10 +2116,10 @@ body [data-composer-card] {
 `
       if (!badge.autoLength) {
         css += `
-body [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) {
+body [class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge]) {
   padding: 0 12px !important;
 }
-body [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) > .dsh-custom-themes-brand-name[data-badge] {
+body [class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge]) > .dfy-theme-brand-name[data-badge] {
   flex: 1 1 auto !important;
   width: 100% !important;
   text-align: justify !important;
@@ -2095,7 +2381,7 @@ body [data-changed-files] {
     }
 
     function scanRunning() {
-      if (!runtimeActive || !state.settings.enabled) return
+      if (!runtimeActive) return
       const current = new Set(document.querySelectorAll('[data-chat-running]'))
       for (const element of current) {
         if (!runningControllers.has(element)) {
@@ -2120,7 +2406,7 @@ body [data-changed-files] {
     }
 
     function refreshRunning() {
-      if (!runtimeActive || !state.settings.enabled) return
+      if (!runtimeActive) return
       scanRunning()
       for (const controller of runningControllers.values()) controller.update()
     }
@@ -2133,10 +2419,6 @@ body [data-changed-files] {
     function refreshRuntime() {
       if (!runtimeActive) return
       renderRuntimeStyle()
-      if (!state.settings.enabled) {
-        disposeRunningControllers()
-        return
-      }
       refreshRunning()
     }
 
@@ -2585,14 +2867,77 @@ body [data-changed-files] {
       )
     }
 
+    function ThemeSourceEditor({ t, title, hint, value, onSave, json = false }) {
+      const [draft, setDraft] = useState(value)
+      const [error, setError] = useState('')
+      useEffect(() => {
+        setDraft(value)
+        setError('')
+      }, [value])
+      function save() {
+        let next = draft
+        if (json) {
+          try {
+            next = JSON.parse(draft)
+          } catch (parseError) {
+            setError(t('theme.jsonError'))
+            return
+          }
+          if (!next || typeof next !== 'object' || Array.isArray(next)) {
+            setError(t('theme.jsonError'))
+            return
+          }
+        }
+        setError('')
+        onSave(next)
+      }
+      return h(StudioCard, { title },
+        h('div', { className: 'dfy-studio-source' },
+          h('p', { className: 'dfy-studio-hint' }, hint),
+          h('textarea', {
+            value: draft,
+            spellCheck: false,
+            'aria-label': title,
+            onChange: (event) => setDraft(event.target.value),
+          }),
+          error ? h('div', { className: 'dfy-studio-error', role: 'alert' }, error) : null,
+          h('div', { className: 'dfy-studio-editor-actions' },
+            h('button', {
+              type: 'button',
+              className: 'dfy-studio-button',
+              onClick: save,
+            }, t('theme.save'))
+          )
+        )
+      )
+    }
+
     function SettingsPage({ t }) {
       const [, bump] = useReducer((value) => value + 1, 0)
       const [error, setError] = useState('')
       const [busy, setBusy] = useState('')
       const [cropTarget, setCropTarget] = useState(null)
+      const [legacyThemeActive, setLegacyThemeActive] = useState(false)
       useEffect(() => subscribe(() => bump()), [])
+      useEffect(() => {
+        const legacyStyle = [...document.querySelectorAll('style')].some(
+          (element) => (element.textContent || '').includes('/* dsh-custom-themes */'),
+        )
+        const legacySection = [...document.querySelectorAll('button')].some(
+          (element) => (element.textContent || '').trim() === '自定义主题',
+        )
+        setLegacyThemeActive(legacyStyle || legacySection)
+      }, [])
       const settings = state.settings
       const assets = state.assets
+      const theme = activeThemeRecord() || { appearance: normalizeThemeAppearance({}) }
+      const themeAppearance = theme.appearance
+      const themeKeys = Object.keys(state.themes).sort((a, b) => {
+        const order = [DEFAULT_THEME_KEY, BUILTIN_ORIGINAL_KEY, BUILTIN_PARCHMENT_KEY]
+        const left = order.indexOf(a)
+        const right = order.indexOf(b)
+        return (left === -1 ? 99 : left) - (right === -1 ? 99 : right) || a.localeCompare(b)
+      })
 
       async function pickAsset(key, file) {
         setError('')
@@ -2752,23 +3097,106 @@ body [data-changed-files] {
 
       return h('div', { className: 'dfy-studio-page' },
         h('header', { className: 'dfy-studio-head' },
-          h('h2', null, currentWorkshopTitle(t)),
+          h('h2', null, t('page.title')),
           h('p', null, t('page.description'))
         ),
         error ? h('div', { className: 'dfy-studio-error', role: 'alert' }, error) : null,
-        h(StudioCard, { title: t('preset.title') },
-          h(FieldRow, { label: t('preset.enable'), hint: t('preset.hint') },
+        legacyThemeActive ? h('div', { className: 'dfy-studio-warning', role: 'status' }, t('legacy.active')) : null,
+        h(StudioCard, { title: t('theme.select') },
+          h('p', { className: 'dfy-studio-hint dfy-studio-theme-hint' }, t('theme.hint')),
+          h('div', { className: 'dfy-studio-theme-grid' },
+            themeKeys.map((key) => h('button', {
+              key,
+              type: 'button',
+              className: key === state.activeThemeKey
+                ? 'dfy-studio-theme is-active'
+                : 'dfy-studio-theme',
+              'aria-pressed': key === state.activeThemeKey,
+              onClick: () => {
+                void selectTheme(key).catch((error) => {
+                  console.error('[dafeiyu-studio] failed to switch theme', error)
+                  setError(t('error.storage'))
+                })
+              },
+            },
+            h('span', { className: 'dfy-studio-theme-name' }, state.themes[key].name || key),
+            key === state.activeThemeKey ? h('span', { className: 'dfy-studio-theme-state' }, t('theme.active')) : null
+            ))
+          )
+        ),
+        h(StudioCard, { title: t('theme.backdrop.title') },
+          assetField('themeBackdrop', assets.themeBackdrop, t('theme.backdrop.image'), t('theme.backdrop.imageHint')),
+          h(FieldRow, { label: t('theme.backdrop.fit') },
+            h(SegmentedControl, {
+              value: themeAppearance.backdrop.fit,
+              label: t('theme.backdrop.fit'),
+              options: [
+                { value: 'cover', label: t('theme.backdrop.fitCover') },
+                { value: 'contain', label: t('theme.backdrop.fitContain') },
+                { value: 'tile', label: t('theme.backdrop.fitTile') },
+              ],
+              onChange: (value) => setThemeBackdropValue('fit', value),
+            })
+          ),
+          h(FieldRow, { label: t('theme.backdrop.blur') },
+            h(RangeControl, {
+              value: themeAppearance.backdrop.blur,
+              min: 0, max: 50, step: 1, unit: 'px',
+              label: t('theme.backdrop.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setThemeBackdropValue('blur', value),
+            })
+          ),
+          h(FieldRow, { label: t('theme.backdrop.opacity') },
+            h(RangeControl, {
+              value: themeAppearance.backdrop.opacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('theme.backdrop.opacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setThemeBackdropValue('opacity', value),
+            })
+          )
+        ),
+        h(StudioCard, { title: t('theme.hero.title') },
+          assetField('heroImage', assets.heroImage, t('theme.hero.image'), t('theme.hero.imageHint')),
+          h(FieldRow, { label: t('theme.hero.headline'), hint: t('theme.hero.headlineHint') },
+            h('input', {
+              type: 'text',
+              value: themeAppearance.hero.headline,
+              'aria-label': t('theme.hero.headline'),
+              onChange: (event) => setThemeHeroValue('headline', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('theme.hero.hideCode') },
             h('label', { className: 'dfy-studio-check' },
               h('input', {
                 type: 'checkbox',
-                checked: settings.enabled,
-                'aria-label': t('preset.enable'),
-                onChange: (event) => setTopValue('enabled', event.target.checked),
+                checked: themeAppearance.hero.hideCode,
+                'aria-label': t('theme.hero.hideCode'),
+                onChange: (event) => setThemeHeroValue('hideCode', event.target.checked),
               })
             )
           )
         ),
+        h(ThemeSourceEditor, {
+          key: `theme-variables:${state.activeThemeKey}`,
+          t,
+          title: t('theme.variables.title'),
+          hint: t('theme.variables.hint'),
+          value: JSON.stringify(themeAppearance.variables, null, 2),
+          onSave: setActiveThemeVariables,
+          json: true,
+        }),
+        h(ThemeSourceEditor, {
+          key: `theme-css:${state.activeThemeKey}`,
+          t,
+          title: t('theme.customCss.title'),
+          hint: t('theme.customCss.hint'),
+          value: theme.customCss || '',
+          onSave: setActiveThemeCustomCss,
+        }),
         h(StudioCard, { title: t('logo.title') },
+          assetField('brandLogo', assets.brandLogo, t('theme.brand.logo'), t('theme.brand.logoHint')),
           h(FieldRow, { label: t('logo.size'), hint: t('logo.hint') },
             h(RangeControl, {
               value: settings.brandLogoSize,
@@ -2780,6 +3208,35 @@ body [data-changed-files] {
           )
         ),
         h(StudioCard, { title: t('brand.title') },
+          h(FieldRow, { label: t('theme.brand.name'), hint: t('theme.brand.nameHint') },
+            h('input', {
+              type: 'text',
+              value: themeAppearance.brand.name,
+              'aria-label': t('theme.brand.name'),
+              onChange: (event) => setThemeBrandValue('name', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('theme.brand.nameStyle') },
+            h(SegmentedControl, {
+              value: themeAppearance.brand.nameStyle,
+              label: t('theme.brand.nameStyle'),
+              options: [
+                { value: 'text', label: t('theme.brand.styleText') },
+                { value: 'badge', label: t('theme.brand.styleBadge') },
+              ],
+              onChange: (value) => setThemeBrandValue('nameStyle', value),
+            })
+          ),
+          h(FieldRow, { label: t('theme.brand.hideName') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: themeAppearance.brand.hideName,
+                'aria-label': t('theme.brand.hideName'),
+                onChange: (event) => setThemeBrandValue('hideName', event.target.checked),
+              })
+            )
+          ),
           h(FieldRow, { label: t('brand.align'), hint: t('brand.alignHint') },
             h(SegmentedControl, {
               value: settings.brandAlign,
@@ -3133,6 +3590,30 @@ body [data-changed-files] {
       )
     }
 
+    function ThemeBrand({ part, size }) {
+      const [, bump] = useReducer((value) => value + 1, 0)
+      useEffect(() => subscribe(() => bump()), [])
+      const theme = activeThemeRecord()
+      if (!theme) return null
+      if (part === 'name') {
+        const brand = theme.appearance.brand
+        if (brand.hideName || !brand.name) return null
+        return h('span', {
+          className: 'dfy-theme-brand-name',
+          'data-badge': brand.nameStyle === 'badge' ? '' : undefined,
+        }, brand.name)
+      }
+      const asset = part === 'hero' ? state.assets.heroImage : state.assets.brandLogo
+      if (!asset || !asset.url) return null
+      return h('img', {
+        className: 'dfy-theme-brand-mark',
+        src: asset.url,
+        alt: '',
+        draggable: false,
+        style: size ? { height: size } : undefined,
+      })
+    }
+
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
@@ -3144,27 +3625,11 @@ body [data-changed-files] {
         ctxRef = ctx
         ctx.effect(() => ctx.locale.register(LOCALE_NS, 'zh', DICT.zh), 'dafeiyu-studio locale zh')
         ctx.effect(() => ctx.locale.register(LOCALE_NS, 'en', DICT.en), 'dafeiyu-studio locale en')
-        let navLabelProbe = null
-        refreshNavLabel = () => {
-          try { if (navLabelProbe) navLabelProbe() } catch (error) {}
-          navLabelProbe = null
-          try {
-            navLabelProbe = ctx.locale.register('dafeiyu-studio-nav-probe', 'zh', {
-              n: String(Date.now()),
-            })
-          } catch (error) {
-            console.warn('[dafeiyu-studio] could not refresh the settings label', error)
-          }
-        }
-        ctx.effect(() => () => {
-          try { if (navLabelProbe) navLabelProbe() } catch (error) {}
-          navLabelProbe = null
-        }, 'dafeiyu-studio nav label probe')
         ctx.effect(() => {
           startRuntime()
-          const stopThemeSync = startThemeSync(ctx)
+          const stopThemeRuntime = startThemeRuntime()
           const stop = () => {
-            stopThemeSync()
+            stopThemeRuntime()
             stopRuntime()
           }
           window.__dshDafeiyuStudioRuntime = { stop }
@@ -3176,12 +3641,60 @@ body [data-changed-files] {
           }
         }, 'dafeiyu-studio runtime')
 
+        ctx.effect(() => {
+          const specs = [
+            {
+              slot: 'sidebar.brand.mark',
+              part: 'mark',
+              wanted: () => Boolean(state.assets.brandLogo && state.assets.brandLogo.url),
+            },
+            {
+              slot: 'sidebar.brand.name',
+              part: 'name',
+              wanted: () => {
+                const theme = activeThemeRecord()
+                const brand = theme && theme.appearance.brand
+                return Boolean(theme && (state.assets.brandLogo || (brand && (brand.name || brand.hideName))))
+              },
+            },
+            {
+              slot: 'conversation.hero.brand.mark',
+              part: 'hero',
+              wanted: () => Boolean(state.assets.heroImage && state.assets.heroImage.url),
+            },
+          ]
+          const disposers = {}
+          const update = () => {
+            for (const spec of specs) {
+              const wanted = spec.wanted()
+              if (wanted && !disposers[spec.slot]) {
+                disposers[spec.slot] = ctx.slots.inject(spec.slot, () => ctx.slots.register(
+                  { name: spec.slot, priority: -10 },
+                  (props) => h(ThemeBrand, { ...props, part: spec.part }),
+                ))
+              } else if (!wanted && disposers[spec.slot]) {
+                const dispose = disposers[spec.slot]
+                delete disposers[spec.slot]
+                try { dispose() } catch (error) {}
+              }
+            }
+          }
+          const unsubscribe = subscribe(update)
+          update()
+          return () => {
+            unsubscribe()
+            for (const dispose of Object.values(disposers)) {
+              try { dispose() } catch (error) {}
+            }
+          }
+        }, 'dafeiyu-studio theme slots')
+
         ctx.slots.inject('settings.section', () => ctx.slots.register({
           name: 'settings.section',
           id: SECTION_ID,
           registrant: SECTION_ID,
           order: 28,
-          label: () => currentWorkshopTitle(t),
+          label: () => t('section'),
         }, () => h(SettingsPage, { t })))
 
         ctx.slots.inject('settings.section.icon', () => ctx.slots.register({

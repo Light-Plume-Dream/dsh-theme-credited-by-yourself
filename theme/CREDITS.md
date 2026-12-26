@@ -62,3 +62,11 @@
 ## 右侧大侧栏背景（亚特兰蒂斯版）
 
 - `rightbar-atlantis-whale-girl.webp`：背景图来自 [Summer Engine Asset Store — Anime Underwater Palace Arena](https://www.summerengine.com/asset-store/anime-underwater-palace-arena-e885f2a9)，作者 brandon foster，资产页标注 License: Free（AI 生成）；角色使用 `chibi-aurora-open.webp`（来源与许可见上）。由本次主题将两者合成、缩放、调色并压缩为 WebP；仅用于个人非商业主题，公开分发时请保留署名和许可。
+
+## 当前主题的派生设置面板背景
+
+- `settings-background.webp`：由 `rightbar-atlantis-whale-girl.webp` 裁剪得到的设置面板背景，仅用于当前「大肥鱼·深海工坊」主题；原背景来源、角色署名与许可见上文「右侧大侧栏背景（亚特兰蒂斯版）」。
+
+## 内置「暖纸」预设
+
+- 内置的「暖纸」配色取自 `@dsh-awesome/dsh-custom-themes` 的暖纸预设配色值；本插件只使用配色数据并维护自己的主题应用逻辑，不包含该插件的实现源码。
