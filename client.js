@@ -17,9 +17,19 @@ window.__ModuleLoader__.load({
     const DB_NAME = 'dafeiyu-studio'
     const DB_STORE = 'assets'
     const STYLE_ID = 'dafeiyu-studio-style'
-    const ASSET_KEYS = ['statusIcon', 'rightPanelBackground', 'composerBackground', 'rightSidebarBackground', 'settingsBackground']
+    const ASSET_KEYS = [
+      'statusIcon',
+      'rightPanelBackground',
+      'composerBackground',
+      'rightSidebarBackground',
+      'settingsBackground',
+      'cornerBackground',
+      'composerSendDefault',
+      'brandFont',
+    ]
     const LABEL_KEYS = ['workspace', 'newSession', 'plugins', 'automation', 'more']
     const MAX_IMAGE_BYTES = 20 * 1024 * 1024
+    const MAX_FONT_BYTES = 20 * 1024 * 1024
     const ALLOWED_IMAGE_TYPES = new Set([
       'image/gif',
       'image/webp',
@@ -29,6 +39,18 @@ window.__ModuleLoader__.load({
       'image/apng',
     ])
     const IMAGE_ACCEPT = [...ALLOWED_IMAGE_TYPES].join(',')
+    const ALLOWED_FONT_TYPES = new Set([
+      'font/woff2',
+      'font/woff',
+      'font/ttf',
+      'font/otf',
+      'application/font-woff',
+      'application/font-woff2',
+      'application/x-font-ttf',
+      'application/x-font-otf',
+      'application/octet-stream',
+    ])
+    const FONT_ACCEPT = '.woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf'
 
     const DICT = {
       zh: {
@@ -38,6 +60,20 @@ window.__ModuleLoader__.load({
         'logo.title': '品牌 Logo',
         'logo.size': 'Logo 大小',
         'logo.hint': '调整左上角 Q 版大肥鱼 Logo 的显示大小；调大时品牌栏会自动撑开。Logo 图片仍在「自定义主题」里更换。',
+        'brand.title': '品牌文字',
+        'brand.align': '名称对齐',
+        'brand.alignHint': '默认居中；文字样式和铭牌都会按这个位置显示。铭牌会按文字内容自动调整宽度。',
+        'brand.center': '居中',
+        'brand.left': '左对齐',
+        'brand.right': '右对齐',
+        'brand.font': '花字字体',
+        'brand.fontHint': '上传 .ttf / .otf / .woff / .woff2 艺术字体后，左上角「大肥鱼」三个字会使用该字体；留空使用原字体。',
+        'brand.fontNone': '尚未选择字体',
+        'brand.fontChoose': '选择字体',
+        'brand.fontReplace': '更换字体',
+        'brand.fontClear': '清除字体',
+        'brand.fontBusy': '处理中…',
+        'brand.fontSample': '大肥鱼',
         'page.autoSave': '修改会立即生效，并保存在当前主题预设里。',
         'page.localOnly': '图片与偏好只保存在本机浏览器；更换浏览器或清除站点数据后需要重新设置。',
         'preset.title': '工坊增强',
@@ -46,12 +82,20 @@ window.__ModuleLoader__.load({
         'error.type': '只支持 GIF、WebP、PNG、JPEG 或 AVIF 图片。',
         'error.size': '图片不能超过 20 MB。',
         'error.storage': '图片保存失败；请检查浏览器的存储空间或隐私设置。',
+        'error.fontType': '只支持 TTF、OTF、WOFF 或 WOFF2 字体文件。',
+        'error.fontSize': '字体文件不能超过 20 MB。',
+        'error.fontStorage': '字体保存失败；请检查浏览器的存储空间或隐私设置。',
         'look.title': '背景动效',
         'look.motion': '背景鱼群与气泡动画',
         'look.motionHint': '关闭时只保留静态图案，性能负担更低。',
         'border.title': '边框颜色',
         'border.color': '边框颜色',
         'border.hint': '只调整边框和分隔线颜色；品牌文字、图标、鱼群和铁碗仍保留大肥鱼工坊的默认金色装饰。',
+        'corner.title': '侧栏右上角角饰',
+        'corner.color': '角饰颜色',
+        'corner.colorHint': '只改变左侧栏右上角的金属角饰，和「边框颜色」互不影响。',
+        'corner.image': '自定义角饰图片',
+        'corner.imageHint': '可选。上传后替换内置金色角饰，颜色设置不再作用于该图片；留空使用内置角饰。',
         'bubble.title': '我的消息气泡',
         'bubble.opacity': '气泡不透明度',
         'bubble.hint': '只调整已发送消息的对话框底色；文字保持不透明。',
@@ -82,6 +126,9 @@ window.__ModuleLoader__.load({
         'messageBox.backgroundHint': '作用于底部输入消息的框；留空时保持原有的透明金边样式。',
         'messageBox.blur': '消息框背景模糊',
         'messageBox.blurHint': '拖动调整底部消息框的背景模糊强度；0 表示关闭。',
+        'sendButton.title': '发送按钮默认图标',
+        'sendButton.image': '默认状态图标',
+        'sendButton.imageHint': '对话发送后，输入框右下角恢复为默认状态时显示；上传 GIF / WebP 可保留动画。留空时显示原来的空铁碗。',
         'mainRightBar.title': '右侧大侧栏',
         'mainRightBar.background': '右侧大侧栏背景图',
         'mainRightBar.backgroundHint': '作用于右上角「展开侧栏」后出现的大块侧栏，比如「开始」「工作区文件」所在的面板。',
@@ -97,11 +144,16 @@ window.__ModuleLoader__.load({
         'changedFiles.opacityHint': '调整主对话里「已编辑 N 个文件」卡片的底色；文字保持不透明。',
         'changedFiles.blur': '卡片背景模糊',
         'changedFiles.blurHint': '拖动调整卡片背景模糊强度；0 表示关闭。',
-        'badge.title': '铭牌颜色',
+        'badge.title': '铭牌样式',
         'badge.enable': '启用自定义铭牌颜色',
-        'badge.background': '铭牌背景色',
+        'badge.enableHint': '只控制下面的铭牌内部颜色和文字色；边框、金属角饰和字体仍按各自设置生效。',
+        'badge.background': '铭牌内部颜色',
+        'badge.opacity': '铭牌内部不透明度',
+        'badge.opacityHint': '只调整铭牌内部底色；边框、金属角饰和文字保持不透明。',
         'badge.text': '铭牌文字色',
-        'badge.hint': '在「自定义主题 → 名称样式」选择「铭牌」后生效。铭牌现在是横条名片，文字会自动撑满到两端。',
+        'badge.border': '铭牌边框颜色',
+        'badge.borderHint': '边框和金属角饰使用这个颜色，与「边框颜色」「侧栏角饰」各自独立。',
+        'badge.hint': '在「自定义主题 → 名称样式」选择「铭牌」后生效。铭牌会按文字内容和对齐方式自动调整宽度。',
         'asset.none': '尚未选择',
         'asset.choose': '选择图片',
         'asset.replace': '更换图片',
@@ -116,6 +168,20 @@ window.__ModuleLoader__.load({
         'logo.title': 'Brand logo',
         'logo.size': 'Logo size',
         'logo.hint': 'Adjusts the top-left chibi Big Fish logo; the brand row grows with larger sizes. The logo image itself stays under Custom themes.',
+        'brand.title': 'Brand text',
+        'brand.align': 'Name alignment',
+        'brand.alignHint': 'Centered by default. Applies to both the text and nameplate styles; the nameplate sizes itself to its text.',
+        'brand.center': 'Center',
+        'brand.left': 'Left',
+        'brand.right': 'Right',
+        'brand.font': 'Decorative font',
+        'brand.fontHint': 'Upload a .ttf / .otf / .woff / .woff2 art font for the “Big Fish” brand text. Leave empty for the default font.',
+        'brand.fontNone': 'No font selected',
+        'brand.fontChoose': 'Choose font',
+        'brand.fontReplace': 'Replace font',
+        'brand.fontClear': 'Clear font',
+        'brand.fontBusy': 'Working…',
+        'brand.fontSample': 'Big Fish',
         'page.autoSave': 'Changes take effect immediately and are stored with the active theme preset.',
         'page.localOnly': 'Images and preferences stay in this browser. Switching browsers or clearing site data resets them.',
         'preset.title': 'Workshop enhancement',
@@ -124,12 +190,20 @@ window.__ModuleLoader__.load({
         'error.type': 'Only GIF, WebP, PNG, JPEG, or AVIF images are supported.',
         'error.size': 'Images must be 20 MB or smaller.',
         'error.storage': 'The image could not be saved. Check the browser’s storage space or privacy settings.',
+        'error.fontType': 'Only TTF, OTF, WOFF, or WOFF2 font files are supported.',
+        'error.fontSize': 'Font files must be 20 MB or smaller.',
+        'error.fontStorage': 'The font could not be saved. Check the browser’s storage space or privacy settings.',
         'look.title': 'Background motion',
         'look.motion': 'Animate the fish and bubbles',
         'look.motionHint': 'When off, the patterns stay static for a lighter load.',
         'border.title': 'Border color',
         'border.color': 'Border color',
         'border.hint': 'Changes only the border and divider color. The brand text, icons, fish, and bowl keep the Big Fish workshop’s default gold decoration.',
+        'corner.title': 'Sidebar corner ornament',
+        'corner.color': 'Ornament color',
+        'corner.colorHint': 'Changes only the top-right ornament of the left sidebar; independent of the border color.',
+        'corner.image': 'Custom ornament image',
+        'corner.imageHint': 'Optional. Replaces the built-in gold ornament; the color setting is then not applied to that image. Leave empty for the built-in ornament.',
         'bubble.title': 'My message bubble',
         'bubble.opacity': 'Bubble opacity',
         'bubble.hint': 'Changes only the sent-message bubble background; the text stays opaque.',
@@ -160,6 +234,9 @@ window.__ModuleLoader__.load({
         'messageBox.backgroundHint': 'Applies to the composer at the bottom of the conversation. Leave empty to keep the existing transparent gold-bordered style.',
         'messageBox.blur': 'Message box background blur',
         'messageBox.blurHint': 'Adjust the composer’s background blur strength; 0 turns it off.',
+        'sendButton.title': 'Send button default icon',
+        'sendButton.image': 'Default-state icon',
+        'sendButton.imageHint': 'Shown when the composer returns to its default state after sending. GIF / WebP keeps animating. Leave empty for the original empty iron bowl.',
         'mainRightBar.title': 'Large right sidebar',
         'mainRightBar.background': 'Large right sidebar image',
         'mainRightBar.backgroundHint': 'Applies to the large sidebar opened by the top-right expand control, where the Start and Workspace files tabs live.',
@@ -175,11 +252,16 @@ window.__ModuleLoader__.load({
         'changedFiles.opacityHint': 'Changes the background of the “Edited N files” card in the conversation; text stays opaque.',
         'changedFiles.blur': 'Card background blur',
         'changedFiles.blurHint': 'Adjust the card’s background blur; 0 turns it off.',
-        'badge.title': 'Nameplate color',
+        'badge.title': 'Nameplate style',
         'badge.enable': 'Use custom nameplate colors',
-        'badge.background': 'Nameplate background',
+        'badge.enableHint': 'Controls only the nameplate fill and text colors below; border, metal ornament, and font still apply independently.',
+        'badge.background': 'Nameplate fill',
+        'badge.opacity': 'Nameplate fill opacity',
+        'badge.opacityHint': 'Only the fill opacity changes; the border, metal ornament, and text stay opaque.',
         'badge.text': 'Nameplate text color',
-        'badge.hint': 'Applies when Name style is set to “Badge” under Custom themes. The badge is now a wide nameplate with the name justified edge to edge.',
+        'badge.border': 'Nameplate border color',
+        'badge.borderHint': 'Colors the border and metal corner ornament; independent of the border color and sidebar ornament settings.',
+        'badge.hint': 'Applies when Name style is set to “Badge” under Custom themes. The nameplate now sizes itself to its text and alignment.',
         'asset.none': 'No image selected',
         'asset.choose': 'Choose image',
         'asset.replace': 'Replace image',
@@ -200,6 +282,8 @@ window.__ModuleLoader__.load({
       },
       backgroundMotion: false,
       borderColor: '#deba75',
+      cornerColor: '#deba75',
+      brandAlign: 'center',
       environmentGlassBlur: 0,
       composerGlassBlur: 0,
       rightSidebarButtonOpacity: 100,
@@ -217,6 +301,8 @@ window.__ModuleLoader__.load({
         enabled: false,
         background: '#c9a45c',
         text: '#071322',
+        backgroundOpacity: 100,
+        borderColor: '#deba75',
       },
     }
 
@@ -246,6 +332,8 @@ window.__ModuleLoader__.load({
         labels: normalizedLabels,
         backgroundMotion: input.backgroundMotion === true,
         borderColor: isHexColor(input.borderColor) ? input.borderColor : '#deba75',
+        cornerColor: isHexColor(input.cornerColor) ? input.cornerColor : '#deba75',
+        brandAlign: ['center', 'left', 'right'].includes(input.brandAlign) ? input.brandAlign : 'center',
         environmentGlassBlur: clampNumber(
           input.environmentGlassBlur === undefined ? input.glassBlur : input.environmentGlassBlur,
           0, 24, 0),
@@ -269,6 +357,8 @@ window.__ModuleLoader__.load({
           enabled: badge.enabled === true,
           background: isHexColor(badge.background) ? badge.background : DEFAULT_SETTINGS.badge.background,
           text: isHexColor(badge.text) ? badge.text : DEFAULT_SETTINGS.badge.text,
+          backgroundOpacity: clampNumber(badge.backgroundOpacity, 0, 100, 100),
+          borderColor: isHexColor(badge.borderColor) ? badge.borderColor : DEFAULT_SETTINGS.badge.borderColor,
         },
       }
     }
@@ -321,6 +411,22 @@ window.__ModuleLoader__.load({
       if (!file) return false
       if (ALLOWED_IMAGE_TYPES.has(file.type)) return true
       return /\.(gif|webp|png|jpe?g|avif|apng)$/i.test(file.name || '')
+    }
+
+    function isAllowedFont(file) {
+      if (!file) return false
+      if (ALLOWED_FONT_TYPES.has(file.type) && /\.(woff2?|ttf|otf)$/i.test(file.name || '')) return true
+      return /\.(woff2?|ttf|otf)$/i.test(file.name || '')
+    }
+
+    function fontFormatForAsset(asset) {
+      const name = String((asset && asset.name) || '')
+      const type = String((asset && asset.type) || '')
+      if (/\.woff2$/i.test(name) || /woff2/i.test(type)) return 'woff2'
+      if (/\.woff$/i.test(name) || /woff/i.test(type)) return 'woff'
+      if (/\.otf$/i.test(name) || /otf/i.test(type)) return 'opentype'
+      if (/\.ttf$/i.test(name) || /ttf/i.test(type)) return 'truetype'
+      return ''
     }
 
     // ---------------------------------------------------------------------
@@ -415,6 +521,9 @@ window.__ModuleLoader__.load({
         composerBackground: null,
         rightSidebarBackground: null,
         settingsBackground: null,
+        cornerBackground: null,
+        composerSendDefault: null,
+        brandFont: null,
       },
     }
     const listeners = new Set()
@@ -625,6 +734,9 @@ window.__ModuleLoader__.load({
         composerBackground: null,
         rightSidebarBackground: null,
         settingsBackground: null,
+        cornerBackground: null,
+        composerSendDefault: null,
+        brandFont: null,
         ...loaded,
       }
       notify()
@@ -641,6 +753,9 @@ window.__ModuleLoader__.load({
         composerBackground: null,
         rightSidebarBackground: null,
         settingsBackground: null,
+        cornerBackground: null,
+        composerSendDefault: null,
+        brandFont: null,
       }
     }
 
@@ -932,29 +1047,22 @@ window.__ModuleLoader__.load({
 `
 
     const NAMEPLATE_CSS = `
-/* The base theme's badge style is a tiny inline tag. When it is selected,
-   stretch it across the brand row and justify the name edge-to-edge so every
-   character gets a dynamically allocated share of the plate. */
-.dsh-custom-themes-brand-name[data-badge] {
-  display: block !important;
+/* The host's brand row gives its name area the remaining width after the logo.
+   Use that width for both text and nameplate styles, with a setting-driven
+   alignment. The nameplate is a compact slot wrapper rather than a full bar. */
+[class*="brandIdentity"]:has(.dsh-custom-themes-brand-name) {
   flex: 1 1 auto !important;
   min-width: 0 !important;
-  width: auto !important;
-  height: 28px !important;
-  padding: 0 12px !important;
-  border-radius: 8px !important;
-  box-sizing: border-box !important;
-  font-family: inherit !important;
-  font-size: 18px !important;
-  font-weight: 600 !important;
-  line-height: 28px !important;
-  letter-spacing: 0 !important;
-  text-align: justify !important;
-  text-align-last: justify !important;
-  text-justify: inter-character !important;
-  text-transform: none !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
+  height: auto !important;
+}
+[class*="brandName"]:has(.dsh-custom-themes-brand-name) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  justify-content: var(--dfy-brand-align, center) !important;
+}
+.dsh-custom-themes-brand-name {
+  font-family: var(--dfy-brand-font, inherit) !important;
 }
 [class*="brandIdentity"] .dsh-custom-themes-brand-mark {
   height: var(--dfy-brand-logo-size, 40px) !important;
@@ -971,15 +1079,74 @@ window.__ModuleLoader__.load({
   height: auto !important;
   min-height: 60px !important;
 }
-[class*="brandIdentity"]:has(.dsh-custom-themes-brand-name[data-badge]) {
-  flex: 1 1 auto !important;
+/* Compact plaque: the direct slot wrapper owns the border/background and the
+   inner base badge becomes transparent text. */
+[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 34px !important;
+  padding: 0 22px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  border: 1px solid var(--dfy-badge-border-color, #deba75) !important;
+  border-radius: 9px !important;
+  background-color: color-mix(in srgb, var(--dfy-badge-color, var(--dsw-alias-label-primary)) var(--dfy-badge-opacity, 100%), transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dfy-badge-border-color, #deba75) 35%, transparent), 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+  color: var(--dfy-badge-text, var(--dsw-alias-label-primary-inverted)) !important;
+  isolation: isolate;
+}
+[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) > .dsh-custom-themes-brand-name[data-badge] {
+  position: relative;
+  z-index: 1;
+  display: block !important;
+  flex: none !important;
+  width: auto !important;
+  max-width: 100% !important;
   min-width: 0 !important;
   height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 22px !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  text-align-last: auto !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
-[class*="brandName"]:has(.dsh-custom-themes-brand-name[data-badge]) {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  height: 28px !important;
+/* Reuse the sidebar ornament as a pair of small metal corner flourishes. */
+[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::before,
+[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--dfy-badge-border-color, #deba75) 45%, white) 0%, var(--dfy-badge-border-color, #deba75) 48%, color-mix(in srgb, var(--dfy-badge-border-color, #deba75) 55%, black) 100%);
+  -webkit-mask: var(--dfy-badge-ornament, var(--dfy-corner)) center / contain no-repeat;
+  mask: var(--dfy-badge-ornament, var(--dfy-corner)) center / contain no-repeat;
+}
+[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::before {
+  left: -8px;
+  transform: scaleX(-1);
+}
+[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::after {
+  right: -8px;
 }
 `
 
@@ -1177,6 +1344,38 @@ window.__ModuleLoader__.load({
   font-variant-numeric: tabular-nums;
   text-transform: uppercase;
 }
+.dfy-studio-segment {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: 9px;
+  background: var(--dsw-specific-input-major, var(--dsw-alias-bg-layer-1, #0a1a2b));
+}
+.dfy-studio-segment-button {
+  min-height: 26px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.dfy-studio-segment-button:hover {
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 197, 255, 0.10));
+}
+.dfy-studio-segment-button.is-active {
+  background: var(--dsw-alias-state-business-primary, #7fc5ff);
+  color: var(--dsw-alias-label-primary-inverted, #071322);
+}
+.dfy-studio-segment-button:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
+  outline-offset: 1px;
+}
 .dfy-studio-button {
   display: inline-flex;
   align-items: center;
@@ -1241,6 +1440,14 @@ window.__ModuleLoader__.load({
   font-size: 12px;
   white-space: nowrap;
 }
+.dfy-studio-font-preview {
+  display: inline-block;
+  max-width: 190px;
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font-size: 26px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
 .dfy-studio-asset-body {
   display: grid;
   gap: 6px;
@@ -1303,7 +1510,15 @@ window.__ModuleLoader__.load({
         more: effectiveLabel(settings.labels.more, defaults.more),
       }
       css += STATUS_CSS + NAMEPLATE_CSS
-      css += `\n:root { --dfy-status-icon-height: ${settings.thinking.iconHeight}px; --dfy-user-bubble-opacity: ${settings.userBubbleOpacity}%; --dfy-brand-logo-size: ${settings.brandLogoSize}px; }`
+      css += `\n:root { --dfy-status-icon-height: ${settings.thinking.iconHeight}px; --dfy-user-bubble-opacity: ${settings.userBubbleOpacity}%; --dfy-brand-logo-size: ${settings.brandLogoSize}px; --dfy-corner-color: ${cssColor(settings.cornerColor, '#deba75')}; }`
+      const brandAlign = { center: 'center', left: 'flex-start', right: 'flex-end' }[settings.brandAlign] || 'center'
+      css += `\n[class*="brandName"]:has(.dsh-custom-themes-brand-name) { --dfy-brand-align: ${brandAlign}; }`
+      const brandFont = state.assets.brandFont
+      if (brandFont && brandFont.url) {
+        const format = fontFormatForAsset(brandFont)
+        css += `\n@font-face { font-family: "DFY Brand Font"; src: url(${cssString(brandFont.url)})${format ? ` format(${cssString(format)})` : ''}; font-display: swap; }`
+        css += `\n:root { --dfy-brand-font: "DFY Brand Font", var(--dsw-font-family, sans-serif); }`
+      }
       css += `
 [class*="newSessionLabel"]:not([class*="newSessionLabelMask"]) {
   font-size: 0 !important;
@@ -1367,14 +1582,32 @@ body [data-composer-card] {
 }
 `
       }
-      if (settings.badge.enabled) {
+      const composerSendDefaultUrl = state.assets.composerSendDefault && state.assets.composerSendDefault.url
+      if (composerSendDefaultUrl) {
         css += `
-.dsh-custom-themes-brand-name[data-badge] {
-  background: ${cssColor(settings.badge.background, '#c9a45c')} !important;
-  color: ${cssColor(settings.badge.text, '#071322')} !important;
+[data-composer-card] button[class*='primary']:not([data-sending]):not(:has(> svg > rect)):disabled {
+  background-image: url(${cssString(composerSendDefaultUrl)}) !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
 }
 `
       }
+      const badge = settings.badge
+      const badgeBackground = badge.enabled
+        ? cssColor(badge.background, '#c9a45c')
+        : 'var(--dsw-alias-label-primary)'
+      const badgeText = badge.enabled
+        ? cssColor(badge.text, '#071322')
+        : 'var(--dsw-alias-label-primary-inverted)'
+      css += `
+[class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) {
+  --dfy-badge-color: ${badgeBackground};
+  --dfy-badge-text: ${badgeText};
+  --dfy-badge-opacity: ${badge.backgroundOpacity}%;
+  --dfy-badge-border-color: ${cssColor(badge.borderColor, '#deba75')};
+}
+`
       const backgroundUrl = state.assets.rightPanelBackground && state.assets.rightPanelBackground.url
       if (backgroundUrl) {
         css += `
@@ -1415,14 +1648,41 @@ body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not(
       if (settings.rightSidebarButtonOpacity < 100) {
         const opacity = settings.rightSidebarButtonOpacity
         css += `
-body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] button {
+body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [data-sidebar-right-guide-entry],
+body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button {
   background-color: color-mix(in srgb, var(--dsw-alias-bg-layer-1) ${opacity}%, transparent) !important;
 }
-body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] button:hover,
-body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] button[aria-expanded="true"] {
+body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] button[data-sidebar-right-guide-entry]:hover,
+body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button:hover,
+body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button[aria-expanded="true"] {
   background-color: color-mix(in srgb, var(--dsw-alias-interactive-bg-hover) ${opacity}%, transparent) !important;
 }
 `
+      }
+      const cornerBackgroundUrl = state.assets.cornerBackground && state.assets.cornerBackground.url
+      if (cornerBackgroundUrl) {
+        css += `\n:root { --dfy-corner: url(${cssString(cornerBackgroundUrl)}) !important; }`
+      } else if (settings.cornerColor.toLowerCase() !== '#deba75') {
+        css += `\n${resolveDshSelectors(`
+:is(:dsh(ui-sidebar/SidebarRoot.root)) {
+  background-image: none !important;
+  position: relative !important;
+  isolation: isolate !important;
+}
+:is(:dsh(ui-sidebar/SidebarRoot.root))::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 128px;
+  height: 128px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--dfy-corner-color) 45%, white) 0%, var(--dfy-corner-color) 48%, color-mix(in srgb, var(--dfy-corner-color) 55%, black) 100%);
+  -webkit-mask: var(--dfy-corner) top right / 128px 128px no-repeat;
+  mask: var(--dfy-corner) top right / 128px 128px no-repeat;
+}
+`)}`
       }
       const settingsBackgroundUrl = state.assets.settingsBackground && state.assets.settingsBackground.url
       if (settingsBackgroundUrl) {
@@ -1867,6 +2127,20 @@ body [data-changed-files] {
       )
     }
 
+    function SegmentedControl({ value, options, label, onChange }) {
+      return h('div', { className: 'dfy-studio-segment', role: 'group', 'aria-label': label },
+        options.map((option) => h('button', {
+          key: option.value,
+          type: 'button',
+          className: option.value === value
+            ? 'dfy-studio-segment-button is-active'
+            : 'dfy-studio-segment-button',
+          'aria-pressed': option.value === value,
+          onClick: () => onChange(option.value),
+        }, option.label))
+      )
+    }
+
     function SettingsPage({ t }) {
       const [, bump] = useReducer((value) => value + 1, 0)
       const [error, setError] = useState('')
@@ -1896,6 +2170,27 @@ body [data-changed-files] {
         }
       }
 
+      async function pickFont(file) {
+        setError('')
+        if (!isAllowedFont(file)) {
+          setError(t('error.fontType'))
+          return
+        }
+        if (file.size > MAX_FONT_BYTES) {
+          setError(t('error.fontSize'))
+          return
+        }
+        setBusy('brandFont')
+        try {
+          await replaceAsset('brandFont', file)
+        } catch (error) {
+          console.error('[dafeiyu-studio] failed to save font', error)
+          setError(t('error.fontStorage'))
+        } finally {
+          setBusy('')
+        }
+      }
+
       async function clearAsset(key) {
         setError('')
         setBusy(key)
@@ -1914,6 +2209,9 @@ body [data-changed-files] {
       const composerBackground = assets.composerBackground
       const rightSidebarBackground = assets.rightSidebarBackground
       const settingsBackground = assets.settingsBackground
+      const cornerBackground = assets.cornerBackground
+      const composerSendDefault = assets.composerSendDefault
+      const brandFont = assets.brandFont
 
       function assetField(key, asset, label, hint) {
         return h(FieldRow, { label, hint },
@@ -1938,6 +2236,41 @@ body [data-changed-files] {
                   disabled: busy !== '',
                   onClick: () => clearAsset(key),
                 }, t('asset.clear')) : null
+              )
+            )
+          )
+        )
+      }
+
+      function fontField(asset) {
+        return h(FieldRow, { label: t('brand.font'), hint: t('brand.fontHint') },
+          h('div', { className: 'dfy-studio-asset' },
+            h(PreviewFrame, null,
+              asset
+                ? h('span', {
+                    className: 'dfy-studio-font-preview',
+                    style: { fontFamily: '"DFY Brand Font", serif' },
+                    'aria-hidden': 'true',
+                  }, t('brand.fontSample'))
+                : h('span', { className: 'dfy-studio-asset-none' }, t('brand.fontNone'))
+            ),
+            h('div', { className: 'dfy-studio-asset-body' },
+              asset && asset.name ? h('div', { className: 'dfy-studio-asset-name' }, asset.name) : null,
+              h('div', { className: 'dfy-studio-actions' },
+                h(FilePicker, {
+                  accept: FONT_ACCEPT,
+                  label: busy === 'brandFont'
+                    ? t('brand.fontBusy')
+                    : asset ? t('brand.fontReplace') : t('brand.fontChoose'),
+                  disabled: busy !== '',
+                  onPick: pickFont,
+                }),
+                asset ? h('button', {
+                  type: 'button',
+                  className: 'dfy-studio-button',
+                  disabled: busy !== '',
+                  onClick: () => clearAsset('brandFont'),
+                }, t('brand.fontClear')) : null
               )
             )
           )
@@ -1973,6 +2306,21 @@ body [data-changed-files] {
             })
           )
         ),
+        h(StudioCard, { title: t('brand.title') },
+          h(FieldRow, { label: t('brand.align'), hint: t('brand.alignHint') },
+            h(SegmentedControl, {
+              value: settings.brandAlign,
+              label: t('brand.align'),
+              options: [
+                { value: 'center', label: t('brand.center') },
+                { value: 'left', label: t('brand.left') },
+                { value: 'right', label: t('brand.right') },
+              ],
+              onChange: (value) => setTopValue('brandAlign', value),
+            })
+          ),
+          fontField(brandFont)
+        ),
         h(StudioCard, { title: t('look.title') },
           h(FieldRow, { label: t('look.motion'), hint: t('look.motionHint') },
             h('label', { className: 'dfy-studio-check' },
@@ -1997,6 +2345,20 @@ body [data-changed-files] {
               h('output', null, settings.borderColor)
             )
           )
+        ),
+        h(StudioCard, { title: t('corner.title') },
+          h(FieldRow, { label: t('corner.color'), hint: t('corner.colorHint') },
+            h('div', { className: 'dfy-studio-color' },
+              h('input', {
+                type: 'color',
+                value: settings.cornerColor,
+                'aria-label': t('corner.color'),
+                onChange: (event) => setTopValue('cornerColor', event.target.value),
+              }),
+              h('output', null, settings.cornerColor)
+            )
+          ),
+          assetField('cornerBackground', cornerBackground, t('corner.image'), t('corner.imageHint'))
         ),
         h(StudioCard, { title: t('bubble.title') },
           h(FieldRow, { label: t('bubble.opacity'), hint: t('bubble.hint') },
@@ -2137,6 +2499,9 @@ body [data-changed-files] {
             })
           )
         ),
+        h(StudioCard, { title: t('sendButton.title') },
+          assetField('composerSendDefault', composerSendDefault, t('sendButton.image'), t('sendButton.imageHint'))
+        ),
         h(StudioCard, { title: t('mainRightBar.title') },
           assetField('rightSidebarBackground', rightSidebarBackground, t('mainRightBar.background'), t('mainRightBar.backgroundHint')),
           h(FieldRow, { label: t('mainRightBar.buttons'), hint: t('mainRightBar.buttonsHint') },
@@ -2183,7 +2548,7 @@ body [data-changed-files] {
         ),
         h(StudioCard, { title: t('badge.title') },
           h('p', { className: 'dfy-studio-hint' }, t('badge.hint')),
-          h(FieldRow, { label: t('badge.enable') },
+          h(FieldRow, { label: t('badge.enable'), hint: t('badge.enableHint') },
             h('label', { className: 'dfy-studio-check' },
               h('input', {
                 type: 'checkbox',
@@ -2204,6 +2569,15 @@ body [data-changed-files] {
               h('output', null, settings.badge.background)
             )
           ),
+          h(FieldRow, { label: t('badge.opacity'), hint: t('badge.opacityHint') },
+            h(RangeControl, {
+              value: settings.badge.backgroundOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('badge.opacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setBadgeValue('backgroundOpacity', value),
+            })
+          ),
           h(FieldRow, { label: t('badge.text') },
             h('div', { className: 'dfy-studio-color' },
               h('input', {
@@ -2213,6 +2587,17 @@ body [data-changed-files] {
                 onChange: (event) => setBadgeValue('text', event.target.value),
               }),
               h('output', null, settings.badge.text)
+            )
+          ),
+          h(FieldRow, { label: t('badge.border'), hint: t('badge.borderHint') },
+            h('div', { className: 'dfy-studio-color' },
+              h('input', {
+                type: 'color',
+                value: settings.badge.borderColor,
+                'aria-label': t('badge.border'),
+                onChange: (event) => setBadgeValue('borderColor', event.target.value),
+              }),
+              h('output', null, settings.badge.borderColor)
             )
           )
         ),
