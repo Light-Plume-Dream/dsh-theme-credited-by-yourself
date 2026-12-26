@@ -1,0 +1,64 @@
+# 大肥鱼 / 鲸鱼娘 素材来源与许可
+
+这些图片均为社区二创，**不是 DeepSeek 官方素材**。「大肥鱼 / 蓝色大肥鱼 / DeepSeek娘 / 鲸鱼娘」为社区拟人形象，原始角色设计及二创权利归各作者所有。请仅作个人非商业使用；如需商用或公开再分发，请先确认相应许可与署名要求。
+
+## chibi-yun-yuesama.png
+
+- 来源：<https://github.com/YunYueSama/codex-deepseek-pet>
+- 作者：YunYueSama
+- 许可：**大肥鱼项目署名许可 1.0**，全文见 `LICENSE-YunYueSama.txt`
+- 必须保留的署名：作者 YunYueSama，仓库 <https://github.com/YunYueSama/codex-deepseek-pet>
+- 该仓库说明：素材基于社区角色参考，作者仅授权其有权授予的贡献部分；底层角色设计、标志等第三方权利仍归原权利人。
+
+## chibi-aurora-open.webp
+
+- 来源：<https://github.com/Lion-1209/aurora-studio>
+- 原始角色素材：YunYueSama/codex-deepseek-pet（大肥鱼项目署名许可 1.0）
+- 修改：Aurora Studio（裁切、睁眼/闭眼帧处理等）
+- 许可与署名见 `LICENSE-YunYueSama.txt`；分发时请同时注明 YunYueSama 与修改方。
+
+## maid-whale-girl.webp
+
+- 来源：<https://github.com/Small-tailqwq/dsh-deep-whale>（`maid-atelier` 深海女仆工坊）
+- 许可：图片素材采用 **CC BY-NC-SA 4.0**，代码与素材的详细许可见 `LICENSE-maid-atelier-artwork.txt`
+- 署名链：上善无形（原始鲸鱼娘形象）→ ZipZipPipe（DeepSeek 女仆二创）→ Small-tailqwq（深海女仆工坊再创作）
+- 非商业使用，须署名、相同方式共享；完整署名见 `NOTICE-maid-atelier.txt`
+
+## 更多图片
+
+- 鲸鱼娘透明底角色、表情与动作帧：<https://github.com/YunYueSama/codex-deepseek-pet>
+- 大肥鱼 / 鲸鱼娘六视图、古风与武器设定图（CC BY-NC-SA 4.0）：<https://github.com/xiaoweigen/deepseek-dafeiyu-assets>
+- 大肥鱼表情包合集（1400+ 张）：<https://github.com/the-beating-light-of-the-nail/deepseek-chan-meme-pack>，在线图库：<https://aigengtu.com/>
+- 来源与形象演变介绍：<https://m.mydrivers.com/newsview/1162218.html>
+
+## 花字字体
+
+- `fonts/ZCOOLKuaiLe-Regular.ttf`：站酷快乐体（ZCOOL KuaiLe），来源 <https://fonts.google.com/specimen/ZCOOL+KuaiLe>；遵循 SIL Open Font License 1.1，许可全文见 `fonts/ZCOOLKuaiLe-OFL.txt`。用于当前主题「大肥鱼·深海工坊」的铭牌文字。
+
+
+## 主题合成素材（已应用到 DSH 主题「大肥鱼·深海工坊」）
+
+- `theme-backdrop.webp`：由 [Small-tailqwq/dsh-deep-whale](https://github.com/Small-tailqwq/dsh-deep-whale) 的 `maid-atelier` 素材合成：`maid-atelier-maid-left-v5.webp`、`maid-atelier-maid-right-v7.webp`、`maid-atelier-palace-night-v4.webp`。图片许可 **CC BY-NC-SA 4.0**，署名链：上善无形 → ZipZipPipe → Small-tailqwq；本文件对素材做了合成、缩放和排版修改。
+- `theme-logo.png`：由 `codex-deepseek-pet` 的 Q 版角色图裁切、缩放并加圆环徽章；来源 YunYueSama，遵循「大肥鱼项目署名许可 1.0」。
+- `theme-chibi.png`：YunYueSama/codex-deepseek-pet 的 Q 版角色图（透明底）。
+
+这些文件仅用于个人非商业主题；如要公开分发主题或截图中的合成背景，请保留完整署名、许可文本，并遵守 CC BY-NC-SA 的相同方式共享条款。
+
+
+## 装饰素材（已写入自定义 CSS）
+
+- `decor/sidebar-corner.webp`：来自同一项目 `maid-sidebar-corner-v1.webp`，CC BY-NC-SA 4.0。
+- `decor/bowl-empty.svg`、`decor/bowl-rice.svg`、`decor/icon-*.svg`、`decor/fish-pattern.svg`、`decor/bubble-pattern.svg`：为本次主题自行绘制，作为该主题的装饰组件。
+- `theme-custom.css`：应用到 DSH 的 Custom CSS 文本；其中嵌入了上述素材的 data URI。仅用于当前个人主题，若公开分发请保留署名、许可和相同方式共享要求。
+
+## 右侧边栏背景
+
+- `rightbar-drowned-library.webp`：来自 [Summer Engine Asset Store — The Endless Drowned Library](https://www.summerengine.com/asset-store/the-endless-drowned-library-53e1a568)，作者 Janetheonlycat；资产页标注 License: Free（AI 生成）；下载日期 2026-12-26。本文件做了轻微深蓝调色和 WebP 压缩。
+
+## 右侧大侧栏背景
+
+- `rightbar-whale-girl.webp`：背景图来自 [Summer Engine Asset Store — A Biblioteca Proibida](https://www.summerengine.com/asset-store/a-biblioteca-proibida-a8857533)，作者 P S (Michael)，资产页标注 License: Free（AI 生成）；角色使用 `chibi-aurora-open.webp`（来源与许可见上）。由本次主题将两者合成、缩放、调色并压缩为 WebP，仅用于个人非商业主题；公开分发时请保留上述署名和许可。
+
+## 右侧大侧栏背景（亚特兰蒂斯版）
+
+- `rightbar-atlantis-whale-girl.webp`：背景图来自 [Summer Engine Asset Store — Anime Underwater Palace Arena](https://www.summerengine.com/asset-store/anime-underwater-palace-arena-e885f2a9)，作者 brandon foster，资产页标注 License: Free（AI 生成）；角色使用 `chibi-aurora-open.webp`（来源与许可见上）。由本次主题将两者合成、缩放、调色并压缩为 WebP；仅用于个人非商业主题，公开分发时请保留署名和许可。

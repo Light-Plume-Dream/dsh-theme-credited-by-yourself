@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+<defs>
+  <g id="fish">
+    <path d="M-34 0C-22-16 6-20 24-6L44-20 40 0 44 20 24 6C6 20-22 16-34 0Z" fill="currentColor"/>
+    <circle cx="-19" cy="-4" r="2.4" fill="#071322" opacity=".75"/>
+    <path d="M-8 -8C-2 -13 6 -13 12 -9" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</defs><use href="#fish" transform="translate(130 180) rotate(-18) scale(1.2)" color="#e3c486" opacity="0.55"/><use href="#fish" transform="translate(530 130) rotate(12) scale(0.85)" color="#74bdfa" opacity="0.42"/><use href="#fish" transform="translate(760 420) rotate(198) scale(1.35)" color="#e3c486" opacity="0.4"/><use href="#fish" transform="translate(250 520) rotate(-35) scale(0.75)" color="#74bdfa" opacity="0.35"/><use href="#fish" transform="translate(640 760) rotate(-8) scale(1.1)" color="#e3c486" opacity="0.38"/><use href="#fish" transform="translate(370 870) rotate(20) scale(0.8)" color="#74bdfa" opacity="0.3"/></svg>
