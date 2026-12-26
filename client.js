@@ -33,6 +33,7 @@ window.__ModuleLoader__.load({
       'composerSendReady',
       'composerSendSending',
       'composerSendStop',
+      'composerSendRetry',
       'sectionIcon',
       'brandFont',
       'themeBackdrop',
@@ -107,10 +108,22 @@ window.__ModuleLoader__.load({
       zh: {
         section: '大肥鱼工坊',
         'page.title': '大肥鱼工坊',
-        'page.description': '这里管理当前主题的完整外观：预设切换、主页壁纸、Logo、品牌名与铭牌、基础配色、颜色中心、输入框边框、发送状态图标、字体、页面背景和透明效果都在本插件里。切换预设会整套替换，不依赖其他主题插件。',
+        'page.description': '这里管理当前主题的完整外观：预设切换、主页壁纸、Logo、品牌名与铭牌、基础配色、颜色中心、输入框边框、发送状态图标、字体、页面背景和透明效果都在本插件里。切换预设会整套替换，不依赖其他主题插件。点击面板标题可以展开或折叠。',
         'theme.select': '主题预设',
         'theme.hint': '切换预设会同时更换主页壁纸、Logo、名称、基础配色和整套工坊设置。',
         'theme.active': '当前使用',
+        'theme.new': '新建自定义主题',
+        'theme.newTitle': '新建自定义主题',
+        'theme.newHint': '将复制当前主题的外观、素材和工坊设置，之后可以继续修改。',
+        'theme.namePlaceholder': '输入新主题名称',
+        'theme.nameRequired': '请输入主题名称。',
+        'theme.nameExists': '已有同名主题，请换一个名称。',
+        'theme.create': '创建',
+        'theme.cancel': '取消',
+        'theme.delete': '删除',
+        'theme.deleteTitle': '删除自定义主题',
+        'theme.deleteConfirm': '确定删除「{name}」吗？该主题的素材和工坊设置也会一起删除，操作无法撤销。',
+        'theme.working': '处理中…',
         'theme.builtin': '内置',
         'theme.backdrop.title': '主页壁纸',
         'theme.backdrop.image': '壁纸图片',
@@ -185,7 +198,7 @@ window.__ModuleLoader__.load({
         'bubble.opacity': '气泡不透明度',
         'bubble.hint': '只调整已发送消息的对话框底色；文字保持不透明。',
         'colors.title': '颜色中心',
-        'colors.hint': '这里的每一项都是独立颜色设置，留空时跟随当前主题。点击取色器可以选择任意颜色，展开「调色盘」可以快速选择主题色和常用色。',
+        'colors.hint': '这里的每一项都是独立颜色设置，留空时跟随当前主题。点击彩色小圆打开光谱取色器精调颜色，展开「快速调色盘」可以一键选择主题色和常用色。',
         'colors.settings': '设置界面',
         'colors.main': '主页面与输入框',
         'colors.settingsNavActiveBg': '设置侧栏选中项背景',
@@ -205,15 +218,23 @@ window.__ModuleLoader__.load({
         'colors.changedFilesFill': '已编辑文件卡片背景',
         'colors.changedFilesFillHint': '配合「已编辑文件卡片」里的不透明度和模糊一起生效。',
         'colors.changedFilesBorder': '已编辑文件卡片边框',
-        'colors.composerPlusBg': '输入框 “+” 按钮背景',
-        'colors.composerPlusIcon': '输入框 “+” 图标',
+        'colors.composerPlusBg': '输入框 “+” 按钮（添加文件或调用指令）背景',
+        'colors.composerPlusIcon': '输入框 “+” 按钮（添加文件或调用指令）图标',
         'colors.composerBorder': '输入框边框颜色',
         'colors.composerBorderOpacity': '输入框边框不透明度',
         'colors.composerBorderHint': '不透明度为 0 时边框隐藏；调整后会覆盖主题自带的边框颜色。',
         'colors.inherit': '跟随主题',
         'colors.followTheme': '恢复跟随主题',
-        'colors.palette': '调色盘',
-        'colors.paletteHint': '点击色块快速选择；使用左侧取色器可以选择任意颜色。',
+        'colors.palette': '快速调色盘',
+        'colors.paletteHint': '点击色块可快速应用；需要精调时点击左侧彩色小圆打开光谱取色器。',
+        'colors.spectrum.trigger': '打开光谱取色器',
+        'colors.spectrum.title': '精调颜色',
+        'colors.spectrum.hint': '在光谱区域点击或拖动选择颜色，再用色相条调整色调，最后点击确认。',
+        'colors.spectrum.area': '光谱颜色区域',
+        'colors.spectrum.hue': '色相',
+        'colors.spectrum.quick': '快速选择',
+        'colors.spectrum.cancel': '取消',
+        'colors.spectrum.confirm': '确认',
         'labels.title': '侧栏文案',
         'labels.hint': '留空会回退到默认名称。',
         'labels.workspace': '工作区标题',
@@ -242,7 +263,7 @@ window.__ModuleLoader__.load({
         'messageBox.blur': '消息框背景模糊',
         'messageBox.blurHint': '拖动调整底部消息框的背景模糊强度；0 表示关闭。',
         'sendButton.title': '发送按钮状态图标',
-        'sendButton.hint': '铁碗是空闲状态的图标；发送中和思考中的转圈、方块状态可以分别上传图片替换。上传 GIF / WebP 可保留动画。',
+        'sendButton.hint': '铁碗是空闲状态的图标；发送中、思考中以及继续生成 / 重试状态可以分别上传图片替换。上传 GIF / WebP 可保留动画。',
         'sendButton.idleGroup': '空闲时：铁碗',
         'sendButton.activityGroup': '发送中与思考中',
         'sendButton.image': '输入为空时（空碗）',
@@ -253,6 +274,8 @@ window.__ModuleLoader__.load({
         'sendButton.sendingHint': '点击发送后等待期间显示；上传会替换整个圆形按钮图标，留空使用 DSH 默认图标。',
         'sendButton.stop': '思考中 / 停止（方块）',
         'sendButton.stopHint': '模型正在思考或可以停止时显示；上传会替换整个圆形按钮图标，留空使用 DSH 默认图标。',
+        'sendButton.retry': '继续生成 / 重试（三角形）',
+        'sendButton.retryHint': '按钮需要继续生成或重试时显示；上传会替换整个圆形按钮图标，留空时保留当前主题的发送按钮样式。',
         'sectionIcon.title': '设置入口铁碗图标',
         'sectionIcon.image': '设置按钮前端图标',
         'sectionIcon.imageHint': '上传后替换设置侧栏「大肥鱼工坊」前面的铁碗；图标按主题分别保存。留空使用内置铁碗，GIF / WebP 可保留动画。',
@@ -308,10 +331,22 @@ window.__ModuleLoader__.load({
       en: {
         section: 'Big Fish workshop',
         'page.title': 'Big Fish workshop',
-        'page.description': 'This page owns the complete appearance of the active theme: preset switching, main wallpaper, logo, brand name and nameplate, base palette, color center, composer border, send-state icons, fonts, page backgrounds, and transparency. Switching a preset replaces the whole theme without another theme plugin.',
+        'page.description': 'This page owns the complete appearance of the active theme: preset switching, main wallpaper, logo, brand name and nameplate, base palette, color center, composer border, send-state icons, fonts, page backgrounds, and transparency. Switching a preset replaces the whole theme without another theme plugin. Click a panel title to expand or collapse it.',
         'theme.select': 'Theme presets',
         'theme.hint': 'Switching a preset also replaces the main wallpaper, logo, name, base palette, and the whole workshop configuration.',
         'theme.active': 'Active',
+        'theme.new': 'New custom theme',
+        'theme.newTitle': 'New custom theme',
+        'theme.newHint': 'Copies the current theme’s appearance, assets, and workshop settings; you can modify them afterwards.',
+        'theme.namePlaceholder': 'Enter a new theme name',
+        'theme.nameRequired': 'Enter a theme name.',
+        'theme.nameExists': 'A theme with this name already exists. Choose another name.',
+        'theme.create': 'Create',
+        'theme.cancel': 'Cancel',
+        'theme.delete': 'Delete',
+        'theme.deleteTitle': 'Delete custom theme',
+        'theme.deleteConfirm': 'Delete “{name}”? Its assets and workshop settings will also be removed. This cannot be undone.',
+        'theme.working': 'Working…',
         'theme.builtin': 'Built in',
         'theme.backdrop.title': 'Main wallpaper',
         'theme.backdrop.image': 'Wallpaper image',
@@ -386,7 +421,7 @@ window.__ModuleLoader__.load({
         'bubble.opacity': 'Bubble opacity',
         'bubble.hint': 'Changes only the sent-message bubble background; the text stays opaque.',
         'colors.title': 'Color center',
-        'colors.hint': 'Each item is an independent color override; leave it empty to follow the active theme. Use the picker for any color, or open Palette for quick theme colors.',
+        'colors.hint': 'Each item is an independent color override; leave it empty to follow the active theme. Click the colored circle for the spectrum picker, or open Quick palette for one-click theme colors.',
         'colors.settings': 'Settings interface',
         'colors.main': 'Main page and composer',
         'colors.settingsNavActiveBg': 'Settings sidebar selected background',
@@ -406,15 +441,23 @@ window.__ModuleLoader__.load({
         'colors.changedFilesFill': 'Edited-files card background',
         'colors.changedFilesFillHint': 'Works together with the opacity and blur controls in the Edited-files card.',
         'colors.changedFilesBorder': 'Edited-files card border',
-        'colors.composerPlusBg': 'Composer “+” button background',
-        'colors.composerPlusIcon': 'Composer “+” icon',
+        'colors.composerPlusBg': 'Composer “+” button (Add files or run commands) background',
+        'colors.composerPlusIcon': 'Composer “+” button (Add files or run commands) icon',
         'colors.composerBorder': 'Composer border color',
         'colors.composerBorderOpacity': 'Composer border opacity',
         'colors.composerBorderHint': 'Opacity 0 hides the border; an opacity above 0 overrides the theme border color.',
         'colors.inherit': 'Follow theme',
         'colors.followTheme': 'Restore theme color',
-        'colors.palette': 'Palette',
-        'colors.paletteHint': 'Click a swatch for a quick color; use the picker on the left for any color.',
+        'colors.palette': 'Quick palette',
+        'colors.paletteHint': 'Click a swatch to apply it immediately; use the colored circle on the left for fine tuning.',
+        'colors.spectrum.trigger': 'Open spectrum picker',
+        'colors.spectrum.title': 'Fine-tune color',
+        'colors.spectrum.hint': 'Click or drag in the spectrum area, adjust the hue bar, then confirm.',
+        'colors.spectrum.area': 'Spectrum color area',
+        'colors.spectrum.hue': 'Hue',
+        'colors.spectrum.quick': 'Quick picks',
+        'colors.spectrum.cancel': 'Cancel',
+        'colors.spectrum.confirm': 'Confirm',
         'labels.title': 'Sidebar wording',
         'labels.hint': 'Leave a field blank to fall back to its default.',
         'labels.workspace': 'Workspace heading',
@@ -443,7 +486,7 @@ window.__ModuleLoader__.load({
         'messageBox.blur': 'Message box background blur',
         'messageBox.blurHint': 'Adjust the composer’s background blur strength; 0 turns it off.',
         'sendButton.title': 'Send button state icons',
-        'sendButton.hint': 'The iron bowl is the idle icon; the sending spinner and thinking/stop square can each be replaced with images. GIF / WebP keeps animating.',
+        'sendButton.hint': 'The iron bowl is the idle icon; the sending spinner, thinking/stop square, and continue/retry triangle can each be replaced with images. GIF / WebP keeps animating.',
         'sendButton.idleGroup': 'Idle: iron bowls',
         'sendButton.activityGroup': 'Sending and thinking',
         'sendButton.image': 'Empty input (empty bowl)',
@@ -454,6 +497,8 @@ window.__ModuleLoader__.load({
         'sendButton.sendingHint': 'Shown while a sent message is being handed off; uploads replace the whole round button icon, leave empty for the DSH default.',
         'sendButton.stop': 'Thinking / stop (square)',
         'sendButton.stopHint': 'Shown while the model is thinking or can be stopped; uploads replace the whole round button icon, leave empty for the DSH default.',
+        'sendButton.retry': 'Continue / retry (triangle)',
+        'sendButton.retryHint': 'Shown when the send button offers continue or retry; uploads replace the whole round button icon, leave empty for the theme’s current send-button style.',
         'sectionIcon.title': 'Settings entry bowl icon',
         'sectionIcon.image': 'Icon before the settings button',
         'sectionIcon.imageHint': 'Replaces the iron bowl before the “Big Fish workshop” settings row; stored per theme. Leave empty for the built-in bowl. GIF / WebP keeps animating.',
@@ -873,6 +918,7 @@ window.__ModuleLoader__.load({
         composerSendReady: null,
         composerSendSending: null,
         composerSendStop: null,
+        composerSendRetry: null,
         sectionIcon: null,
         brandFont: null,
         themeBackdrop: null,
@@ -1165,6 +1211,7 @@ window.__ModuleLoader__.load({
         composerSendReady: null,
         composerSendSending: null,
         composerSendStop: null,
+        composerSendRetry: null,
         sectionIcon: null,
         brandFont: null,
         themeBackdrop: null,
@@ -1192,6 +1239,7 @@ window.__ModuleLoader__.load({
         composerSendReady: null,
         composerSendSending: null,
         composerSendStop: null,
+        composerSendRetry: null,
         sectionIcon: null,
         brandFont: null,
         themeBackdrop: null,
@@ -1472,11 +1520,11 @@ body [data-changed-files] {
 
       const composerPlusBg = color('composerPlusBg')
       if (composerPlusBg) {
-        css += `\nbody [data-composer-card] button[class*='add'] { background-color: ${composerPlusBg} !important; }`
+        css += `\nbody [data-composer-card] button[class*='add'], body [data-composer-card] button:has(> svg[data-icon='dsw-icon-plus-outline-medium']), body [data-composer-card] button[class*='add']:hover:not(:disabled), body [data-composer-card] button[class*='add']:active:not(:disabled) { background-color: ${composerPlusBg} !important; }`
       }
       const composerPlusIcon = color('composerPlusIcon')
       if (composerPlusIcon) {
-        css += `\nbody [data-composer-card] button[class*='add'] { color: ${composerPlusIcon} !important; }`
+        css += `\nbody [data-composer-card] button[class*='add'], body [data-composer-card] button:has(> svg[data-icon='dsw-icon-plus-outline-medium']), body [data-composer-card] button[class*='add']:hover:not(:disabled), body [data-composer-card] button[class*='add']:active:not(:disabled) { color: ${composerPlusIcon} !important; }`
       }
 
       const composerBorderColor = isHexColor(settings.composerBorderColor)
@@ -1551,6 +1599,70 @@ body [data-changed-files] {
         refreshThemeCssResolution()
         notify()
       }
+      return true
+    }
+
+    async function copyThemeAssets(sourceKey, targetKey) {
+      for (const assetKey of ASSET_KEYS) {
+        try {
+          const record = await dbGet(assetDbKey(sourceKey, assetKey))
+          if (!record || !(record.blob instanceof Blob)) continue
+          await dbPut(assetDbKey(targetKey, assetKey), {
+            blob: record.blob,
+            name: record.name || '',
+            type: record.type || record.blob.type || '',
+          })
+        } catch (error) {
+          console.warn('[dafeiyu-studio] could not copy theme asset', assetKey, error)
+        }
+      }
+    }
+
+    async function createCustomTheme(rawName) {
+      const name = typeof rawName === 'string' ? rawName.trim() : ''
+      if (!name) throw new Error('theme-name-required')
+      if (LEGACY_THEME_ALIASES[name] || state.themes[name]) throw new Error('theme-name-exists')
+      const sourceKey = state.activeThemeKey
+      const sourceTheme = activeThemeRecord()
+      if (!sourceKey || !sourceTheme) throw new Error('theme-source-missing')
+      await copyThemeAssets(sourceKey, name)
+      const newTheme = normalizeThemeRecord(name, {
+        ...sourceTheme,
+        name,
+        builtIn: false,
+      })
+      const newPreset = normalizeSettings(state.settings)
+      state.themes = { ...state.themes, [name]: newTheme }
+      state.presets = { ...state.presets, [name]: newPreset }
+      saveThemeStore()
+      savePresetStore()
+      await selectTheme(name)
+      return name
+    }
+
+    async function deleteCustomTheme(themeKey) {
+      const theme = state.themes[themeKey]
+      if (!theme) throw new Error('theme-not-found')
+      if (theme.builtIn) throw new Error('theme-builtin')
+      if (state.activeThemeKey === themeKey) {
+        await selectTheme(DEFAULT_THEME_KEY)
+      }
+      const nextThemes = { ...state.themes }
+      delete nextThemes[themeKey]
+      const nextPresets = { ...state.presets }
+      delete nextPresets[themeKey]
+      state.themes = nextThemes
+      state.presets = nextPresets
+      saveThemeStore()
+      savePresetStore()
+      for (const assetKey of ASSET_KEYS) {
+        try {
+          await dbDelete(assetDbKey(themeKey, assetKey))
+        } catch (error) {
+          console.warn('[dafeiyu-studio] could not remove theme asset', assetKey, error)
+        }
+      }
+      notify()
       return true
     }
 
@@ -1785,12 +1897,56 @@ body [data-changed-files] {
   border-radius: var(--dsw-radius-xl, 14px);
   background: var(--dsw-alias-settings-card-fill, var(--dsw-alias-bg-layer-1, #0a1a2b));
 }
-.dfy-studio-card > h3 {
+.dfy-studio-card > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0 0 12px;
+  list-style: none;
   color: var(--dsw-alias-label-primary, #eaf3ff);
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.dfy-studio-card > summary::-webkit-details-marker {
+  display: none;
+}
+.dfy-studio-card > summary::marker {
+  content: '';
+}
+.dfy-studio-card > summary:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
+  outline-offset: 3px;
+}
+.dfy-studio-card:not([open]) > summary {
+  margin-bottom: 0;
+}
+.dfy-studio-card-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dfy-studio-card-chevron {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.72;
+  transform: rotate(45deg);
+  transition: transform 120ms ease;
+}
+.dfy-studio-card[open] > .dfy-studio-card-summary .dfy-studio-card-chevron {
+  transform: rotate(225deg);
+}
+.dfy-studio-card-body {
+  display: grid;
+  gap: 0;
+  min-width: 0;
 }
 .dfy-studio-row {
   display: grid;
@@ -1848,6 +2004,51 @@ body [data-changed-files] {
   border-color: var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
   background: var(--dsw-alias-appearance-selected-fill, var(--dsw-alias-state-business-tertiary, rgba(61, 141, 205, 0.22)));
   box-shadow: inset 0 0 0 0.5px var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
+}
+.dfy-studio-theme-wrap {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.dfy-studio-theme.is-custom {
+  padding-right: 34px;
+}
+.dfy-studio-theme-delete {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: 50%;
+  background: var(--dsw-alias-bg-layer-1, #0a1a2b);
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dfy-studio-theme-delete:hover {
+  border-color: var(--dsw-alias-state-error-primary, #ff8a8a);
+  color: var(--dsw-alias-state-error-primary, #ff8a8a);
+}
+.dfy-studio-theme-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.dfy-studio-theme-dialog {
+  width: min(420px, 100%);
+}
+.dfy-studio-button-danger {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ff8a8a) 48%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ff8a8a) 14%, transparent);
+  color: var(--dsw-alias-label-primary, #eaf3ff);
 }
 .dfy-studio-theme-name {
   overflow: hidden;
@@ -2001,6 +2202,128 @@ body [data-changed-files] {
   border-radius: 8px;
   background: var(--dsw-specific-input-major, var(--dsw-alias-bg-layer-1, #0a1a2b));
   cursor: pointer;
+}
+.dfy-studio-spectrum-trigger {
+  box-sizing: border-box;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(158, 196, 232, 0.24));
+  border-radius: 999px;
+  background: var(--dsw-specific-input-major, var(--dsw-alias-bg-layer-1, #0a1a2b));
+  cursor: pointer;
+}
+.dfy-studio-spectrum-trigger > span {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+}
+.dfy-studio-spectrum-trigger:hover {
+  border-color: var(--dsw-alias-state-business-primary, #7fc5ff);
+}
+.dfy-studio-spectrum-trigger:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
+  outline-offset: 2px;
+}
+.dfy-studio-spectrum-trigger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dfy-studio-color-dialog {
+  width: min(440px, 100%);
+}
+.dfy-studio-spectrum-field {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  box-sizing: border-box;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: 10px;
+  background-image:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, transparent);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.dfy-studio-spectrum-marker {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.dfy-studio-hue {
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.dfy-studio-hue::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 999px;
+  background: transparent;
+}
+.dfy-studio-hue::-moz-range-track {
+  height: 12px;
+  border-radius: 999px;
+  background: transparent;
+}
+.dfy-studio-hue::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -1px;
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.dfy-studio-hue::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.dfy-studio-color-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dfy-studio-color-preview-dot {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.4);
+}
+.dfy-studio-color-preview output {
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+.dfy-studio-dialog-palette {
+  display: grid;
+  gap: 6px;
 }
 .dfy-studio-color output {
   color: var(--dsw-alias-label-secondary, #a5c0df);
@@ -2509,6 +2832,23 @@ body [data-composer-card] {
 }
 `
       }
+      const composerSendRetryUrl = state.assets.composerSendRetry && state.assets.composerSendRetry.url
+      if (composerSendRetryUrl) {
+        css += `
+[data-composer-card] button[class*='primary']:not([data-sending]):has(> svg[data-icon='dsw-icon-triangle-right-fill-regular']) {
+  background-color: transparent !important;
+  background-image: url(${cssString(composerSendRetryUrl)}) !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  border-radius: 0 !important;
+  color: transparent !important;
+}
+[data-composer-card] button[class*='primary']:not([data-sending]):has(> svg[data-icon='dsw-icon-triangle-right-fill-regular']) > svg {
+  display: none !important;
+}
+`
+      }
       const badge = settings.badge
       const badgeBackground = badge.enabled
         ? cssColor(badge.background, '#c9a45c')
@@ -2946,9 +3286,17 @@ body [data-changed-files] {
     }
 
     function StudioCard(props) {
-      return h('section', { className: 'dfy-studio-card' },
-        h('h3', { className: 'dfy-studio-card-title' }, props.title),
-        props.children
+      const [open, setOpen] = useState(props.defaultOpen === true)
+      return h('details', {
+        className: 'dfy-studio-card',
+        open,
+        onToggle: (event) => setOpen(event.currentTarget.open),
+      },
+        h('summary', { className: 'dfy-studio-card-summary' },
+          h('span', { className: 'dfy-studio-card-title' }, props.title),
+          h('span', { className: 'dfy-studio-card-chevron', 'aria-hidden': 'true' })
+        ),
+        h('div', { className: 'dfy-studio-card-body' }, props.children)
       )
     }
 
@@ -3342,6 +3690,177 @@ body [data-changed-files] {
       return colors
     }
 
+    function hexToRgb(hex) {
+      const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || '')
+      if (!match) return { r: 0, g: 0, b: 0 }
+      return {
+        r: parseInt(match[1], 16) / 255,
+        g: parseInt(match[2], 16) / 255,
+        b: parseInt(match[3], 16) / 255,
+      }
+    }
+
+    function rgbToHex(r, g, b) {
+      const channel = (value) => Math.max(0, Math.min(255, Math.round(value * 255)))
+        .toString(16)
+        .padStart(2, '0')
+      return `#${channel(r)}${channel(g)}${channel(b)}`
+    }
+
+    function hexToHsv(hex) {
+      const { r, g, b } = hexToRgb(hex)
+      const maximum = Math.max(r, g, b)
+      const minimum = Math.min(r, g, b)
+      const delta = maximum - minimum
+      let hue = 0
+      if (delta) {
+        if (maximum === r) hue = ((g - b) / delta) % 6
+        else if (maximum === g) hue = (b - r) / delta + 2
+        else hue = (r - g) / delta + 4
+        hue *= 60
+        if (hue < 0) hue += 360
+      }
+      return {
+        h: hue,
+        s: maximum === 0 ? 0 : delta / maximum,
+        v: maximum,
+      }
+    }
+
+    function hsvToHex(h, s, v) {
+      const hue = ((h % 360) + 360) % 360
+      const saturation = Math.max(0, Math.min(1, s))
+      const value = Math.max(0, Math.min(1, v))
+      const chroma = value * saturation
+      const section = hue / 60
+      const x = chroma * (1 - Math.abs((section % 2) - 1))
+      let r = 0
+      let g = 0
+      let b = 0
+      if (section < 1) [r, g, b] = [chroma, x, 0]
+      else if (section < 2) [r, g, b] = [x, chroma, 0]
+      else if (section < 3) [r, g, b] = [0, chroma, x]
+      else if (section < 4) [r, g, b] = [0, x, chroma]
+      else if (section < 5) [r, g, b] = [x, 0, chroma]
+      else [r, g, b] = [chroma, 0, x]
+      const offset = value - chroma
+      return rgbToHex(r + offset, g + offset, b + offset)
+    }
+
+    function ColorPickerDialog({ t, label, value, palette, onCancel, onConfirm }) {
+      const [hsv, setHsv] = useState(() => hexToHsv(value))
+      const dragRef = useRef(false)
+      const color = hsvToHex(hsv.h, hsv.s, hsv.v)
+
+      useEffect(() => {
+        function handleKeyDown(event) {
+          if (event.key === 'Escape') onCancel()
+        }
+        window.addEventListener('keydown', handleKeyDown)
+        return () => window.removeEventListener('keydown', handleKeyDown)
+      }, [onCancel])
+
+      function pickFromPointer(event) {
+        const rect = event.currentTarget.getBoundingClientRect()
+        if (!rect.width || !rect.height) return
+        const saturation = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width))
+        const brightness = 1 - Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
+        setHsv((current) => ({ ...current, s: saturation, v: brightness }))
+      }
+
+      function startDragging(event) {
+        dragRef.current = true
+        if (event.currentTarget.setPointerCapture) {
+          try { event.currentTarget.setPointerCapture(event.pointerId) } catch (error) {}
+        }
+        pickFromPointer(event)
+      }
+
+      function drag(event) {
+        if (dragRef.current) pickFromPointer(event)
+      }
+
+      function stopDragging(event) {
+        dragRef.current = false
+        if (event.currentTarget.releasePointerCapture) {
+          try { event.currentTarget.releasePointerCapture(event.pointerId) } catch (error) {}
+        }
+      }
+
+      return h('div', { className: 'dfy-crop-overlay' },
+        h('div', {
+          className: 'dfy-crop-panel dfy-studio-color-dialog',
+          role: 'dialog',
+          'aria-modal': 'true',
+          'aria-label': `${t('colors.spectrum.title')} · ${label}`,
+        },
+          h('div', { className: 'dfy-crop-head' },
+            h('h3', null, t('colors.spectrum.title')),
+            h('p', null, t('colors.spectrum.hint'))
+          ),
+          h('div', {
+            className: 'dfy-studio-spectrum-field',
+            style: { backgroundColor: `hsl(${Math.round(hsv.h)} 100% 50%)` },
+            role: 'slider',
+            'aria-label': t('colors.spectrum.area'),
+            'aria-valuetext': color,
+            onPointerDown: startDragging,
+            onPointerMove: drag,
+            onPointerUp: stopDragging,
+            onPointerCancel: stopDragging,
+            onLostPointerCapture: () => { dragRef.current = false },
+          },
+            h('span', {
+              className: 'dfy-studio-spectrum-marker',
+              style: { left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%` },
+            })
+          ),
+          h('input', {
+            type: 'range',
+            className: 'dfy-studio-hue',
+            min: 0,
+            max: 360,
+            step: 1,
+            value: Math.round(hsv.h),
+            'aria-label': t('colors.spectrum.hue'),
+            onChange: (event) => setHsv((current) => ({ ...current, h: Number(event.target.value) })),
+          }),
+          h('div', { className: 'dfy-studio-color-preview' },
+            h('span', {
+              className: 'dfy-studio-color-preview-dot',
+              style: { backgroundColor: color },
+            }),
+            h('output', null, color.toUpperCase())
+          ),
+          h('div', { className: 'dfy-studio-dialog-palette' },
+            h('p', { className: 'dfy-studio-hint' }, t('colors.spectrum.quick')),
+            h('div', { className: 'dfy-studio-swatches' },
+              palette.map((swatch) => h('button', {
+                key: swatch,
+                type: 'button',
+                title: swatch,
+                'aria-label': `${label} ${swatch}`,
+                style: { backgroundColor: swatch },
+                onClick: () => setHsv(hexToHsv(swatch)),
+              }))
+            )
+          ),
+          h('div', { className: 'dfy-crop-actions' },
+            h('button', {
+              type: 'button',
+              className: 'dfy-studio-button',
+              onClick: onCancel,
+            }, t('colors.spectrum.cancel')),
+            h('button', {
+              type: 'button',
+              className: 'dfy-studio-button',
+              onClick: () => onConfirm(color),
+            }, t('colors.spectrum.confirm'))
+          )
+        )
+      )
+    }
+
     function ColorField({
       t,
       label,
@@ -3351,16 +3870,26 @@ body [data-changed-files] {
       palette = COLOR_PALETTE,
       onChange,
     }) {
+      const [spectrumOpen, setSpectrumOpen] = useState(false)
       const activeColor = isHexColor(value) ? value : fallback
       const inherited = allowInherit && !value
       return h('div', { className: 'dfy-studio-color-field' },
         h('div', { className: 'dfy-studio-color' },
-          h('input', {
-            type: 'color',
-            value: activeColor,
-            'aria-label': label,
-            onChange: (event) => onChange(event.target.value),
-          }),
+          h('button', {
+            type: 'button',
+            className: 'dfy-studio-spectrum-trigger',
+            title: t('colors.spectrum.trigger'),
+            'aria-label': `${t('colors.spectrum.trigger')} · ${label}`,
+            onClick: () => setSpectrumOpen(true),
+          },
+            h('span', {
+              style: {
+                background: inherited
+                  ? 'conic-gradient(from 0deg, #ff3b3b, #ffb000, #fff200, #39ff14, #00e5ff, #2f6bff, #b13bff, #ff3b3b)'
+                  : activeColor,
+              },
+            })
+          ),
           inherited
             ? h('span', { className: 'dfy-studio-inherit-chip', title: t('colors.inherit') }, t('colors.inherit'))
             : (value ? h('output', null, value) : null),
@@ -3389,7 +3918,18 @@ body [data-changed-files] {
             }))
           ),
           h('p', { className: 'dfy-studio-hint' }, t('colors.paletteHint'))
-        )
+        ),
+        spectrumOpen ? h(ColorPickerDialog, {
+          t,
+          label,
+          value: activeColor,
+          palette,
+          onCancel: () => setSpectrumOpen(false),
+          onConfirm: (color) => {
+            setSpectrumOpen(false)
+            onChange(color)
+          },
+        }) : null
       )
     }
 
@@ -3399,6 +3939,10 @@ body [data-changed-files] {
       const [busy, setBusy] = useState('')
       const [cropTarget, setCropTarget] = useState(null)
       const [legacyThemeActive, setLegacyThemeActive] = useState(false)
+      const [themeDialog, setThemeDialog] = useState(null)
+      const [newThemeName, setNewThemeName] = useState('')
+      const [themeDialogError, setThemeDialogError] = useState('')
+      const [themeDialogBusy, setThemeDialogBusy] = useState(false)
       useEffect(() => subscribe(() => bump()), [])
       useEffect(() => {
         const legacyStyle = [...document.querySelectorAll('style')].some(
@@ -3508,6 +4052,7 @@ body [data-changed-files] {
       const composerSendReady = assets.composerSendReady
       const composerSendSending = assets.composerSendSending
       const composerSendStop = assets.composerSendStop
+      const composerSendRetry = assets.composerSendRetry
       const sectionIcon = assets.sectionIcon
       const brandFont = assets.brandFont
 
@@ -3594,6 +4139,64 @@ body [data-changed-files] {
         )
       }
 
+      function openNewThemeDialog() {
+        setThemeDialogError('')
+        setNewThemeName('')
+        setThemeDialog({ type: 'create' })
+      }
+
+      function openDeleteThemeDialog(themeKey) {
+        setThemeDialogError('')
+        setThemeDialog({ type: 'delete', themeKey })
+      }
+
+      function closeThemeDialog() {
+        if (themeDialogBusy) return
+        setThemeDialog(null)
+        setThemeDialogError('')
+        setNewThemeName('')
+      }
+
+      async function confirmThemeDialog() {
+        if (!themeDialog || themeDialogBusy) return
+        setThemeDialogError('')
+        if (themeDialog.type === 'create') {
+          const name = newThemeName.trim()
+          if (!name) {
+            setThemeDialogError(t('theme.nameRequired'))
+            return
+          }
+          if (state.themes[name] || LEGACY_THEME_ALIASES[name]) {
+            setThemeDialogError(t('theme.nameExists'))
+            return
+          }
+          setThemeDialogBusy(true)
+          try {
+            await createCustomTheme(name)
+            setThemeDialog(null)
+            setNewThemeName('')
+          } catch (error) {
+            console.error('[dafeiyu-studio] failed to create theme', error)
+            setThemeDialogError(t('error.storage'))
+          } finally {
+            setThemeDialogBusy(false)
+          }
+          return
+        }
+        if (themeDialog.type === 'delete') {
+          setThemeDialogBusy(true)
+          try {
+            await deleteCustomTheme(themeDialog.themeKey)
+            setThemeDialog(null)
+          } catch (error) {
+            console.error('[dafeiyu-studio] failed to delete theme', error)
+            setThemeDialogError(t('error.storage'))
+          } finally {
+            setThemeDialogBusy(false)
+          }
+        }
+      }
+
       return h('div', { className: 'dfy-studio-page' },
         h('header', { className: 'dfy-studio-head' },
           h('h2', null, t('page.title')),
@@ -3601,26 +4204,49 @@ body [data-changed-files] {
         ),
         error ? h('div', { className: 'dfy-studio-error', role: 'alert' }, error) : null,
         legacyThemeActive ? h('div', { className: 'dfy-studio-warning', role: 'status' }, t('legacy.active')) : null,
-        h(StudioCard, { title: t('theme.select') },
+        h(StudioCard, { title: t('theme.select'), defaultOpen: true },
           h('p', { className: 'dfy-studio-hint dfy-studio-theme-hint' }, t('theme.hint')),
           h('div', { className: 'dfy-studio-theme-grid' },
-            themeKeys.map((key) => h('button', {
+            themeKeys.map((key) => h('div', {
               key,
-              type: 'button',
-              className: key === state.activeThemeKey
-                ? 'dfy-studio-theme is-active'
-                : 'dfy-studio-theme',
-              'aria-pressed': key === state.activeThemeKey,
-              onClick: () => {
-                void selectTheme(key).catch((error) => {
-                  console.error('[dafeiyu-studio] failed to switch theme', error)
-                  setError(t('error.storage'))
-                })
-              },
+              className: 'dfy-studio-theme-wrap',
             },
-            h('span', { className: 'dfy-studio-theme-name' }, state.themes[key].name || key),
-            key === state.activeThemeKey ? h('span', { className: 'dfy-studio-theme-state' }, t('theme.active')) : null
+              h('button', {
+                type: 'button',
+                className: [
+                  'dfy-studio-theme',
+                  key === state.activeThemeKey ? 'is-active' : '',
+                  !state.themes[key].builtIn ? 'is-custom' : '',
+                ].filter(Boolean).join(' '),
+                'aria-pressed': key === state.activeThemeKey,
+                onClick: () => {
+                  void selectTheme(key).catch((error) => {
+                    console.error('[dafeiyu-studio] failed to switch theme', error)
+                    setError(t('error.storage'))
+                  })
+                },
+              },
+                h('span', { className: 'dfy-studio-theme-name' }, state.themes[key].name || key),
+                key === state.activeThemeKey ? h('span', { className: 'dfy-studio-theme-state' }, t('theme.active')) : null
+              ),
+              !state.themes[key].builtIn ? h('button', {
+                type: 'button',
+                className: 'dfy-studio-theme-delete',
+                title: t('theme.delete'),
+                'aria-label': `${t('theme.delete')} ${state.themes[key].name || key}`,
+                onClick: (event) => {
+                  event.stopPropagation()
+                  openDeleteThemeDialog(key)
+                },
+              }, '×') : null
             ))
+          ),
+          h('div', { className: 'dfy-studio-theme-actions' },
+            h('button', {
+              type: 'button',
+              className: 'dfy-studio-button',
+              onClick: openNewThemeDialog,
+            }, t('theme.new'))
           )
         ),
         h(StudioCard, { title: t('colors.title') },
@@ -3972,7 +4598,8 @@ body [data-changed-files] {
           assetField('composerSendReady', composerSendReady, t('sendButton.ready'), t('sendButton.readyHint')),
           h('h3', { className: 'dfy-studio-subhead' }, t('sendButton.activityGroup')),
           assetField('composerSendSending', composerSendSending, t('sendButton.sending'), t('sendButton.sendingHint')),
-          assetField('composerSendStop', composerSendStop, t('sendButton.stop'), t('sendButton.stopHint'))
+          assetField('composerSendStop', composerSendStop, t('sendButton.stop'), t('sendButton.stopHint')),
+          assetField('composerSendRetry', composerSendRetry, t('sendButton.retry'), t('sendButton.retryHint'))
         ),
         h(StudioCard, { title: t('sectionIcon.title') },
           assetField('sectionIcon', sectionIcon, t('sectionIcon.image'), t('sectionIcon.imageHint'))
@@ -4122,6 +4749,62 @@ body [data-changed-files] {
           },
           onConfirm: saveCrop,
         }) : null,
+        themeDialog ? h('div', { className: 'dfy-crop-overlay' },
+          h('div', {
+            className: 'dfy-crop-panel dfy-studio-theme-dialog',
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': themeDialog.type === 'create' ? t('theme.newTitle') : t('theme.deleteTitle'),
+          },
+            h('div', { className: 'dfy-crop-head' },
+              h('h3', null, themeDialog.type === 'create' ? t('theme.newTitle') : t('theme.deleteTitle')),
+              h('p', null, themeDialog.type === 'create'
+                ? t('theme.newHint')
+                : t('theme.deleteConfirm').replace('{name}', state.themes[themeDialog.themeKey]?.name || themeDialog.themeKey))
+            ),
+            themeDialog.type === 'create'
+              ? h('input', {
+                type: 'text',
+                value: newThemeName,
+                placeholder: t('theme.namePlaceholder'),
+                'aria-label': t('theme.namePlaceholder'),
+                disabled: themeDialogBusy,
+                autoFocus: true,
+                onChange: (event) => {
+                  setNewThemeName(event.target.value)
+                  if (themeDialogError) setThemeDialogError('')
+                },
+                onKeyDown: (event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    void confirmThemeDialog()
+                  }
+                },
+              })
+              : null,
+            themeDialogError ? h('div', { className: 'dfy-studio-error', role: 'alert' }, themeDialogError) : null,
+            h('div', { className: 'dfy-crop-actions' },
+              h('button', {
+                type: 'button',
+                className: 'dfy-studio-button',
+                disabled: themeDialogBusy,
+                onClick: closeThemeDialog,
+              }, t('theme.cancel')),
+              h('button', {
+                type: 'button',
+                className: themeDialog.type === 'delete'
+                  ? 'dfy-studio-button dfy-studio-button-danger'
+                  : 'dfy-studio-button',
+                disabled: themeDialogBusy,
+                onClick: () => { void confirmThemeDialog() },
+              }, themeDialogBusy
+                ? t('theme.working')
+                : themeDialog.type === 'create'
+                  ? t('theme.create')
+                  : t('theme.delete'))
+            )
+          )
+        ) : null,
         h('footer', { className: 'dfy-studio-footer' },
           h('div', null, t('page.autoSave')),
           h('div', null, t('page.localOnly'))
