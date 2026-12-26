@@ -31,7 +31,7 @@
 - 思考用时显示开关
 - 思考图标（支持上传 GIF / WebP 动图）及显示高度
 - 铭牌文字：花字字体；名称样式为「文字」时可设置文字对齐
-- 品牌「铭牌」样式：内部颜色与不透明度、文字色、边框颜色、上下边框线、两侧金属箭头、位置、自动/固定长度
+- 品牌「铭牌」样式：背景颜色与不透明度（默认透明）、文字色、边框颜色、上下边框线、两侧雕纹月牙、位置、自动/固定长度
 
 主题主背景、Logo、整体界面不透明度和主配色仍由 **设置 → 自定义主题** 管理。花字字体对「文字」和「铭牌」两种名称样式都生效。名称样式为「文字」时使用文字对齐；为「铭牌」时铭牌文字固定居中，整块铭牌可单独设置靠左、居中、靠右的位置和自动/固定长度。
 
@@ -59,7 +59,7 @@
 ## 模板接口
 
 - 侧栏角饰的图片可通过工坊设置里的「自定义角饰图片」替换，颜色由「角饰颜色」独立控制；内置样式使用主题 CSS 的 `--dfy-corner` 变量，插件生成的着色版本暴露了 `--dfy-corner-color`。
-- 铭牌暴露了 `--dfy-badge-arrow`（两侧金属箭头图片）、`--dfy-badge-border-color`、`--dfy-badge-color`、`--dfy-badge-opacity`、`--dfy-badge-width`、`--dfy-badge-align` 和 `--dfy-brand-font`；其他主题可以在自己的 Custom CSS 里覆盖这些变量来改样式。名称样式为「文字」时的对齐使用 `--dfy-brand-align`。
+- 铭牌暴露了 `--dfy-badge-crescent`（两侧月牙雕纹图片）、`--dfy-badge-border-color`、`--dfy-badge-color`、`--dfy-badge-opacity`、`--dfy-badge-width`、`--dfy-badge-align` 和 `--dfy-brand-font`；其他主题可以在自己的 Custom CSS 里覆盖这些变量来改样式。名称样式为「文字」时的对齐使用 `--dfy-brand-align`。
 - 关闭「自动长度」后 `--dfy-badge-width` 为固定宽度；开启时由文字内容和字体自动收窄。文字样式下仍可使用文字对齐控件。
 
 ## GitHub

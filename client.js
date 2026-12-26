@@ -151,13 +151,13 @@ window.__ModuleLoader__.load({
         'changedFiles.blurHint': '拖动调整卡片背景模糊强度；0 表示关闭。',
         'badge.title': '铭牌样式',
         'badge.enable': '启用自定义铭牌颜色',
-        'badge.enableHint': '只控制下面的铭牌内部颜色和文字色；边框、金属箭头和字体仍按各自设置生效。',
-        'badge.background': '铭牌内部颜色',
-        'badge.opacity': '铭牌内部不透明度',
-        'badge.opacityHint': '只调整铭牌内部底色；边框、金属箭头和文字保持不透明。',
+        'badge.enableHint': '只控制下面的铭牌背景色和文字色；边框雕纹和字体仍按各自设置生效。',
+        'badge.background': '铭牌背景色',
+        'badge.opacity': '铭牌背景不透明度',
+        'badge.opacityHint': '只调整铭牌背景底色；边框雕纹和文字保持不透明；默认完全透明，可调高显示铭牌底色。',
         'badge.text': '铭牌文字色',
         'badge.border': '铭牌边框颜色',
-        'badge.borderHint': '上下边框和两侧金属箭头使用这个颜色，与「边框颜色」「侧栏角饰」各自独立。',
+        'badge.borderHint': '上下边框和两侧月牙雕纹使用这个颜色，与「边框颜色」「侧栏角饰」各自独立。',
         'badge.position': '铭牌位置',
         'badge.positionHint': '控制整块铭牌在左侧栏里的靠左、居中或靠右位置。',
         'badge.autoLength': '自动长度',
@@ -270,13 +270,13 @@ window.__ModuleLoader__.load({
         'changedFiles.blurHint': 'Adjust the card’s background blur; 0 turns it off.',
         'badge.title': 'Nameplate style',
         'badge.enable': 'Use custom nameplate colors',
-        'badge.enableHint': 'Controls only the nameplate fill and text colors below; border, metal arrows, and font still apply independently.',
-        'badge.background': 'Nameplate fill',
-        'badge.opacity': 'Nameplate fill opacity',
-        'badge.opacityHint': 'Only the fill opacity changes; the border, metal arrows, and text stay opaque.',
+        'badge.enableHint': 'Controls only the nameplate background and text colors below; the carved frame and font still apply independently.',
+        'badge.background': 'Nameplate background',
+        'badge.opacity': 'Nameplate background opacity',
+        'badge.opacityHint': 'Only the background fill opacity changes; the carved frame and text stay opaque. Fully transparent by default; raise it to show the plaque background.',
         'badge.text': 'Nameplate text color',
         'badge.border': 'Nameplate border color',
-        'badge.borderHint': 'Colors the top/bottom frame and the metal arrow ends; independent of the border color and sidebar ornament settings.',
+        'badge.borderHint': 'Colors the top/bottom frame and the crescent carving; independent of the border color and sidebar ornament settings.',
         'badge.position': 'Nameplate position',
         'badge.positionHint': 'Positions the whole nameplate left, center, or right inside the sidebar.',
         'badge.autoLength': 'Automatic length',
@@ -324,7 +324,7 @@ window.__ModuleLoader__.load({
         enabled: false,
         background: '#c9a45c',
         text: '#071322',
-        backgroundOpacity: 100,
+        backgroundOpacity: 0,
         borderColor: '#deba75',
         position: 'center',
         autoLength: true,
@@ -384,7 +384,7 @@ window.__ModuleLoader__.load({
           enabled: badge.enabled === true,
           background: isHexColor(badge.background) ? badge.background : DEFAULT_SETTINGS.badge.background,
           text: isHexColor(badge.text) ? badge.text : DEFAULT_SETTINGS.badge.text,
-          backgroundOpacity: clampNumber(badge.backgroundOpacity, 0, 100, 100),
+          backgroundOpacity: clampNumber(badge.backgroundOpacity, 0, 100, 0),
           borderColor: isHexColor(badge.borderColor) ? badge.borderColor : DEFAULT_SETTINGS.badge.borderColor,
           position: ['center', 'left', 'right'].includes(badge.position) ? badge.position : 'center',
           autoLength: badge.autoLength !== false,
@@ -868,16 +868,14 @@ window.__ModuleLoader__.load({
       return `#${channel(1)}${channel(2)}${channel(3)}`
     }
 
-    function badgeArrowDataUri(color) {
+    function badgeCrescentDataUri(color) {
       const base = isHexColor(color) ? color : '#deba75'
-      const light = mixHexColor(base, '#fff3d0', 0.58)
-      const midLight = mixHexColor(base, '#fff3d0', 0.28)
-      const dark = mixHexColor(base, '#4a320d', 0.55)
-      const deep = mixHexColor(base, '#211506', 0.74)
-      const outline = mixHexColor(base, '#2a1908', 0.78)
-      const shadow = mixHexColor(base, '#000000', 0.8)
-      const highlight = mixHexColor(base, '#ffffff', 0.7)
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 36"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".28" stop-color="${midLight}"/><stop offset=".58" stop-color="${base}"/><stop offset=".82" stop-color="${dark}"/><stop offset="1" stop-color="${deep}"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7d8"/><stop offset=".45" stop-color="#f3d48d"/><stop offset="1" stop-color="#c18d3f"/></linearGradient></defs><path d="M29 3 L5 18 L29 33 L29 26 L13 18 L29 10 Z" fill="${shadow}" opacity=".55"/><path d="M29 0 L0 18 L29 36 L29 29 L10 18 L29 7 Z" fill="url(#m)" stroke="${outline}" stroke-width="1"/><path d="M25 5.5 L8 18 L25 30.5" fill="none" stroke="${highlight}" stroke-width="1.1" opacity=".8"/><path d="M26 12 L16 18 L26 24" fill="none" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(13 18)" fill="url(#g)" stroke="#a6752c" stroke-width=".45" stroke-linejoin="round"><path d="M0 -4.5 C2.2 -3 2.2 3 0 4.5 C-2.2 3 -2.2 -3 0 -4.5Z"/><path d="M-4.5 0 C-3 -2.2 3 -2.2 4.5 0 C3 2.2 -3 2.2 -4.5 0Z"/><circle r="1.2" fill="#fff5d4" stroke="#a6752c" stroke-width=".4"/></g><path d="M23 8 C25 8 26 10 25.5 12" fill="none" stroke="#fae3a5" stroke-width="1" stroke-linecap="round"/><path d="M23 28 C25 28 26 26 25.5 24" fill="none" stroke="#fae3a5" stroke-width="1" stroke-linecap="round"/></svg>`
+      const light = mixHexColor(base, '#fff6d9', 0.7)
+      const mid = mixHexColor(base, '#fff3cf', 0.32)
+      const dark = mixHexColor(base, '#3b2508', 0.52)
+      const deep = mixHexColor(base, '#1a1003', 0.76)
+      const outline = mixHexColor(base, '#2a1908', 0.8)
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36"><defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".42" stop-color="${mid}"/><stop offset=".72" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="${light}"/><stop offset="1" stop-color="${base}"/></linearGradient></defs><path d="M32 0 C18 0 0 7 0 18 C0 29 18 36 32 36" fill="none" stroke="${deep}" stroke-width="2.5" stroke-linecap="round"/><path d="M32 0 C18 0 0 7 0 18 C0 29 18 36 32 36" fill="none" stroke="url(#w)" stroke-width="1.5" stroke-linecap="round"/><path d="M32 5 C21 5 9 9 9 18 C9 27 21 31 32 31" fill="none" stroke="${outline}" stroke-width="1.8" stroke-linecap="round" opacity=".9"/><path d="M32 5 C21 5 9 9 9 18 C9 27 21 31 32 31" fill="none" stroke="url(#w)" stroke-width="1.05" stroke-linecap="round"/><path d="M32 2.2 C18.5 2.2 4 8.4 4 18 C4 27.6 18.5 33.8 32 33.8" fill="none" stroke="url(#l)" stroke-width=".65" opacity=".9"/><path d="M28 9 C24 10 21 13 19 16 C17.5 18.2 16.8 21 17.8 23.2 C18.8 25.4 21.5 26.7 24.4 26.4" fill="none" stroke="url(#l)" stroke-width=".9" stroke-linecap="round"/><path d="M28 27 C24 26 21 23 19 20 C17.5 17.8 16.8 15 17.8 12.8 C18.8 10.6 21.5 9.3 24.4 9.6" fill="none" stroke="url(#l)" stroke-width=".9" stroke-linecap="round"/><path d="M18.2 15.4 C15.9 13.2 12.8 12.5 10.7 14.3 C8.8 16 9.2 19.5 11.4 21.2 C13 22.4 15.6 22.5 17.6 21.2" fill="none" stroke="url(#l)" stroke-width=".8" stroke-linecap="round"/><path d="M16.8 20.8 C14.3 22.7 13.7 25.4 15.4 27.2 C17 28.9 20.3 28.3 21.8 26.2" fill="none" stroke="url(#l)" stroke-width=".8" stroke-linecap="round"/><circle cx="15.1" cy="18" r="1.05" fill="${light}" stroke="${outline}" stroke-width=".4"/><circle cx="24.4" cy="9.5" r=".85" fill="${light}" stroke="${outline}" stroke-width=".35"/><circle cx="24.4" cy="26.5" r=".85" fill="${light}" stroke="${outline}" stroke-width=".35"/></svg>`
       return `data:image/svg+xml;base64,${btoa(svg)}`
     }
 
@@ -1140,8 +1138,8 @@ window.__ModuleLoader__.load({
   height: auto !important;
   min-height: 60px !important;
 }
-/* Compact plaque: the direct slot wrapper owns the border/background and the
-   inner base badge becomes transparent text. */
+/* Compact plaque: the direct slot wrapper owns the carved frame/fill and the
+   inner base badge becomes transparent text. Rails stop at the crescent sides. */
 [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) {
   position: relative !important;
   display: inline-flex !important;
@@ -1156,11 +1154,14 @@ window.__ModuleLoader__.load({
   box-sizing: border-box !important;
   overflow: visible !important;
   border: 0 !important;
-  border-top: 1px solid var(--dfy-badge-border-color, #deba75) !important;
-  border-bottom: 1px solid var(--dfy-badge-border-color, #deba75) !important;
-  border-radius: 0 !important;
-  background-color: color-mix(in srgb, var(--dfy-badge-color, var(--dsw-alias-label-primary)) var(--dfy-badge-opacity, 100%), transparent) !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 18px !important;
+  background-color: color-mix(in srgb, var(--dfy-badge-color, var(--dsw-alias-label-primary)) var(--dfy-badge-opacity, 0%), transparent) !important;
+  background-image:
+    linear-gradient(var(--dfy-badge-border-color, #deba75), var(--dfy-badge-border-color, #deba75)),
+    linear-gradient(var(--dfy-badge-border-color, #deba75), var(--dfy-badge-border-color, #deba75)) !important;
+  background-size: calc(100% - 60px) 1px, calc(100% - 60px) 1px !important;
+  background-position: 30px 0, 30px 100% !important;
+  background-repeat: no-repeat !important;
   color: var(--dfy-badge-text, var(--dsw-alias-label-primary-inverted)) !important;
   isolation: isolate;
 }
@@ -1190,17 +1191,17 @@ window.__ModuleLoader__.load({
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
-/* Metal arrow ends; the top/bottom frame lines remain on the plate itself. */
+/* Carved crescent sides; the top/bottom frame rails remain on the plate. */
 [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::before,
 [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::after {
   content: "";
   position: absolute;
-  top: -1px;
-  width: 30px;
+  top: 0;
+  width: 32px;
   height: 36px;
   pointer-events: none;
   z-index: 0;
-  background-image: var(--dfy-badge-arrow, none) !important;
+  background-image: var(--dfy-badge-crescent, none) !important;
   background-position: center !important;
   background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
@@ -1683,7 +1684,7 @@ body [data-composer-card] {
   --dfy-badge-opacity: ${badge.backgroundOpacity}%;
   --dfy-badge-border-color: ${cssColor(badge.borderColor, '#deba75')};
   --dfy-badge-width: ${badge.autoLength ? 'auto' : `${badge.length}px`};
-  --dfy-badge-arrow: url(${cssString(badgeArrowDataUri(badge.borderColor))});
+  --dfy-badge-crescent: url(${cssString(badgeCrescentDataUri(badge.borderColor))});
 }
 `
       const backgroundUrl = state.assets.rightPanelBackground && state.assets.rightPanelBackground.url
