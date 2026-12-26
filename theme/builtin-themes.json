@@ -495,7 +495,10 @@
         "brandLogo": "theme-logo.png",
         "heroImage": "theme-chibi.png",
         "settingsBackground": "settings-background.webp",
-        "brandFont": "fonts/ZCOOLKuaiLe-Regular.ttf"
+        "brandFont": "fonts/ZCOOLKuaiLe-Regular.ttf",
+        "rightGuideFilesIcon": "right-guide-explorer.webp",
+        "rightGuideTerminalIcon": "right-guide-terminal.webp",
+        "rightGuideMoreIcon": "right-guide-toolbox.webp"
       }
     }
   },
