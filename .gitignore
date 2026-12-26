@@ -1,0 +1,26 @@
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+*.secret
+*.log
+
+# Browser/profile data
+.dsh/
+profiles/
+.credentials/
+secrets/
+
+# Build output and dependencies
+node_modules/
+dist/
+coverage/
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/

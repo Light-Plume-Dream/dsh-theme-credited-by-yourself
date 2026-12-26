@@ -1,0 +1,1935 @@
+window.__ModuleLoader__.load({
+  id: '@local/dsh-dafeiyu-studio',
+  factory(require) {
+    const React = require('react')
+    const h = React.createElement
+    const { useEffect, useReducer, useRef, useState } = React
+
+    const SECTION_ID = 'dafeiyu-studio'
+    const LOCALE_NS = 'dafeiyu-studio'
+    const STORAGE_KEY = 'dafeiyu-studio:settings:v1'
+    const PRESET_STORAGE_KEY = 'dafeiyu-studio:presets:v1'
+    const THEME_SETTINGS_URL = 'api/dsh-custom-themes/settings'
+    const BUILTIN_THEMES = {
+      default: { zh: '默认', en: 'Default' },
+      parchment: { zh: '暖纸', en: 'Parchment' },
+    }
+    const DB_NAME = 'dafeiyu-studio'
+    const DB_STORE = 'assets'
+    const STYLE_ID = 'dafeiyu-studio-style'
+    const ASSET_KEYS = ['statusIcon', 'rightPanelBackground', 'composerBackground', 'rightSidebarBackground']
+    const LABEL_KEYS = ['workspace', 'newSession', 'plugins', 'automation', 'more']
+    const MAX_IMAGE_BYTES = 20 * 1024 * 1024
+    const ALLOWED_IMAGE_TYPES = new Set([
+      'image/gif',
+      'image/webp',
+      'image/png',
+      'image/jpeg',
+      'image/avif',
+      'image/apng',
+    ])
+    const IMAGE_ACCEPT = [...ALLOWED_IMAGE_TYPES].join(',')
+
+    const DICT = {
+      zh: {
+        section: '大肥鱼工坊',
+        'page.title': '大肥鱼工坊',
+        'page.description': '这里调整的是当前主题预设自己的工坊配置。切换「自定义主题」里的预设时，页面会跟着切到那一套设置。主题背景、Logo 图片、界面不透明度和主配色仍在「自定义主题」里调整。',
+        'logo.title': '品牌 Logo',
+        'logo.size': 'Logo 大小',
+        'logo.hint': '调整左上角 Q 版大肥鱼 Logo 的显示大小；调大时品牌栏会自动撑开。Logo 图片仍在「自定义主题」里更换。',
+        'page.autoSave': '修改会立即生效，并保存在当前主题预设里。',
+        'page.localOnly': '图片与偏好只保存在本机浏览器；更换浏览器或清除站点数据后需要重新设置。',
+        'preset.title': '工坊增强',
+        'preset.enable': '启用这个预设的工坊增强',
+        'preset.hint': '自定义主题默认开启；「默认」「暖纸」等内置预设默认关闭。关闭后会恢复 DSH 官方的文案和思考状态。',
+        'error.type': '只支持 GIF、WebP、PNG、JPEG 或 AVIF 图片。',
+        'error.size': '图片不能超过 20 MB。',
+        'error.storage': '图片保存失败；请检查浏览器的存储空间或隐私设置。',
+        'look.title': '背景动效',
+        'look.motion': '背景鱼群与气泡动画',
+        'look.motionHint': '关闭时只保留静态图案，性能负担更低。',
+        'bubble.title': '我的消息气泡',
+        'bubble.opacity': '气泡不透明度',
+        'bubble.hint': '只调整已发送消息的对话框底色；文字保持不透明。',
+        'labels.title': '侧栏文案',
+        'labels.hint': '留空会回退到默认名称。',
+        'labels.workspace': '工作区标题',
+        'labels.newSession': '新会话按钮',
+        'labels.plugins': '「插件」按钮',
+        'labels.automation': '「自动化任务」按钮',
+        'labels.more': '「更多」按钮',
+        'thinking.title': '思考状态',
+        'thinking.phrases': '思考语句',
+        'thinking.phrasesHint': '用中文分号「；」或英文分号「;」分隔；每次开始思考时随机选一句。',
+        'thinking.showTimer': '显示用时',
+        'thinking.showTimerHint': '保留「用时 x…」的计时显示。',
+        'thinking.icon': '思考图标',
+        'thinking.iconHint': '可上传 GIF / WebP 动图或 PNG / JPEG；留空时使用原来的小鲸鱼尾巴。',
+        'thinking.iconHeight': '思考图标高度',
+        'thinking.iconHeightHint': '拖动调整自定义图标显示高度。',
+        'right.title': '右上角环境侧栏',
+        'right.background': '环境侧栏背景图',
+        'right.backgroundHint': '只作用于右上角展开的「环境」小面板；留空时保持透明底。它和右侧大侧栏是两块独立区域。',
+        'right.glass': '环境侧栏毛玻璃',
+        'right.glassHint': '拖动调整环境侧栏的毛玻璃强度；0 表示关闭。',
+        'right.clear': '清除背景',
+        'messageBox.title': '消息框',
+        'messageBox.background': '消息框背景图',
+        'messageBox.backgroundHint': '作用于底部输入消息的框；留空时保持原有的透明金边样式。',
+        'messageBox.glass': '消息框毛玻璃',
+        'messageBox.glassHint': '拖动调整底部消息框的毛玻璃强度；0 表示关闭。',
+        'mainRightBar.title': '右侧大侧栏',
+        'mainRightBar.background': '右侧大侧栏背景图',
+        'mainRightBar.backgroundHint': '作用于右上角「展开侧栏」后出现的大块侧栏，比如「开始」「工作区文件」所在的面板。',
+        'badge.title': '铭牌颜色',
+        'badge.enable': '启用自定义铭牌颜色',
+        'badge.background': '铭牌背景色',
+        'badge.text': '铭牌文字色',
+        'badge.hint': '在「自定义主题 → 名称样式」选择「铭牌」后生效。铭牌现在是横条名片，文字会自动撑满到两端。',
+        'asset.none': '尚未选择',
+        'asset.choose': '选择图片',
+        'asset.replace': '更换图片',
+        'asset.clear': '清除',
+        'asset.busy': '处理中…',
+      },
+      en: {
+        section: 'Big Fish workshop',
+        'page.title': 'Big Fish workshop',
+        'page.description': 'These settings belong to the active theme preset. Switching presets under Custom themes switches the whole workshop configuration. The backdrop, logo image, UI opacity, and main palette remain under Custom themes.',
+        'logo.title': 'Brand logo',
+        'logo.size': 'Logo size',
+        'logo.hint': 'Adjusts the top-left chibi Big Fish logo; the brand row grows with larger sizes. The logo image itself stays under Custom themes.',
+        'page.autoSave': 'Changes take effect immediately and are stored with the active theme preset.',
+        'page.localOnly': 'Images and preferences stay in this browser. Switching browsers or clearing site data resets them.',
+        'preset.title': 'Workshop enhancement',
+        'preset.enable': 'Enable workshop enhancement for this preset',
+        'preset.hint': 'Custom themes start enabled; the built-in Default and Parchment presets start disabled. Disabling restores DSH’s own labels and thinking status.',
+        'error.type': 'Only GIF, WebP, PNG, JPEG, or AVIF images are supported.',
+        'error.size': 'Images must be 20 MB or smaller.',
+        'error.storage': 'The image could not be saved. Check the browser’s storage space or privacy settings.',
+        'look.title': 'Background motion',
+        'look.motion': 'Animate the fish and bubbles',
+        'look.motionHint': 'When off, the patterns stay static for a lighter load.',
+        'bubble.title': 'My message bubble',
+        'bubble.opacity': 'Bubble opacity',
+        'bubble.hint': 'Changes only the sent-message bubble background; the text stays opaque.',
+        'labels.title': 'Sidebar wording',
+        'labels.hint': 'Leave a field blank to fall back to its default.',
+        'labels.workspace': 'Workspace heading',
+        'labels.newSession': 'New session button',
+        'labels.plugins': '“Plugins” button',
+        'labels.automation': '“Automation tasks” button',
+        'labels.more': '“More” button',
+        'thinking.title': 'Thinking status',
+        'thinking.phrases': 'Thinking phrases',
+        'thinking.phrasesHint': 'Separate phrases with “；” or “;”. One is chosen at random each time thinking starts.',
+        'thinking.showTimer': 'Show elapsed time',
+        'thinking.showTimerHint': 'Keep the “用时 x…” timer visible.',
+        'thinking.icon': 'Thinking icon',
+        'thinking.iconHint': 'Upload a GIF / WebP animation or PNG / JPEG. Leave empty to keep the original whale tail.',
+        'thinking.iconHeight': 'Thinking icon height',
+        'thinking.iconHeightHint': 'Drag to change the custom icon height.',
+        'right.title': 'Top-right environment panel',
+        'right.background': 'Environment panel image',
+        'right.backgroundHint': 'Applies only to the small Environment panel opened from the top-right corner. It is separate from the large right sidebar.',
+        'right.glass': 'Environment panel glass',
+        'right.glassHint': 'Adjust the environment panel’s frosted glass strength; 0 turns it off.',
+        'right.clear': 'Clear background',
+        'messageBox.title': 'Message box',
+        'messageBox.background': 'Message box image',
+        'messageBox.backgroundHint': 'Applies to the composer at the bottom of the conversation. Leave empty to keep the existing transparent gold-bordered style.',
+        'messageBox.glass': 'Message box glass',
+        'messageBox.glassHint': 'Adjust the composer’s frosted glass strength; 0 turns it off.',
+        'mainRightBar.title': 'Large right sidebar',
+        'mainRightBar.background': 'Large right sidebar image',
+        'mainRightBar.backgroundHint': 'Applies to the large sidebar opened by the top-right expand control, where the Start and Workspace files tabs live.',
+        'badge.title': 'Nameplate color',
+        'badge.enable': 'Use custom nameplate colors',
+        'badge.background': 'Nameplate background',
+        'badge.text': 'Nameplate text color',
+        'badge.hint': 'Applies when Name style is set to “Badge” under Custom themes. The badge is now a wide nameplate with the name justified edge to edge.',
+        'asset.none': 'No image selected',
+        'asset.choose': 'Choose image',
+        'asset.replace': 'Replace image',
+        'asset.clear': 'Clear',
+        'asset.busy': 'Working…',
+      },
+    }
+
+    const DEFAULT_SETTINGS = {
+      enabled: true,
+      labels: {
+        workspace: '餐桌',
+        newSession: '再来一碗',
+        plugins: '插件',
+        automation: '自动化任务',
+        more: '更多',
+      },
+      backgroundMotion: false,
+      environmentGlassBlur: 0,
+      composerGlassBlur: 0,
+      userBubbleOpacity: 100,
+      brandLogoSize: 40,
+      thinking: {
+        phrases: '正在吞噬白米饭',
+        showTimer: true,
+        iconHeight: 40,
+      },
+      badge: {
+        enabled: false,
+        background: '#c9a45c',
+        text: '#071322',
+      },
+    }
+
+    function isHexColor(value) {
+      return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
+    }
+
+    function clampNumber(value, min, max, fallback) {
+      const number = Number(value)
+      if (!Number.isFinite(number)) return fallback
+      return Math.min(max, Math.max(min, Math.round(number)))
+    }
+
+    function normalizeSettings(raw) {
+      const input = raw && typeof raw === 'object' ? raw : {}
+      const labels = input.labels && typeof input.labels === 'object' ? input.labels : {}
+      const thinking = input.thinking && typeof input.thinking === 'object' ? input.thinking : {}
+      const badge = input.badge && typeof input.badge === 'object' ? input.badge : {}
+      const normalizedLabels = {}
+      for (const key of LABEL_KEYS) {
+        normalizedLabels[key] = typeof labels[key] === 'string'
+          ? labels[key]
+          : DEFAULT_SETTINGS.labels[key]
+      }
+      return {
+        enabled: input.enabled !== false,
+        labels: normalizedLabels,
+        backgroundMotion: input.backgroundMotion === true,
+        environmentGlassBlur: clampNumber(
+          input.environmentGlassBlur === undefined ? input.glassBlur : input.environmentGlassBlur,
+          0, 24, 0),
+        composerGlassBlur: clampNumber(
+          input.composerGlassBlur === undefined ? input.glassBlur : input.composerGlassBlur,
+          0, 24, 0),
+        userBubbleOpacity: clampNumber(input.userBubbleOpacity, 0, 100, 100),
+        brandLogoSize: clampNumber(input.brandLogoSize, 24, 64, 40),
+        thinking: {
+          phrases: typeof thinking.phrases === 'string'
+            ? thinking.phrases
+            : DEFAULT_SETTINGS.thinking.phrases,
+          showTimer: thinking.showTimer !== false,
+          iconHeight: clampNumber(thinking.iconHeight, 16, 72, DEFAULT_SETTINGS.thinking.iconHeight),
+        },
+        badge: {
+          enabled: badge.enabled === true,
+          background: isHexColor(badge.background) ? badge.background : DEFAULT_SETTINGS.badge.background,
+          text: isHexColor(badge.text) ? badge.text : DEFAULT_SETTINGS.badge.text,
+        },
+      }
+    }
+
+    function loadSettings() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY)
+        if (!stored) return normalizeSettings(DEFAULT_SETTINGS)
+        return normalizeSettings(JSON.parse(stored))
+      } catch (error) {
+        console.warn('[dafeiyu-studio] could not read settings', error)
+        return normalizeSettings(DEFAULT_SETTINGS)
+      }
+    }
+
+    function saveSettings(settings) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+      } catch (error) {
+        console.warn('[dafeiyu-studio] could not save settings', error)
+      }
+    }
+
+    function splitPhrases(text) {
+      const source = typeof text === 'string' ? text : ''
+      const seen = new Set()
+      const phrases = []
+      for (const piece of source.split(/[；;\n]+/u)) {
+        const phrase = piece.trim()
+        if (!phrase || seen.has(phrase)) continue
+        seen.add(phrase)
+        phrases.push(phrase)
+      }
+      return phrases
+    }
+
+    function effectiveLabel(value, fallback) {
+      return typeof value === 'string' && value.trim() !== '' ? value.trim() : fallback
+    }
+
+    function cssString(value) {
+      return JSON.stringify(String(value))
+    }
+
+    function cssColor(value, fallback) {
+      return isHexColor(value) ? value : fallback
+    }
+
+    function isAllowedImage(file) {
+      if (!file) return false
+      if (ALLOWED_IMAGE_TYPES.has(file.type)) return true
+      return /\.(gif|webp|png|jpe?g|avif|apng)$/i.test(file.name || '')
+    }
+
+    // ---------------------------------------------------------------------
+    // Browser-local settings store and IndexedDB image storage
+    // ---------------------------------------------------------------------
+
+    let ctxRef = null
+
+    function isBuiltinThemeKey(themeKey) {
+      return typeof themeKey === 'string'
+        && Object.prototype.hasOwnProperty.call(BUILTIN_THEMES, themeKey.toLowerCase())
+    }
+
+    function themeLocaleCode() {
+      try {
+        const active = ctxRef && ctxRef.locale && typeof ctxRef.locale.getSnapshot === 'function'
+          ? ctxRef.locale.getSnapshot().active
+          : 'zh'
+        return String(active || 'zh').toLowerCase().startsWith('zh') ? 'zh' : 'en'
+      } catch (error) {
+        return 'zh'
+      }
+    }
+
+    function presetNameForTheme(themeKey) {
+      if (!themeKey) return ''
+      const builtin = BUILTIN_THEMES[String(themeKey).toLowerCase()]
+      if (builtin) return builtin[themeLocaleCode()]
+      return String(themeKey)
+    }
+
+    function workshopTitleForPresetName(name) {
+      const trimmed = String(name || '').trim()
+      if (!trimmed) return ''
+      if (/工坊$/u.test(trimmed) || /workshop$/iu.test(trimmed)) return trimmed
+      return trimmed + (themeLocaleCode() === 'zh' ? '工坊' : ' workshop')
+    }
+
+    function currentWorkshopTitle(t) {
+      if (!state.activeThemeKey) return t('section')
+      return workshopTitleForPresetName(presetNameForTheme(state.activeThemeKey))
+    }
+
+    function loadPresetStore() {
+      try {
+        const stored = localStorage.getItem(PRESET_STORAGE_KEY)
+        if (stored) {
+          const parsed = JSON.parse(stored)
+          if (parsed && parsed.presets && typeof parsed.presets === 'object') {
+            const presets = {}
+            for (const [key, value] of Object.entries(parsed.presets)) {
+              presets[key] = normalizeSettings(value)
+            }
+            const activeThemeKey = typeof parsed.activeThemeKey === 'string' ? parsed.activeThemeKey : null
+            return {
+              activeThemeKey,
+              presets,
+              settings: activeThemeKey && presets[activeThemeKey]
+                ? presets[activeThemeKey]
+                : normalizeSettings(DEFAULT_SETTINGS),
+              fromLegacy: false,
+            }
+          }
+        }
+      } catch (error) {
+        console.warn('[dafeiyu-studio] could not read preset settings', error)
+      }
+      return {
+        activeThemeKey: null,
+        presets: {},
+        settings: loadSettings(),
+        fromLegacy: true,
+      }
+    }
+
+    function createPresetForTheme(themeKey, sourceSettings) {
+      const preset = normalizeSettings(sourceSettings || DEFAULT_SETTINGS)
+      if (isBuiltinThemeKey(themeKey)) preset.enabled = false
+      else if (!sourceSettings) preset.enabled = true
+      return preset
+    }
+
+    const loadedPresetStore = loadPresetStore()
+    const state = {
+      activeThemeKey: loadedPresetStore.activeThemeKey,
+      presets: loadedPresetStore.presets,
+      settings: loadedPresetStore.settings,
+      legacyImport: loadedPresetStore.fromLegacy,
+      assets: {
+        statusIcon: null,
+        rightPanelBackground: null,
+        composerBackground: null,
+        rightSidebarBackground: null,
+      },
+    }
+    const listeners = new Set()
+
+    function savePresetStore() {
+      try {
+        localStorage.setItem(PRESET_STORAGE_KEY, JSON.stringify({
+          version: 1,
+          activeThemeKey: state.activeThemeKey,
+          presets: state.presets,
+        }))
+      } catch (error) {
+        console.warn('[dafeiyu-studio] could not save preset settings', error)
+      }
+    }
+
+    function subscribe(listener) {
+      listeners.add(listener)
+      return () => { listeners.delete(listener) }
+    }
+
+    function notify() {
+      for (const listener of [...listeners]) {
+        try {
+          listener()
+        } catch (error) {
+          console.error('[dafeiyu-studio] listener failed', error)
+        }
+      }
+      if (runtimeActive) refreshRuntime()
+    }
+
+    function commitSettings(settings) {
+      const normalized = normalizeSettings(settings)
+      state.settings = normalized
+      if (state.activeThemeKey) {
+        state.presets = { ...state.presets, [state.activeThemeKey]: normalized }
+        state.legacyImport = false
+        savePresetStore()
+      } else {
+        saveSettings(normalized)
+      }
+      notify()
+    }
+
+    function setTopValue(key, value) {
+      commitSettings({ ...state.settings, [key]: value })
+    }
+
+    function setLabelValue(key, value) {
+      commitSettings({
+        ...state.settings,
+        labels: { ...state.settings.labels, [key]: value },
+      })
+    }
+
+    function setThinkingValue(key, value) {
+      commitSettings({
+        ...state.settings,
+        thinking: { ...state.settings.thinking, [key]: value },
+      })
+    }
+
+    function setBadgeValue(key, value) {
+      commitSettings({
+        ...state.settings,
+        badge: { ...state.settings.badge, [key]: value },
+      })
+    }
+
+    let dbPromise = null
+
+    function openDB() {
+      if (dbPromise) return dbPromise
+      if (typeof indexedDB === 'undefined') {
+        return Promise.reject(new Error('IndexedDB is unavailable'))
+      }
+      dbPromise = new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1)
+        request.onupgradeneeded = () => {
+          const db = request.result
+          if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE)
+        }
+        request.onsuccess = () => resolve(request.result)
+        request.onerror = () => reject(request.error || new Error('IndexedDB failed to open'))
+        request.onblocked = () => reject(new Error('IndexedDB open was blocked'))
+      }).catch((error) => {
+        dbPromise = null
+        throw error
+      })
+      return dbPromise
+    }
+
+    function dbGet(key) {
+      return openDB().then((db) => new Promise((resolve, reject) => {
+        const transaction = db.transaction(DB_STORE, 'readonly')
+        const request = transaction.objectStore(DB_STORE).get(key)
+        request.onsuccess = () => resolve(request.result || null)
+        request.onerror = () => reject(request.error || new Error('IndexedDB read failed'))
+      }))
+    }
+
+    function dbPut(key, value) {
+      return openDB().then((db) => new Promise((resolve, reject) => {
+        const transaction = db.transaction(DB_STORE, 'readwrite')
+        transaction.oncomplete = () => resolve()
+        transaction.onerror = () => reject(transaction.error || new Error('IndexedDB write failed'))
+        transaction.onabort = () => reject(transaction.error || new Error('IndexedDB write was aborted'))
+        transaction.objectStore(DB_STORE).put(value, key)
+      }))
+    }
+
+    function dbDelete(key) {
+      return openDB().then((db) => new Promise((resolve, reject) => {
+        const transaction = db.transaction(DB_STORE, 'readwrite')
+        transaction.oncomplete = () => resolve()
+        transaction.onerror = () => reject(transaction.error || new Error('IndexedDB delete failed'))
+        transaction.onabort = () => reject(transaction.error || new Error('IndexedDB delete was aborted'))
+        transaction.objectStore(DB_STORE).delete(key)
+      }))
+    }
+
+    function assetDbKey(themeKey, key) {
+      return themeKey ? [themeKey, key] : key
+    }
+
+    function activeAssetDbKey(key) {
+      return assetDbKey(state.activeThemeKey, key)
+    }
+
+    function setAsset(key, asset) {
+      const previous = state.assets[key]
+      if (previous && previous.url && (!asset || previous.url !== asset.url)) {
+        URL.revokeObjectURL(previous.url)
+      }
+      state.assets = { ...state.assets, [key]: asset }
+      notify()
+    }
+
+    async function replaceAsset(key, file) {
+      if (!ASSET_KEYS.includes(key)) throw new Error(`Unknown asset: ${key}`)
+      const blob = file instanceof Blob ? file : null
+      if (!blob) throw new Error('Not a file')
+      await dbPut(activeAssetDbKey(key), {
+        blob,
+        name: file.name || '',
+        type: file.type || blob.type || '',
+      })
+      const url = URL.createObjectURL(blob)
+      setAsset(key, {
+        url,
+        name: file.name || '',
+        type: file.type || blob.type || '',
+        size: blob.size,
+      })
+    }
+
+    async function removeAsset(key) {
+      if (!ASSET_KEYS.includes(key)) throw new Error(`Unknown asset: ${key}`)
+      await dbDelete(activeAssetDbKey(key))
+      setAsset(key, null)
+    }
+
+    async function migrateLegacyAssets(themeKey) {
+      for (const key of ASSET_KEYS) {
+        try {
+          const legacy = await dbGet(key)
+          if (!legacy) continue
+          const targetKey = assetDbKey(themeKey, key)
+          const existing = await dbGet(targetKey)
+          if (!existing) await dbPut(targetKey, legacy)
+          await dbDelete(key)
+        } catch (error) {
+          console.warn('[dafeiyu-studio] could not migrate legacy image', key, error)
+        }
+      }
+    }
+
+    async function loadAssetsForTheme(themeKey) {
+      const loaded = {}
+      for (const key of ASSET_KEYS) {
+        try {
+          const record = await dbGet(assetDbKey(themeKey, key))
+          if (!record || !(record.blob instanceof Blob)) continue
+          loaded[key] = {
+            url: URL.createObjectURL(record.blob),
+            name: record.name || '',
+            type: record.type || record.blob.type || '',
+            size: record.blob.size,
+          }
+        } catch (error) {
+          console.warn('[dafeiyu-studio] could not load image', key, error)
+        }
+      }
+      if (state.activeThemeKey !== themeKey) {
+        for (const asset of Object.values(loaded)) {
+          if (asset && asset.url) URL.revokeObjectURL(asset.url)
+        }
+        return
+      }
+      for (const key of ASSET_KEYS) {
+        const previous = state.assets[key]
+        if (previous && previous.url) URL.revokeObjectURL(previous.url)
+      }
+      state.assets = {
+        statusIcon: null,
+        rightPanelBackground: null,
+        composerBackground: null,
+        rightSidebarBackground: null,
+        ...loaded,
+      }
+      notify()
+    }
+
+    function releaseAssets() {
+      for (const key of ASSET_KEYS) {
+        const asset = state.assets[key]
+        if (asset && asset.url) URL.revokeObjectURL(asset.url)
+      }
+      state.assets = {
+        statusIcon: null,
+        rightPanelBackground: null,
+        composerBackground: null,
+        rightSidebarBackground: null,
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // Follow the preset selected in the installed Custom themes plugin
+    // ---------------------------------------------------------------------
+
+    let refreshNavLabel = () => {}
+    let assetsLoadedForTheme = null
+
+    function themeEndpoint(query = '') {
+      return new URL(`/api/dsh-custom-themes/settings${query}`, window.location.origin).href
+    }
+
+    function themeRequestHeaders() {
+      return { 'X-DSH-Custom-Themes': '1' }
+    }
+
+    async function adoptThemeKey(themeKey) {
+      if (typeof themeKey !== 'string' || !themeKey) return
+      let changed = false
+      if (!state.activeThemeKey) {
+        if (state.legacyImport) {
+          const migrated = normalizeSettings(state.settings)
+          if (isBuiltinThemeKey(themeKey)) migrated.enabled = false
+          state.presets = { ...state.presets, [themeKey]: migrated }
+          state.activeThemeKey = themeKey
+          state.settings = migrated
+          state.legacyImport = false
+          savePresetStore()
+        } else {
+          const preset = state.presets[themeKey] || createPresetForTheme(themeKey)
+          state.presets = { ...state.presets, [themeKey]: preset }
+          state.activeThemeKey = themeKey
+          state.settings = preset
+          savePresetStore()
+        }
+        changed = true
+      } else if (state.activeThemeKey !== themeKey) {
+        state.presets = { ...state.presets, [state.activeThemeKey]: state.settings }
+        const preset = state.presets[themeKey] || createPresetForTheme(themeKey)
+        state.presets = { ...state.presets, [themeKey]: preset }
+        state.activeThemeKey = themeKey
+        state.settings = preset
+        state.legacyImport = false
+        savePresetStore()
+        changed = true
+      }
+
+      if (state.activeThemeKey === themeKey && assetsLoadedForTheme !== themeKey) {
+        if (state.legacyImport || changed) await migrateLegacyAssets(themeKey)
+        const requested = themeKey
+        await loadAssetsForTheme(requested)
+        if (state.activeThemeKey === requested) assetsLoadedForTheme = requested
+      }
+
+      if (changed) {
+        notify()
+        refreshNavLabel()
+      }
+    }
+
+    async function syncActiveThemeFromServer(signal) {
+      const response = await fetch(themeEndpoint(), {
+        headers: themeRequestHeaders(),
+        credentials: 'same-origin',
+        cache: 'no-store',
+        signal,
+      })
+      if (!response.ok) return
+      const payload = await response.json()
+      const activeTheme = payload && typeof payload.activeTheme === 'string'
+        ? payload.activeTheme
+        : null
+      if (activeTheme) await adoptThemeKey(activeTheme)
+    }
+
+    function startThemeSync(ctx) {
+      const controller = new AbortController()
+      let stopped = false
+      let queued = false
+      let running = false
+      let retryTimer = 0
+      let retryDelay = 1500
+
+      function sleep(ms) {
+        return new Promise((resolve) => {
+          retryTimer = window.setTimeout(resolve, ms)
+        })
+      }
+
+      function requestSync() {
+        queued = true
+        if (running) return
+        running = true
+        void (async () => {
+          while (!stopped && queued) {
+            queued = false
+            try {
+              await syncActiveThemeFromServer(controller.signal)
+            } catch (error) {
+              if (!stopped && !controller.signal.aborted) {
+                console.warn('[dafeiyu-studio] could not read active theme preset', error)
+              }
+            }
+          }
+          running = false
+        })()
+      }
+
+      async function watchLoop() {
+        while (!stopped) {
+          try {
+            const response = await fetch(themeEndpoint('?watch'), {
+              headers: themeRequestHeaders(),
+              credentials: 'same-origin',
+              cache: 'no-store',
+              signal: controller.signal,
+            })
+            if (!response.ok || !response.body) throw new Error('theme watch unavailable')
+            retryDelay = 1500
+            const reader = response.body.getReader()
+            const decoder = new TextDecoder()
+            let buffer = ''
+            while (!stopped) {
+              const { done, value } = await reader.read()
+              if (done) break
+              buffer += decoder.decode(value, { stream: true })
+              if (buffer.includes('data:')) {
+                buffer = ''
+                requestSync()
+              }
+              if (buffer.length > 8192) buffer = buffer.slice(-1024)
+            }
+          } catch (error) {
+            if (stopped || controller.signal.aborted) break
+          }
+          if (stopped) break
+          await sleep(retryDelay)
+          retryDelay = Math.min(retryDelay * 1.6, 15000)
+        }
+      }
+
+      if (state.activeThemeKey && assetsLoadedForTheme !== state.activeThemeKey) {
+        const requested = state.activeThemeKey
+        loadAssetsForTheme(requested).then(() => {
+          if (state.activeThemeKey === requested) assetsLoadedForTheme = requested
+        }).catch((error) => {
+          console.warn('[dafeiyu-studio] could not load initial images', error)
+        })
+      }
+      refreshNavLabel()
+      requestSync()
+      void watchLoop()
+
+      return () => {
+        stopped = true
+        controller.abort()
+        if (retryTimer) window.clearTimeout(retryTimer)
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // Runtime styling and the thinking-status renderer
+    // ---------------------------------------------------------------------
+
+    let runtimeActive = false
+    let runtimeStyle = null
+    let runtimeObserver = null
+    let scanScheduled = false
+    const runningControllers = new Map()
+    let lastPhrase = null
+
+    const STATUS_CSS = `
+[data-chat-running] [class*="runningContent"] {
+  height: auto;
+  min-height: calc(28px + var(--dsh-content-font-delta, 0px));
+  max-width: 100%;
+}
+[data-chat-running][data-dfy-running-ready] [class*="runningText"] {
+  display: none !important;
+}
+[data-chat-running][data-dfy-running-ready] [class*="runningText"]::before,
+[data-chat-running][data-dfy-running-ready] [class*="runningText"]::after {
+  content: none !important;
+  display: none !important;
+}
+[data-chat-running][data-dfy-running-icon] [class*="runningIcon"] {
+  display: none !important;
+}
+[data-dfy-running-custom] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-dfy-running-custom] > img {
+  display: block;
+  flex: none;
+  height: var(--dfy-status-icon-height, 40px);
+  width: auto;
+  max-width: 128px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+[data-dfy-running-custom] > [data-dfy-running-text] {
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+`
+
+    const NAMEPLATE_CSS = `
+/* The base theme's badge style is a tiny inline tag. When it is selected,
+   stretch it across the brand row and justify the name edge-to-edge so every
+   character gets a dynamically allocated share of the plate. */
+.dsh-custom-themes-brand-name[data-badge] {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: 28px !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+  font-family: inherit !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 28px !important;
+  letter-spacing: 0 !important;
+  text-align: justify !important;
+  text-align-last: justify !important;
+  text-justify: inter-character !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+[class*="brandIdentity"] .dsh-custom-themes-brand-mark {
+  height: var(--dfy-brand-logo-size, 40px) !important;
+  width: var(--dfy-brand-logo-size, 40px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+[class*="brandIdentity"]:has(.dsh-custom-themes-brand-mark) {
+  height: auto !important;
+  min-height: var(--dfy-brand-logo-size, 40px) !important;
+}
+[class*="logoRow"]:has(.dsh-custom-themes-brand-mark) {
+  height: auto !important;
+  min-height: 60px !important;
+}
+[class*="brandIdentity"]:has(.dsh-custom-themes-brand-name[data-badge]) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+}
+[class*="brandName"]:has(.dsh-custom-themes-brand-name[data-badge]) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 28px !important;
+}
+`
+
+    const PAGE_CSS = `
+.dfy-studio-page {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  padding-bottom: 24px;
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.dfy-studio-head {
+  display: grid;
+  gap: 4px;
+}
+.dfy-studio-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+}
+.dfy-studio-head p {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 13px;
+}
+.dfy-studio-card {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  padding: 16px;
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke, var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16)));
+  border-radius: var(--dsw-radius-xl, 14px);
+  background: var(--dsw-alias-settings-card-fill, var(--dsw-alias-bg-layer-1, #0a1a2b));
+}
+.dfy-studio-card > h3 {
+  margin: 0 0 12px;
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.dfy-studio-row {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 10px 0;
+}
+.dfy-studio-row + .dfy-studio-row {
+  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+}
+.dfy-studio-label {
+  padding-top: 6px;
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font-size: 13px;
+}
+.dfy-studio-control {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.dfy-studio-hint {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.dfy-studio-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  cursor: pointer;
+}
+.dfy-studio-check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--dsw-alias-state-business-primary, #7fc5ff);
+  cursor: pointer;
+}
+.dfy-studio-page input[type="text"],
+.dfy-studio-page textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 7px 10px;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: 8px;
+  background: var(--dsw-specific-input-major, var(--dsw-alias-bg-layer-1, #0a1a2b));
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font: inherit;
+  line-height: 1.45;
+  outline: none;
+}
+.dfy-studio-page textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+.dfy-studio-page input[type="text"]:focus-visible,
+.dfy-studio-page textarea:focus-visible {
+  border-color: var(--dsw-alias-state-business-primary, #7fc5ff);
+  box-shadow: 0 0 0 2px var(--dsw-alias-state-business-tertiary, rgba(61, 141, 205, 0.22));
+}
+.dfy-studio-range {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+}
+.dfy-studio-range input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--dsw-alias-state-business-primary, #7fc5ff);
+}
+.dfy-studio-range output {
+  flex: none;
+  min-width: 48px;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.dfy-studio-color {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+.dfy-studio-color input[type="color"] {
+  width: 44px;
+  height: 30px;
+  padding: 2px;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: 8px;
+  background: var(--dsw-specific-input-major, var(--dsw-alias-bg-layer-1, #0a1a2b));
+  cursor: pointer;
+}
+.dfy-studio-color output {
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+.dfy-studio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-module-platform, var(--dsw-alias-bg-layer-2, #0d2136));
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.dfy-studio-button:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 197, 255, 0.10));
+}
+.dfy-studio-button:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
+  outline-offset: 1px;
+}
+.dfy-studio-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.dfy-studio-asset {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.dfy-studio-preview-frame {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  min-height: 64px;
+  max-width: 220px;
+  padding: 6px;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2, #0d2136);
+}
+.dfy-studio-icon-preview {
+  display: block;
+  width: auto;
+  max-width: 160px;
+  max-height: 92px;
+  object-fit: contain;
+}
+.dfy-studio-bg-preview {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.dfy-studio-asset-none {
+  color: var(--dsw-alias-label-tertiary, #7e9cbd);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.dfy-studio-asset-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.dfy-studio-asset-name {
+  max-width: 100%;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.dfy-studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dfy-studio-error {
+  padding: 10px 12px;
+  border: 0.5px solid var(--dsw-alias-state-error-primary, #ff8a8a);
+  border-radius: 10px;
+  background: var(--dsw-alias-state-error-tertiary, rgba(255, 138, 138, 0.10));
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.dfy-studio-footer {
+  display: grid;
+  gap: 2px;
+  color: var(--dsw-alias-label-tertiary, #7e9cbd);
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .dfy-studio-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .dfy-studio-label {
+    padding-top: 0;
+  }
+  .dfy-studio-asset {
+    flex-wrap: wrap;
+  }
+}
+`
+
+    function buildRuntimeCss() {
+      const settings = state.settings
+      let css = PAGE_CSS
+      if (!settings.enabled) return css
+      const defaults = DEFAULT_SETTINGS.labels
+      const labels = {
+        workspace: effectiveLabel(settings.labels.workspace, defaults.workspace),
+        newSession: effectiveLabel(settings.labels.newSession, defaults.newSession),
+        plugins: effectiveLabel(settings.labels.plugins, defaults.plugins),
+        automation: effectiveLabel(settings.labels.automation, defaults.automation),
+        more: effectiveLabel(settings.labels.more, defaults.more),
+      }
+      css += STATUS_CSS + NAMEPLATE_CSS
+      css += `\n:root { --dfy-status-icon-height: ${settings.thinking.iconHeight}px; --dfy-user-bubble-opacity: ${settings.userBubbleOpacity}%; --dfy-brand-logo-size: ${settings.brandLogoSize}px; }`
+      css += `
+[class*="newSessionLabel"]:not([class*="newSessionLabelMask"]) {
+  font-size: 0 !important;
+}
+[class*="newSessionLabel"]:not([class*="newSessionLabelMask"])::after {
+  content: ${cssString(labels.newSession)} !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+}
+[data-sidebar-workspace-header] [class*="sectionLabel"] {
+  font-size: 0 !important;
+}
+[data-sidebar-workspace-header] [class*="sectionLabel"]::after {
+  content: ${cssString(labels.workspace)} !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+`
+      const panelSpecs = [
+        { value: labels.plugins, names: ['插件', 'Plugins'] },
+        { value: labels.automation, names: ['自动化任务', 'Automation tasks'] },
+        { value: labels.more, names: ['更多', 'More'] },
+      ]
+      for (const spec of panelSpecs) {
+        const selectors = spec.names.map((name) =>
+          `[class*="panelList"] button[aria-label=${cssString(name)}] [class*="panelTitle"]`)
+        css += `\n${selectors.join(',')} { font-size: 0 !important; }`
+        css += `\n${selectors.map((selector) => `${selector}::after`).join(',')} { content: ${cssString(spec.value)} !important; font-size: 14px !important; line-height: 22px; white-space: nowrap; }`
+      }
+      if (settings.backgroundMotion) {
+        css += `
+body::after {
+  animation: dfy-studio-swim 80s linear infinite;
+}
+@keyframes dfy-studio-swim {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 900px 0, 0 -600px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; }
+}
+`
+      }
+      if (settings.environmentGlassBlur > 0) {
+        css += `
+body [data-session-panel] {
+  -webkit-backdrop-filter: blur(${settings.environmentGlassBlur}px) saturate(1.15);
+  backdrop-filter: blur(${settings.environmentGlassBlur}px) saturate(1.15);
+}
+`
+      }
+      if (settings.composerGlassBlur > 0) {
+        css += `
+body [data-composer-card] {
+  -webkit-backdrop-filter: blur(${settings.composerGlassBlur}px) saturate(1.15);
+  backdrop-filter: blur(${settings.composerGlassBlur}px) saturate(1.15);
+}
+`
+      }
+      if (settings.badge.enabled) {
+        css += `
+.dsh-custom-themes-brand-name[data-badge] {
+  background: ${cssColor(settings.badge.background, '#c9a45c')} !important;
+  color: ${cssColor(settings.badge.text, '#071322')} !important;
+}
+`
+      }
+      const backgroundUrl = state.assets.rightPanelBackground && state.assets.rightPanelBackground.url
+      if (backgroundUrl) {
+        css += `
+body [data-session-panel] {
+  background-image: linear-gradient(rgba(6, 18, 32, 0.18), rgba(6, 18, 32, 0.18)), url(${cssString(backgroundUrl)}) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+`
+      }
+      const composerBackgroundUrl = state.assets.composerBackground && state.assets.composerBackground.url
+      if (composerBackgroundUrl) {
+        css += `
+body [data-composer-card] {
+  background-image: linear-gradient(rgba(6, 18, 32, 0.28), rgba(6, 18, 32, 0.28)), url(${cssString(composerBackgroundUrl)}) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+`
+      }
+      const rightSidebarBackgroundUrl = state.assets.rightSidebarBackground && state.assets.rightSidebarBackground.url
+      if (rightSidebarBackgroundUrl) {
+        css += `
+body [data-sidebar-right-panel][data-sidebar-right-open] {
+  background-color: transparent !important;
+  background-image: linear-gradient(rgba(6, 18, 32, 0.30), rgba(6, 18, 32, 0.30)), url(${cssString(rightSidebarBackgroundUrl)}) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not([class*="float"]) {
+  background: transparent !important;
+}
+`
+      }
+      return css
+    }
+
+    function renderRuntimeStyle() {
+      if (!runtimeStyle) return
+      runtimeStyle.textContent = buildRuntimeCss()
+    }
+
+    function choosePhrase() {
+      const phrases = splitPhrases(state.settings.thinking.phrases)
+      if (phrases.length === 0) return '正在吞噬白米饭'
+      if (phrases.length === 1) {
+        lastPhrase = phrases[0]
+        return phrases[0]
+      }
+      let index = Math.floor(Math.random() * phrases.length)
+      if (phrases[index] === lastPhrase) index = (index + 1) % phrases.length
+      lastPhrase = phrases[index]
+      return phrases[index]
+    }
+
+    function createRunningController(element) {
+      let phrase = null
+      let hadTimer = false
+      let scheduled = false
+      let frame = 0
+      let disposed = false
+
+      function update() {
+        if (disposed) return
+        const labelElement = element.querySelector('[class*="runningText"]')
+        if (!labelElement) return
+        const original = (labelElement.textContent || '').trim()
+        if (!original) return
+        const timerMatch = original.match(/(?:用时|for)\s*(.+?)\s*·{3}/u)
+        const hasTimer = Boolean(timerMatch)
+        if (hadTimer && !hasTimer) phrase = null
+        hadTimer = hasTimer
+        if (!phrase) phrase = choosePhrase()
+
+        const content = element.querySelector('[class*="runningContent"]')
+        if (!content) return
+
+        let custom = element.querySelector('[data-dfy-running-custom]')
+        if (!custom || custom.parentElement !== content) {
+          if (custom) custom.remove()
+          custom = document.createElement('span')
+          custom.setAttribute('data-dfy-running-custom', '')
+          content.appendChild(custom)
+        }
+        let text = custom.querySelector('[data-dfy-running-text]')
+        if (!text) {
+          text = document.createElement('span')
+          text.setAttribute('data-dfy-running-text', '')
+          custom.appendChild(text)
+        }
+
+        const iconUrl = state.assets.statusIcon && state.assets.statusIcon.url
+        let image = custom.querySelector('[data-dfy-running-icon-img]')
+        if (iconUrl) {
+          if (!image) {
+            image = document.createElement('img')
+            image.setAttribute('data-dfy-running-icon-img', '')
+            image.alt = ''
+            image.draggable = false
+            custom.insertBefore(image, text)
+          }
+          if (image.getAttribute('src') !== iconUrl) image.src = iconUrl
+          element.setAttribute('data-dfy-running-icon', '')
+        } else {
+          if (image) image.remove()
+          element.removeAttribute('data-dfy-running-icon')
+        }
+
+        const showTimer = state.settings.thinking.showTimer && hasTimer
+        const label = phrase + (showTimer ? `，用时 ${timerMatch[1]} ···` : '')
+        if (text.textContent !== label) text.textContent = label
+        element.setAttribute('data-dfy-running-ready', '')
+      }
+
+      function schedule() {
+        if (scheduled || disposed) return
+        scheduled = true
+        frame = requestAnimationFrame(() => {
+          scheduled = false
+          update()
+        })
+      }
+
+      function isOwnMutation(mutation) {
+        const target = mutation.target
+        const node = target.nodeType === 1 ? target : target.parentElement
+        return Boolean(node && node.closest('[data-dfy-running-custom]'))
+      }
+
+      const observer = new MutationObserver((mutations) => {
+        if (disposed) return
+        for (const mutation of mutations) {
+          if (!isOwnMutation(mutation)) {
+            schedule()
+            return
+          }
+        }
+      })
+      observer.observe(element, { childList: true, subtree: true, characterData: true })
+      update()
+
+      return {
+        update,
+        dispose() {
+          if (disposed) return
+          disposed = true
+          observer.disconnect()
+          if (frame) cancelAnimationFrame(frame)
+          const custom = element.querySelector('[data-dfy-running-custom]')
+          if (custom) custom.remove()
+          element.removeAttribute('data-dfy-running-ready')
+          element.removeAttribute('data-dfy-running-icon')
+        },
+      }
+    }
+
+    function scanRunning() {
+      if (!runtimeActive || !state.settings.enabled) return
+      const current = new Set(document.querySelectorAll('[data-chat-running]'))
+      for (const element of current) {
+        if (!runningControllers.has(element)) {
+          runningControllers.set(element, createRunningController(element))
+        }
+      }
+      for (const [element, controller] of [...runningControllers.entries()]) {
+        if (!current.has(element) || !element.isConnected) {
+          controller.dispose()
+          runningControllers.delete(element)
+        }
+      }
+    }
+
+    function scheduleRunningScan() {
+      if (scanScheduled) return
+      scanScheduled = true
+      requestAnimationFrame(() => {
+        scanScheduled = false
+        scanRunning()
+      })
+    }
+
+    function refreshRunning() {
+      if (!runtimeActive || !state.settings.enabled) return
+      scanRunning()
+      for (const controller of runningControllers.values()) controller.update()
+    }
+
+    function disposeRunningControllers() {
+      for (const controller of runningControllers.values()) controller.dispose()
+      runningControllers.clear()
+    }
+
+    function refreshRuntime() {
+      if (!runtimeActive) return
+      renderRuntimeStyle()
+      if (!state.settings.enabled) {
+        disposeRunningControllers()
+        return
+      }
+      refreshRunning()
+    }
+
+    function clearOrphanRuntimeArtifacts() {
+      for (const node of document.querySelectorAll('[data-dfy-running-custom]')) node.remove()
+      for (const node of document.querySelectorAll('[data-dfy-running-ready], [data-dfy-running-icon]')) {
+        node.removeAttribute('data-dfy-running-ready')
+        node.removeAttribute('data-dfy-running-icon')
+      }
+      for (const node of document.querySelectorAll(`#${STYLE_ID}, style[data-dafeiyu-studio]`)) {
+        node.remove()
+      }
+    }
+
+    function startRuntime() {
+      if (runtimeActive || !document.body) return
+      clearOrphanRuntimeArtifacts()
+      runtimeActive = true
+      runtimeStyle = document.createElement('style')
+      runtimeStyle.id = STYLE_ID
+      runtimeStyle.setAttribute('data-dafeiyu-studio', '')
+      document.head.appendChild(runtimeStyle)
+      renderRuntimeStyle()
+      scanRunning()
+      runtimeObserver = new MutationObserver((records) => {
+        let relevant = false
+        for (const record of records) {
+          for (const node of record.addedNodes) {
+            if (node.nodeType === 1 && (node.matches('[data-chat-running]') || node.querySelector('[data-chat-running]'))) {
+              relevant = true
+              break
+            }
+          }
+          if (relevant) break
+          for (const node of record.removedNodes) {
+            if (node.nodeType === 1 && (node.matches('[data-chat-running]') || node.querySelector('[data-chat-running]'))) {
+              relevant = true
+              break
+            }
+          }
+          if (relevant) break
+        }
+        if (relevant) scheduleRunningScan()
+      })
+      runtimeObserver.observe(document.body, { childList: true, subtree: true })
+    }
+
+    function stopRuntime() {
+      if (!runtimeActive) return
+      runtimeActive = false
+      if (runtimeObserver) {
+        runtimeObserver.disconnect()
+        runtimeObserver = null
+      }
+      disposeRunningControllers()
+      if (runtimeStyle) {
+        runtimeStyle.remove()
+        runtimeStyle = null
+      }
+      releaseAssets()
+    }
+
+    // ---------------------------------------------------------------------
+    // React settings page
+    // ---------------------------------------------------------------------
+
+    function StudioGlyph({ size = 18 }) {
+      return h('svg', {
+        viewBox: '0 0 36 36',
+        width: size,
+        height: size,
+        'aria-hidden': 'true',
+        focusable: 'false',
+        style: { display: 'block' },
+      },
+      h('path', { d: 'M5.5 18.5h25c-.7 6.4-5 11.1-12.5 11.1S6.2 24.9 5.5 18.5Z', fill: '#2f6f9f' }),
+      h('path', { d: 'M7 18.5c.8 2 4.7 3.2 11 3.2s10.2-1.2 11-3.2c-.6 6.2-4.8 10.7-11 10.7S7.6 24.7 7 18.5Z', fill: '#0f2a45', opacity: '.45' }),
+      h('path', { d: 'M9.3 18.1c.9-5.1 4.4-8.1 8.7-8.1s7.8 3 8.7 8.1c-4.7 1.6-12.7 1.6-17.4 0Z', fill: '#fff8ea', stroke: '#d8c09a', strokeWidth: '1', strokeLinejoin: 'round' }),
+      h('ellipse', { cx: '18', cy: '18.5', rx: '13', ry: '3.1', fill: 'none', stroke: '#e8c987', strokeWidth: '1.35' }),
+      h('path', { d: 'M23.3 16.1 28.8 8.4', fill: 'none', stroke: '#e8c987', strokeWidth: '1.55', strokeLinecap: 'round' }),
+      h('ellipse', { cx: '29.6', cy: '7.1', rx: '2', ry: '1.35', transform: 'rotate(30 29.6 7.1)', fill: '#f2d594', stroke: '#c79a54', strokeWidth: '.55' }))
+    }
+
+    function FieldRow(props) {
+      return h('div', { className: 'dfy-studio-row' },
+        h('div', { className: 'dfy-studio-label' }, props.label),
+        h('div', { className: 'dfy-studio-control' },
+          props.children,
+          props.hint ? h('p', { className: 'dfy-studio-hint' }, props.hint) : null
+        )
+      )
+    }
+
+    function StudioCard(props) {
+      return h('section', { className: 'dfy-studio-card' },
+        h('h3', { className: 'dfy-studio-card-title' }, props.title),
+        props.children
+      )
+    }
+
+    function FilePicker({ accept, label, onPick, disabled }) {
+      const inputRef = useRef(null)
+      return h(React.Fragment, null,
+        h('input', {
+          ref: inputRef,
+          type: 'file',
+          accept,
+          style: { display: 'none' },
+          tabIndex: -1,
+          'aria-hidden': 'true',
+          onChange: (event) => {
+            const file = event.target.files && event.target.files[0]
+            event.target.value = ''
+            if (file) onPick(file)
+          },
+        }),
+        h('button', {
+          type: 'button',
+          className: 'dfy-studio-button',
+          disabled,
+          onClick: () => {
+            if (inputRef.current) inputRef.current.click()
+          },
+        }, label)
+      )
+    }
+
+    function PreviewFrame(props) {
+      return h('div', { className: 'dfy-studio-preview-frame' },
+        props.children
+      )
+    }
+
+    function SettingsPage({ t }) {
+      const [, bump] = useReducer((value) => value + 1, 0)
+      const [error, setError] = useState('')
+      const [busy, setBusy] = useState('')
+      useEffect(() => subscribe(() => bump()), [])
+      const settings = state.settings
+      const assets = state.assets
+
+      async function pickAsset(key, file) {
+        setError('')
+        if (!isAllowedImage(file)) {
+          setError(t('error.type'))
+          return
+        }
+        if (file.size > MAX_IMAGE_BYTES) {
+          setError(t('error.size'))
+          return
+        }
+        setBusy(key)
+        try {
+          await replaceAsset(key, file)
+        } catch (error) {
+          console.error('[dafeiyu-studio] failed to save image', error)
+          setError(t('error.storage'))
+        } finally {
+          setBusy('')
+        }
+      }
+
+      async function clearAsset(key) {
+        setError('')
+        setBusy(key)
+        try {
+          await removeAsset(key)
+        } catch (error) {
+          console.error('[dafeiyu-studio] failed to clear image', error)
+          setError(t('error.storage'))
+        } finally {
+          setBusy('')
+        }
+      }
+
+      const icon = assets.statusIcon
+      const environmentBackground = assets.rightPanelBackground
+      const composerBackground = assets.composerBackground
+      const rightSidebarBackground = assets.rightSidebarBackground
+
+      function assetField(key, asset, label, hint) {
+        return h(FieldRow, { label, hint },
+          h('div', { className: 'dfy-studio-asset' },
+            h(PreviewFrame, null,
+              asset
+                ? h('img', { className: 'dfy-studio-bg-preview', src: asset.url, alt: '' })
+                : h('span', { className: 'dfy-studio-asset-none' }, t('asset.none'))
+            ),
+            h('div', { className: 'dfy-studio-asset-body' },
+              asset && asset.name ? h('div', { className: 'dfy-studio-asset-name' }, asset.name) : null,
+              h('div', { className: 'dfy-studio-actions' },
+                h(FilePicker, {
+                  accept: IMAGE_ACCEPT,
+                  label: busy === key ? t('asset.busy') : asset ? t('asset.replace') : t('asset.choose'),
+                  disabled: busy !== '',
+                  onPick: (file) => pickAsset(key, file),
+                }),
+                asset ? h('button', {
+                  type: 'button',
+                  className: 'dfy-studio-button',
+                  disabled: busy !== '',
+                  onClick: () => clearAsset(key),
+                }, t('asset.clear')) : null
+              )
+            )
+          )
+        )
+      }
+
+      return h('div', { className: 'dfy-studio-page' },
+        h('header', { className: 'dfy-studio-head' },
+          h('h2', null, currentWorkshopTitle(t)),
+          h('p', null, t('page.description'))
+        ),
+        error ? h('div', { className: 'dfy-studio-error', role: 'alert' }, error) : null,
+        h(StudioCard, { title: t('preset.title') },
+          h(FieldRow, { label: t('preset.enable'), hint: t('preset.hint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.enabled,
+                'aria-label': t('preset.enable'),
+                onChange: (event) => setTopValue('enabled', event.target.checked),
+              })
+            )
+          )
+        ),
+        h(StudioCard, { title: t('logo.title') },
+          h(FieldRow, { label: t('logo.size'), hint: t('logo.hint') },
+            h('div', { className: 'dfy-studio-range' },
+              h('input', {
+                type: 'range',
+                min: 24,
+                max: 64,
+                step: 1,
+                value: settings.brandLogoSize,
+                'aria-label': t('logo.size'),
+                onChange: (event) => setTopValue('brandLogoSize', Number(event.target.value)),
+              }),
+              h('output', null, `${settings.brandLogoSize}px`)
+            )
+          )
+        ),
+        h(StudioCard, { title: t('look.title') },
+          h(FieldRow, { label: t('look.motion'), hint: t('look.motionHint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.backgroundMotion,
+                'aria-label': t('look.motion'),
+                onChange: (event) => setTopValue('backgroundMotion', event.target.checked),
+              })
+            )
+          )
+        ),
+        h(StudioCard, { title: t('bubble.title') },
+          h(FieldRow, { label: t('bubble.opacity'), hint: t('bubble.hint') },
+            h('div', { className: 'dfy-studio-range' },
+              h('input', {
+                type: 'range',
+                min: 0,
+                max: 100,
+                step: 1,
+                value: settings.userBubbleOpacity,
+                'aria-label': t('bubble.opacity'),
+                onChange: (event) => setTopValue('userBubbleOpacity', Number(event.target.value)),
+              }),
+              h('output', null, `${settings.userBubbleOpacity}%`)
+            )
+          )
+        ),
+        h(StudioCard, { title: t('labels.title') },
+          h('p', { className: 'dfy-studio-hint' }, t('labels.hint')),
+          h(FieldRow, { label: t('labels.workspace') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.workspace,
+              placeholder: DEFAULT_SETTINGS.labels.workspace,
+              'aria-label': t('labels.workspace'),
+              onChange: (event) => setLabelValue('workspace', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('labels.newSession') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.newSession,
+              placeholder: DEFAULT_SETTINGS.labels.newSession,
+              'aria-label': t('labels.newSession'),
+              onChange: (event) => setLabelValue('newSession', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('labels.plugins') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.plugins,
+              placeholder: DEFAULT_SETTINGS.labels.plugins,
+              'aria-label': t('labels.plugins'),
+              onChange: (event) => setLabelValue('plugins', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('labels.automation') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.automation,
+              placeholder: DEFAULT_SETTINGS.labels.automation,
+              'aria-label': t('labels.automation'),
+              onChange: (event) => setLabelValue('automation', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('labels.more') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.more,
+              placeholder: DEFAULT_SETTINGS.labels.more,
+              'aria-label': t('labels.more'),
+              onChange: (event) => setLabelValue('more', event.target.value),
+            })
+          )
+        ),
+        h(StudioCard, { title: t('thinking.title') },
+          h(FieldRow, { label: t('thinking.phrases'), hint: t('thinking.phrasesHint') },
+            h('textarea', {
+              value: settings.thinking.phrases,
+              placeholder: DEFAULT_SETTINGS.thinking.phrases,
+              rows: 4,
+              'aria-label': t('thinking.phrases'),
+              onChange: (event) => setThinkingValue('phrases', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('thinking.showTimer'), hint: t('thinking.showTimerHint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.thinking.showTimer,
+                'aria-label': t('thinking.showTimer'),
+                onChange: (event) => setThinkingValue('showTimer', event.target.checked),
+              })
+            )
+          ),
+          h(FieldRow, { label: t('thinking.icon'), hint: t('thinking.iconHint') },
+            h('div', { className: 'dfy-studio-asset' },
+              h(PreviewFrame, null,
+                icon
+                  ? h('img', { className: 'dfy-studio-icon-preview', src: icon.url, alt: '' })
+                  : h('span', { className: 'dfy-studio-asset-none' }, t('asset.none'))
+              ),
+              h('div', { className: 'dfy-studio-asset-body' },
+                icon && icon.name ? h('div', { className: 'dfy-studio-asset-name' }, icon.name) : null,
+                h('div', { className: 'dfy-studio-actions' },
+                  h(FilePicker, {
+                    accept: IMAGE_ACCEPT,
+                    label: busy === 'statusIcon' ? t('asset.busy') : icon ? t('asset.replace') : t('asset.choose'),
+                    disabled: busy !== '',
+                    onPick: (file) => pickAsset('statusIcon', file),
+                  }),
+                  icon ? h('button', {
+                    type: 'button',
+                    className: 'dfy-studio-button',
+                    disabled: busy !== '',
+                    onClick: () => clearAsset('statusIcon'),
+                  }, t('asset.clear')) : null
+                )
+              )
+            )
+          ),
+          h(FieldRow, { label: t('thinking.iconHeight'), hint: t('thinking.iconHeightHint') },
+            h('div', { className: 'dfy-studio-range' },
+              h('input', {
+                type: 'range',
+                min: 16,
+                max: 72,
+                step: 1,
+                value: settings.thinking.iconHeight,
+                'aria-label': t('thinking.iconHeight'),
+                onChange: (event) => setThinkingValue('iconHeight', Number(event.target.value)),
+              }),
+              h('output', null, `${settings.thinking.iconHeight}px`)
+            )
+          )
+        ),
+        h(StudioCard, { title: t('right.title') },
+          assetField('rightPanelBackground', environmentBackground, t('right.background'), t('right.backgroundHint')),
+          h(FieldRow, { label: t('right.glass'), hint: t('right.glassHint') },
+            h('div', { className: 'dfy-studio-range' },
+              h('input', {
+                type: 'range',
+                min: 0,
+                max: 24,
+                step: 1,
+                value: settings.environmentGlassBlur,
+                'aria-label': t('right.glass'),
+                onChange: (event) => setTopValue('environmentGlassBlur', Number(event.target.value)),
+              }),
+              h('output', null, `${settings.environmentGlassBlur}px`)
+            )
+          )
+        ),
+        h(StudioCard, { title: t('messageBox.title') },
+          assetField('composerBackground', composerBackground, t('messageBox.background'), t('messageBox.backgroundHint')),
+          h(FieldRow, { label: t('messageBox.glass'), hint: t('messageBox.glassHint') },
+            h('div', { className: 'dfy-studio-range' },
+              h('input', {
+                type: 'range',
+                min: 0,
+                max: 24,
+                step: 1,
+                value: settings.composerGlassBlur,
+                'aria-label': t('messageBox.glass'),
+                onChange: (event) => setTopValue('composerGlassBlur', Number(event.target.value)),
+              }),
+              h('output', null, `${settings.composerGlassBlur}px`)
+            )
+          )
+        ),
+        h(StudioCard, { title: t('mainRightBar.title') },
+          assetField('rightSidebarBackground', rightSidebarBackground, t('mainRightBar.background'), t('mainRightBar.backgroundHint'))
+        ),
+        h(StudioCard, { title: t('badge.title') },
+          h('p', { className: 'dfy-studio-hint' }, t('badge.hint')),
+          h(FieldRow, { label: t('badge.enable') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.badge.enabled,
+                'aria-label': t('badge.enable'),
+                onChange: (event) => setBadgeValue('enabled', event.target.checked),
+              })
+            )
+          ),
+          h(FieldRow, { label: t('badge.background') },
+            h('div', { className: 'dfy-studio-color' },
+              h('input', {
+                type: 'color',
+                value: settings.badge.background,
+                'aria-label': t('badge.background'),
+                onChange: (event) => setBadgeValue('background', event.target.value),
+              }),
+              h('output', null, settings.badge.background)
+            )
+          ),
+          h(FieldRow, { label: t('badge.text') },
+            h('div', { className: 'dfy-studio-color' },
+              h('input', {
+                type: 'color',
+                value: settings.badge.text,
+                'aria-label': t('badge.text'),
+                onChange: (event) => setBadgeValue('text', event.target.value),
+              }),
+              h('output', null, settings.badge.text)
+            )
+          )
+        ),
+        h('footer', { className: 'dfy-studio-footer' },
+          h('div', null, t('page.autoSave')),
+          h('div', null, t('page.localOnly'))
+        )
+      )
+    }
+
+    return {
+      inject: ['slots', 'locale'],
+      apply(ctx) {
+        const previousRuntime = window.__dshDafeiyuStudioRuntime
+        if (previousRuntime && typeof previousRuntime.stop === 'function') {
+          try { previousRuntime.stop() } catch (error) {}
+        }
+        const t = ctx.locale.bind(LOCALE_NS)
+        ctxRef = ctx
+        ctx.effect(() => ctx.locale.register(LOCALE_NS, 'zh', DICT.zh), 'dafeiyu-studio locale zh')
+        ctx.effect(() => ctx.locale.register(LOCALE_NS, 'en', DICT.en), 'dafeiyu-studio locale en')
+        let navLabelProbe = null
+        refreshNavLabel = () => {
+          try { if (navLabelProbe) navLabelProbe() } catch (error) {}
+          navLabelProbe = null
+          try {
+            navLabelProbe = ctx.locale.register('dafeiyu-studio-nav-probe', 'zh', {
+              n: String(Date.now()),
+            })
+          } catch (error) {
+            console.warn('[dafeiyu-studio] could not refresh the settings label', error)
+          }
+        }
+        ctx.effect(() => () => {
+          try { if (navLabelProbe) navLabelProbe() } catch (error) {}
+          navLabelProbe = null
+        }, 'dafeiyu-studio nav label probe')
+        ctx.effect(() => {
+          startRuntime()
+          const stopThemeSync = startThemeSync(ctx)
+          const stop = () => {
+            stopThemeSync()
+            stopRuntime()
+          }
+          window.__dshDafeiyuStudioRuntime = { stop }
+          return () => {
+            if (window.__dshDafeiyuStudioRuntime && window.__dshDafeiyuStudioRuntime.stop === stop) {
+              delete window.__dshDafeiyuStudioRuntime
+            }
+            stop()
+          }
+        }, 'dafeiyu-studio runtime')
+
+        ctx.slots.inject('settings.section', () => ctx.slots.register({
+          name: 'settings.section',
+          id: SECTION_ID,
+          registrant: SECTION_ID,
+          order: 28,
+          label: () => currentWorkshopTitle(t),
+        }, () => h(SettingsPage, { t })))
+
+        ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
+          name: 'settings.section.icon',
+          id: SECTION_ID,
+          registrant: SECTION_ID,
+          order: 28,
+        }, ({ size }) => h(StudioGlyph, { size })))
+      },
+    }
+  },
+})
