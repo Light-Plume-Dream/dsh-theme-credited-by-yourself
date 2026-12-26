@@ -498,7 +498,10 @@
         "brandFont": "fonts/ZCOOLKuaiLe-Regular.ttf",
         "rightGuideFilesIcon": "right-guide-explorer.webp",
         "rightGuideTerminalIcon": "right-guide-terminal.webp",
-        "rightGuideMoreIcon": "right-guide-toolbox.webp"
+        "rightGuideMoreIcon": "right-guide-toolbox.webp",
+        "statusIcon": "status-smile.webp",
+        "composerSendSending": "composer-sending-choked.webp",
+        "composerSendStop": "composer-stop-rice.webp"
       }
     }
   },

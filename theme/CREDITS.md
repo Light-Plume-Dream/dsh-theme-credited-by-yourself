@@ -74,3 +74,7 @@
 ## 右侧大侧栏按钮图标
 
 - `right-guide-explorer.webp`、`right-guide-terminal.webp`、`right-guide-toolbox.webp`：由用户提供的 `大肥鱼资源管理器.jpg`、`大肥鱼终端.jpg`、`大肥鱼工具箱.jpg` 去除白底、裁切并转换为透明 WebP；图片来源于用户微信保存，原始作者与许可未注明，仅用于当前个人主题，公开分发前请确认原图授权。
+
+## 思考状态与发送按钮动画
+
+- `status-smile.webp`、`composer-stop-rice.webp`、`composer-sending-choked.webp`：由用户提供的 `大肥鱼微笑.gif`、`大肥鱼干饭.gif`、`大肥鱼噎住了.gif` 裁切、缩放、去除水印并转换为动态 WebP。原 GIF 带有 AI 生成标记，来源于用户微信保存；原始作者与许可未注明，仅用于当前个人主题，公开分发前请确认原图授权。
