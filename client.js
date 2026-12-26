@@ -17,7 +17,7 @@ window.__ModuleLoader__.load({
     const DB_NAME = 'dafeiyu-studio'
     const DB_STORE = 'assets'
     const STYLE_ID = 'dafeiyu-studio-style'
-    const ASSET_KEYS = ['statusIcon', 'rightPanelBackground', 'composerBackground', 'rightSidebarBackground']
+    const ASSET_KEYS = ['statusIcon', 'rightPanelBackground', 'composerBackground', 'rightSidebarBackground', 'settingsBackground']
     const LABEL_KEYS = ['workspace', 'newSession', 'plugins', 'automation', 'more']
     const MAX_IMAGE_BYTES = 20 * 1024 * 1024
     const ALLOWED_IMAGE_TYPES = new Set([
@@ -49,6 +49,9 @@ window.__ModuleLoader__.load({
         'look.title': '背景动效',
         'look.motion': '背景鱼群与气泡动画',
         'look.motionHint': '关闭时只保留静态图案，性能负担更低。',
+        'border.title': '边框颜色',
+        'border.color': '边框颜色',
+        'border.hint': '只调整边框和分隔线颜色；品牌文字、图标、鱼群和铁碗仍保留大肥鱼工坊的默认金色装饰。',
         'bubble.title': '我的消息气泡',
         'bubble.opacity': '气泡不透明度',
         'bubble.hint': '只调整已发送消息的对话框底色；文字保持不透明。',
@@ -71,17 +74,29 @@ window.__ModuleLoader__.load({
         'right.title': '右上角环境侧栏',
         'right.background': '环境侧栏背景图',
         'right.backgroundHint': '只作用于右上角展开的「环境」小面板；留空时保持透明底。它和右侧大侧栏是两块独立区域。',
-        'right.glass': '环境侧栏毛玻璃',
-        'right.glassHint': '拖动调整环境侧栏的毛玻璃强度；0 表示关闭。',
+        'right.blur': '环境侧栏背景模糊',
+        'right.blurHint': '拖动调整环境侧栏的背景模糊强度；0 表示关闭。',
         'right.clear': '清除背景',
         'messageBox.title': '消息框',
         'messageBox.background': '消息框背景图',
         'messageBox.backgroundHint': '作用于底部输入消息的框；留空时保持原有的透明金边样式。',
-        'messageBox.glass': '消息框毛玻璃',
-        'messageBox.glassHint': '拖动调整底部消息框的毛玻璃强度；0 表示关闭。',
+        'messageBox.blur': '消息框背景模糊',
+        'messageBox.blurHint': '拖动调整底部消息框的背景模糊强度；0 表示关闭。',
         'mainRightBar.title': '右侧大侧栏',
         'mainRightBar.background': '右侧大侧栏背景图',
         'mainRightBar.backgroundHint': '作用于右上角「展开侧栏」后出现的大块侧栏，比如「开始」「工作区文件」所在的面板。',
+        'mainRightBar.buttons': '三个按钮不透明度',
+        'mainRightBar.buttonsHint': '调整「工作区文件」「新建终端」「更多工具」三个按钮的底色；文字和图标保持不透明。',
+        'settingsPanel.title': '设置面板',
+        'settingsPanel.background': '设置面板背景图',
+        'settingsPanel.backgroundHint': '作用于打开「设置」后的整个面板；留空时保持原来的纯色面板。',
+        'settingsPanel.blur': '设置面板背景模糊',
+        'settingsPanel.blurHint': '拖动调整设置面板背景图的模糊强度；0 表示关闭。',
+        'changedFiles.title': '已编辑文件卡片',
+        'changedFiles.opacity': '卡片背景不透明度',
+        'changedFiles.opacityHint': '调整主对话里「已编辑 N 个文件」卡片的底色；文字保持不透明。',
+        'changedFiles.blur': '卡片背景模糊',
+        'changedFiles.blurHint': '拖动调整卡片背景模糊强度；0 表示关闭。',
         'badge.title': '铭牌颜色',
         'badge.enable': '启用自定义铭牌颜色',
         'badge.background': '铭牌背景色',
@@ -92,6 +107,7 @@ window.__ModuleLoader__.load({
         'asset.replace': '更换图片',
         'asset.clear': '清除',
         'asset.busy': '处理中…',
+        'range.editHint': '双击数值可直接输入',
       },
       en: {
         section: 'Big Fish workshop',
@@ -111,6 +127,9 @@ window.__ModuleLoader__.load({
         'look.title': 'Background motion',
         'look.motion': 'Animate the fish and bubbles',
         'look.motionHint': 'When off, the patterns stay static for a lighter load.',
+        'border.title': 'Border color',
+        'border.color': 'Border color',
+        'border.hint': 'Changes only the border and divider color. The brand text, icons, fish, and bowl keep the Big Fish workshop’s default gold decoration.',
         'bubble.title': 'My message bubble',
         'bubble.opacity': 'Bubble opacity',
         'bubble.hint': 'Changes only the sent-message bubble background; the text stays opaque.',
@@ -133,17 +152,29 @@ window.__ModuleLoader__.load({
         'right.title': 'Top-right environment panel',
         'right.background': 'Environment panel image',
         'right.backgroundHint': 'Applies only to the small Environment panel opened from the top-right corner. It is separate from the large right sidebar.',
-        'right.glass': 'Environment panel glass',
-        'right.glassHint': 'Adjust the environment panel’s frosted glass strength; 0 turns it off.',
+        'right.blur': 'Environment panel background blur',
+        'right.blurHint': 'Adjust the environment panel’s background blur strength; 0 turns it off.',
         'right.clear': 'Clear background',
         'messageBox.title': 'Message box',
         'messageBox.background': 'Message box image',
         'messageBox.backgroundHint': 'Applies to the composer at the bottom of the conversation. Leave empty to keep the existing transparent gold-bordered style.',
-        'messageBox.glass': 'Message box glass',
-        'messageBox.glassHint': 'Adjust the composer’s frosted glass strength; 0 turns it off.',
+        'messageBox.blur': 'Message box background blur',
+        'messageBox.blurHint': 'Adjust the composer’s background blur strength; 0 turns it off.',
         'mainRightBar.title': 'Large right sidebar',
         'mainRightBar.background': 'Large right sidebar image',
         'mainRightBar.backgroundHint': 'Applies to the large sidebar opened by the top-right expand control, where the Start and Workspace files tabs live.',
+        'mainRightBar.buttons': 'Three-button opacity',
+        'mainRightBar.buttonsHint': 'Adjusts the background of the Workspace files, New terminal, and More tools buttons; text and icons stay opaque.',
+        'settingsPanel.title': 'Settings panel',
+        'settingsPanel.background': 'Settings panel image',
+        'settingsPanel.backgroundHint': 'Applies to the whole panel opened by Settings; leave empty for the original solid panel.',
+        'settingsPanel.blur': 'Settings panel background blur',
+        'settingsPanel.blurHint': 'Adjust the blur of the selected settings-panel image; 0 turns it off.',
+        'changedFiles.title': 'Changed-files card',
+        'changedFiles.opacity': 'Card background opacity',
+        'changedFiles.opacityHint': 'Changes the background of the “Edited N files” card in the conversation; text stays opaque.',
+        'changedFiles.blur': 'Card background blur',
+        'changedFiles.blurHint': 'Adjust the card’s background blur; 0 turns it off.',
         'badge.title': 'Nameplate color',
         'badge.enable': 'Use custom nameplate colors',
         'badge.background': 'Nameplate background',
@@ -154,6 +185,7 @@ window.__ModuleLoader__.load({
         'asset.replace': 'Replace image',
         'asset.clear': 'Clear',
         'asset.busy': 'Working…',
+        'range.editHint': 'Double-click a value to type it',
       },
     }
 
@@ -167,8 +199,13 @@ window.__ModuleLoader__.load({
         more: '更多',
       },
       backgroundMotion: false,
+      borderColor: '#deba75',
       environmentGlassBlur: 0,
       composerGlassBlur: 0,
+      rightSidebarButtonOpacity: 100,
+      settingsBackgroundBlur: 0,
+      changedFilesOpacity: 100,
+      changedFilesBlur: 0,
       userBubbleOpacity: 100,
       brandLogoSize: 40,
       thinking: {
@@ -208,12 +245,17 @@ window.__ModuleLoader__.load({
         enabled: input.enabled !== false,
         labels: normalizedLabels,
         backgroundMotion: input.backgroundMotion === true,
+        borderColor: isHexColor(input.borderColor) ? input.borderColor : '#deba75',
         environmentGlassBlur: clampNumber(
           input.environmentGlassBlur === undefined ? input.glassBlur : input.environmentGlassBlur,
           0, 24, 0),
         composerGlassBlur: clampNumber(
           input.composerGlassBlur === undefined ? input.glassBlur : input.composerGlassBlur,
           0, 24, 0),
+        rightSidebarButtonOpacity: clampNumber(input.rightSidebarButtonOpacity, 0, 100, 100),
+        settingsBackgroundBlur: clampNumber(input.settingsBackgroundBlur, 0, 24, 0),
+        changedFilesOpacity: clampNumber(input.changedFilesOpacity, 0, 100, 100),
+        changedFilesBlur: clampNumber(input.changedFilesBlur, 0, 24, 0),
         userBubbleOpacity: clampNumber(input.userBubbleOpacity, 0, 100, 100),
         brandLogoSize: clampNumber(input.brandLogoSize, 24, 64, 40),
         thinking: {
@@ -372,6 +414,7 @@ window.__ModuleLoader__.load({
         rightPanelBackground: null,
         composerBackground: null,
         rightSidebarBackground: null,
+        settingsBackground: null,
       },
     }
     const listeners = new Set()
@@ -581,6 +624,7 @@ window.__ModuleLoader__.load({
         rightPanelBackground: null,
         composerBackground: null,
         rightSidebarBackground: null,
+        settingsBackground: null,
         ...loaded,
       }
       notify()
@@ -596,6 +640,7 @@ window.__ModuleLoader__.load({
         rightPanelBackground: null,
         composerBackground: null,
         rightSidebarBackground: null,
+        settingsBackground: null,
       }
     }
 
@@ -612,6 +657,72 @@ window.__ModuleLoader__.load({
 
     function themeRequestHeaders() {
       return { 'X-DSH-Custom-Themes': '1' }
+    }
+
+    const CUSTOM_THEME_CSS_ANCHOR = '#dsh-custom-themes'
+    let customThemeCssSource = ''
+    let customThemeCssResolved = ''
+
+    function moduleClass(moduleName, localName) {
+      const slash = moduleName.indexOf('/')
+      if (slash < 1) return undefined
+      const short = moduleName.slice(0, slash)
+      const plugins = [
+        '@deepseek-ai/dsh-client-' + short,
+        '@deepseek-ai/dsh-' + short,
+      ]
+      const suffix = '/' + moduleName.slice(slash + 1) + '.module.css'
+      const pattern = new RegExp(`\\.([\\w-]+_${localName})(?![\\w-])`)
+      for (const element of document.querySelectorAll('style[data-plugin][data-path]')) {
+        if (!plugins.includes(element.dataset.plugin || '')) continue
+        if (!element.dataset.path || !element.dataset.path.endsWith(suffix)) continue
+        const match = pattern.exec(element.textContent || '')
+        if (match) return match[1]
+      }
+      return undefined
+    }
+
+    function resolveDshSelectors(rawCss) {
+      if (!rawCss || (!rawCss.includes(':dsh(') && !rawCss.includes(':dsh-last('))) return rawCss
+      return rawCss.replace(
+        /:dsh(-last)?\(\s*([\w./-]+)\.([A-Za-z][\w-]*)\s*\)/g,
+        (_, last, moduleName, localName) => {
+          const found = moduleClass(moduleName, localName)
+          if (!found) return ':not(*)'
+          const own = `:is(.${found}, ${CUSTOM_THEME_CSS_ANCHOR})`
+          return last ? `${own}:is([class="${found}"], [class$=" ${found}"])` : own
+        },
+      )
+    }
+
+    function refreshThemeCssResolution() {
+      const next = resolveDshSelectors(customThemeCssSource)
+      if (next === customThemeCssResolved) return
+      customThemeCssResolved = next
+      if (runtimeActive) renderRuntimeStyle()
+    }
+
+    function updateCustomThemeCss(text) {
+      if (typeof text !== 'string' || text === customThemeCssSource) return
+      customThemeCssSource = text
+      refreshThemeCssResolution()
+    }
+
+    function borderOverrideCss() {
+      const color = state.settings.borderColor
+      if (!isHexColor(color) || color.toLowerCase() === '#deba75') return ''
+      return resolveDshSelectors(`
+:root {
+  --dfy-border-color: ${color} !important;
+  --dfy-gold-line: color-mix(in srgb, var(--dfy-border-color) 58%, transparent) !important;
+}
+:is(:dsh(ui-primitives/UserMessageBubble.bubble)) {
+  border-color: color-mix(in srgb, var(--dfy-border-color) 42%, transparent) !important;
+}
+:is(:dsh(ui-layout/AppFrame.sidebarCol)) {
+  border-right-color: color-mix(in srgb, var(--dfy-border-color) 42%, transparent) !important;
+}
+`)
     }
 
     async function adoptThemeKey(themeKey) {
@@ -667,6 +778,10 @@ window.__ModuleLoader__.load({
       })
       if (!response.ok) return
       const payload = await response.json()
+      const customCss = payload && payload.settings && payload.settings.css
+      if (customCss && typeof customCss.text === 'string') {
+        updateCustomThemeCss(customCss.text)
+      }
       const activeTheme = payload && typeof payload.activeTheme === 'string'
         ? payload.activeTheme
         : null
@@ -765,6 +880,7 @@ window.__ModuleLoader__.load({
     let runtimeActive = false
     let runtimeStyle = null
     let runtimeObserver = null
+    let runtimeHeadObserver = null
     let scanScheduled = false
     const runningControllers = new Map()
     let lastPhrase = null
@@ -995,6 +1111,51 @@ window.__ModuleLoader__.load({
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
+.dfy-studio-value {
+  flex: none;
+  min-width: 48px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  cursor: text;
+}
+.dfy-studio-value:hover {
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 197, 255, 0.10));
+}
+.dfy-studio-value:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
+  outline-offset: 1px;
+}
+.dfy-studio-value-input {
+  box-sizing: border-box;
+  flex: none;
+  width: 64px;
+  padding: 2px 4px;
+  border: 0.5px solid var(--dsw-alias-state-business-primary, #7fc5ff);
+  border-radius: 6px;
+  background: var(--dsw-specific-input-major, var(--dsw-alias-bg-layer-1, #0a1a2b));
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.dfy-studio-value-input:focus {
+  outline: none;
+}
+.dfy-studio-value-unit {
+  flex: none;
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
 .dfy-studio-color {
   display: flex;
   align-items: center;
@@ -1130,6 +1291,9 @@ window.__ModuleLoader__.load({
       const settings = state.settings
       let css = PAGE_CSS
       if (!settings.enabled) return css
+      if (customThemeCssResolved) css += `\n${customThemeCssResolved}`
+      const borderCss = borderOverrideCss()
+      if (borderCss) css += `\n${borderCss}`
       const defaults = DEFAULT_SETTINGS.labels
       const labels = {
         workspace: effectiveLabel(settings.labels.workspace, defaults.workspace),
@@ -1238,13 +1402,66 @@ body [data-composer-card] {
         css += `
 body [data-sidebar-right-panel][data-sidebar-right-open] {
   background-color: transparent !important;
-  background-image: linear-gradient(rgba(6, 18, 32, 0.30), rgba(6, 18, 32, 0.30)), url(${cssString(rightSidebarBackgroundUrl)}) !important;
+  background-image: linear-gradient(180deg, rgba(4, 15, 30, 0.44) 0%, rgba(4, 15, 30, 0.12) 18%, rgba(4, 15, 30, 0.06) 72%, rgba(4, 15, 30, 0.18) 100%), url(${cssString(rightSidebarBackgroundUrl)}) !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
 }
 body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not([class*="float"]) {
   background: transparent !important;
+}
+`
+      }
+      if (settings.rightSidebarButtonOpacity < 100) {
+        const opacity = settings.rightSidebarButtonOpacity
+        css += `
+body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] button {
+  background-color: color-mix(in srgb, var(--dsw-alias-bg-layer-1) ${opacity}%, transparent) !important;
+}
+body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] button:hover,
+body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] button[aria-expanded="true"] {
+  background-color: color-mix(in srgb, var(--dsw-alias-interactive-bg-hover) ${opacity}%, transparent) !important;
+}
+`
+      }
+      const settingsBackgroundUrl = state.assets.settingsBackground && state.assets.settingsBackground.url
+      if (settingsBackgroundUrl) {
+        css += `
+body [data-shortcut-modal="settings"] {
+  position: relative !important;
+  isolation: isolate;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body [data-shortcut-modal="settings"]::before {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(4, 15, 30, 0.38), rgba(4, 15, 30, 0.38)), url(${cssString(settingsBackgroundUrl)});
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(${settings.settingsBackgroundBlur}px);
+}
+`
+      }
+      if (settings.changedFilesOpacity < 100) {
+        const opacity = settings.changedFilesOpacity
+        css += `
+body [data-changed-files] {
+  --changes-fill: color-mix(in srgb, var(--dsw-alias-card-fill) ${opacity}%, transparent) !important;
+  --changes-hover: color-mix(in srgb, var(--dsw-alias-card-fill-hover) ${opacity}%, transparent) !important;
+  background-color: color-mix(in srgb, var(--dsw-alias-bg-layer-1) ${opacity}%, transparent) !important;
+}
+`
+      }
+      if (settings.changedFilesBlur > 0) {
+        css += `
+body [data-changed-files] {
+  -webkit-backdrop-filter: blur(${settings.changedFilesBlur}px) saturate(1.15);
+  backdrop-filter: blur(${settings.changedFilesBlur}px) saturate(1.15);
 }
 `
       }
@@ -1458,6 +1675,27 @@ body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not(
         if (relevant) scheduleRunningScan()
       })
       runtimeObserver.observe(document.body, { childList: true, subtree: true })
+      runtimeHeadObserver = new MutationObserver((records) => {
+        let relevant = false
+        for (const record of records) {
+          for (const node of record.addedNodes) {
+            if (node.nodeType === 1 && node.matches && node.matches('style[data-plugin][data-path]')) {
+              relevant = true
+              break
+            }
+          }
+          if (relevant) break
+          for (const node of record.removedNodes) {
+            if (node.nodeType === 1 && node.matches && node.matches('style[data-plugin][data-path]')) {
+              relevant = true
+              break
+            }
+          }
+          if (relevant) break
+        }
+        if (relevant) refreshThemeCssResolution()
+      })
+      runtimeHeadObserver.observe(document.head, { childList: true })
     }
 
     function stopRuntime() {
@@ -1466,6 +1704,10 @@ body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not(
       if (runtimeObserver) {
         runtimeObserver.disconnect()
         runtimeObserver = null
+      }
+      if (runtimeHeadObserver) {
+        runtimeHeadObserver.disconnect()
+        runtimeHeadObserver = null
       }
       disposeRunningControllers()
       if (runtimeStyle) {
@@ -1540,6 +1782,85 @@ body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not(
       )
     }
 
+    function RangeControl({ value, min, max, step, unit, label, editHint, onChange }) {
+      const [editing, setEditing] = useState(false)
+      const [draft, setDraft] = useState('')
+      const inputRef = useRef(null)
+      const finishingRef = useRef(false)
+
+      useEffect(() => {
+        if (!editing || !inputRef.current) return
+        inputRef.current.focus()
+        inputRef.current.select()
+      }, [editing])
+
+      function startEditing() {
+        finishingRef.current = false
+        setDraft(String(value))
+        setEditing(true)
+      }
+
+      function finishEditing(commit) {
+        if (finishingRef.current) return
+        finishingRef.current = true
+        if (commit) {
+          const text = draft.trim()
+          if (text !== '') {
+            const parsed = Number(text.replace(',', '.'))
+            if (Number.isFinite(parsed)) {
+              const clamped = Math.min(max, Math.max(min, parsed))
+              const next = step === 1 ? Math.round(clamped) : clamped
+              if (next !== value) onChange(next)
+            }
+          }
+        }
+        setEditing(false)
+      }
+
+      return h('div', { className: 'dfy-studio-range' },
+        h('input', {
+          type: 'range',
+          min,
+          max,
+          step,
+          value,
+          'aria-label': label,
+          onChange: (event) => onChange(Number(event.target.value)),
+        }),
+        editing
+          ? h(React.Fragment, null,
+              h('input', {
+                ref: inputRef,
+                className: 'dfy-studio-value-input',
+                type: 'number',
+                min,
+                max,
+                step,
+                value: draft,
+                'aria-label': label,
+                onChange: (event) => setDraft(event.target.value),
+                onBlur: () => finishEditing(true),
+                onKeyDown: (event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    finishEditing(true)
+                  } else if (event.key === 'Escape') {
+                    event.preventDefault()
+                    finishEditing(false)
+                  }
+                },
+              }),
+              h('span', { className: 'dfy-studio-value-unit' }, unit)
+            )
+          : h('button', {
+              type: 'button',
+              className: 'dfy-studio-value',
+              title: editHint,
+              onDoubleClick: startEditing,
+            }, `${value}${unit}`)
+      )
+    }
+
     function PreviewFrame(props) {
       return h('div', { className: 'dfy-studio-preview-frame' },
         props.children
@@ -1592,6 +1913,7 @@ body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not(
       const environmentBackground = assets.rightPanelBackground
       const composerBackground = assets.composerBackground
       const rightSidebarBackground = assets.rightSidebarBackground
+      const settingsBackground = assets.settingsBackground
 
       function assetField(key, asset, label, hint) {
         return h(FieldRow, { label, hint },
@@ -1642,18 +1964,13 @@ body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not(
         ),
         h(StudioCard, { title: t('logo.title') },
           h(FieldRow, { label: t('logo.size'), hint: t('logo.hint') },
-            h('div', { className: 'dfy-studio-range' },
-              h('input', {
-                type: 'range',
-                min: 24,
-                max: 64,
-                step: 1,
-                value: settings.brandLogoSize,
-                'aria-label': t('logo.size'),
-                onChange: (event) => setTopValue('brandLogoSize', Number(event.target.value)),
-              }),
-              h('output', null, `${settings.brandLogoSize}px`)
-            )
+            h(RangeControl, {
+              value: settings.brandLogoSize,
+              min: 24, max: 64, step: 1, unit: 'px',
+              label: t('logo.size'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('brandLogoSize', value),
+            })
           )
         ),
         h(StudioCard, { title: t('look.title') },
@@ -1668,20 +1985,28 @@ body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not(
             )
           )
         ),
+        h(StudioCard, { title: t('border.title') },
+          h(FieldRow, { label: t('border.color'), hint: t('border.hint') },
+            h('div', { className: 'dfy-studio-color' },
+              h('input', {
+                type: 'color',
+                value: settings.borderColor,
+                'aria-label': t('border.color'),
+                onChange: (event) => setTopValue('borderColor', event.target.value),
+              }),
+              h('output', null, settings.borderColor)
+            )
+          )
+        ),
         h(StudioCard, { title: t('bubble.title') },
           h(FieldRow, { label: t('bubble.opacity'), hint: t('bubble.hint') },
-            h('div', { className: 'dfy-studio-range' },
-              h('input', {
-                type: 'range',
-                min: 0,
-                max: 100,
-                step: 1,
-                value: settings.userBubbleOpacity,
-                'aria-label': t('bubble.opacity'),
-                onChange: (event) => setTopValue('userBubbleOpacity', Number(event.target.value)),
-              }),
-              h('output', null, `${settings.userBubbleOpacity}%`)
-            )
+            h(RangeControl, {
+              value: settings.userBubbleOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('bubble.opacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('userBubbleOpacity', value),
+            })
           )
         ),
         h(StudioCard, { title: t('labels.title') },
@@ -1779,56 +2104,82 @@ body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not(
             )
           ),
           h(FieldRow, { label: t('thinking.iconHeight'), hint: t('thinking.iconHeightHint') },
-            h('div', { className: 'dfy-studio-range' },
-              h('input', {
-                type: 'range',
-                min: 16,
-                max: 72,
-                step: 1,
-                value: settings.thinking.iconHeight,
-                'aria-label': t('thinking.iconHeight'),
-                onChange: (event) => setThinkingValue('iconHeight', Number(event.target.value)),
-              }),
-              h('output', null, `${settings.thinking.iconHeight}px`)
-            )
+            h(RangeControl, {
+              value: settings.thinking.iconHeight,
+              min: 16, max: 72, step: 1, unit: 'px',
+              label: t('thinking.iconHeight'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setThinkingValue('iconHeight', value),
+            })
           )
         ),
         h(StudioCard, { title: t('right.title') },
           assetField('rightPanelBackground', environmentBackground, t('right.background'), t('right.backgroundHint')),
-          h(FieldRow, { label: t('right.glass'), hint: t('right.glassHint') },
-            h('div', { className: 'dfy-studio-range' },
-              h('input', {
-                type: 'range',
-                min: 0,
-                max: 24,
-                step: 1,
-                value: settings.environmentGlassBlur,
-                'aria-label': t('right.glass'),
-                onChange: (event) => setTopValue('environmentGlassBlur', Number(event.target.value)),
-              }),
-              h('output', null, `${settings.environmentGlassBlur}px`)
-            )
+          h(FieldRow, { label: t('right.blur'), hint: t('right.blurHint') },
+            h(RangeControl, {
+              value: settings.environmentGlassBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('right.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('environmentGlassBlur', value),
+            })
           )
         ),
         h(StudioCard, { title: t('messageBox.title') },
           assetField('composerBackground', composerBackground, t('messageBox.background'), t('messageBox.backgroundHint')),
-          h(FieldRow, { label: t('messageBox.glass'), hint: t('messageBox.glassHint') },
-            h('div', { className: 'dfy-studio-range' },
-              h('input', {
-                type: 'range',
-                min: 0,
-                max: 24,
-                step: 1,
-                value: settings.composerGlassBlur,
-                'aria-label': t('messageBox.glass'),
-                onChange: (event) => setTopValue('composerGlassBlur', Number(event.target.value)),
-              }),
-              h('output', null, `${settings.composerGlassBlur}px`)
-            )
+          h(FieldRow, { label: t('messageBox.blur'), hint: t('messageBox.blurHint') },
+            h(RangeControl, {
+              value: settings.composerGlassBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('messageBox.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('composerGlassBlur', value),
+            })
           )
         ),
         h(StudioCard, { title: t('mainRightBar.title') },
-          assetField('rightSidebarBackground', rightSidebarBackground, t('mainRightBar.background'), t('mainRightBar.backgroundHint'))
+          assetField('rightSidebarBackground', rightSidebarBackground, t('mainRightBar.background'), t('mainRightBar.backgroundHint')),
+          h(FieldRow, { label: t('mainRightBar.buttons'), hint: t('mainRightBar.buttonsHint') },
+            h(RangeControl, {
+              value: settings.rightSidebarButtonOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('mainRightBar.buttons'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('rightSidebarButtonOpacity', value),
+            })
+          )
+        ),
+        h(StudioCard, { title: t('settingsPanel.title') },
+          assetField('settingsBackground', settingsBackground, t('settingsPanel.background'), t('settingsPanel.backgroundHint')),
+          h(FieldRow, { label: t('settingsPanel.blur'), hint: t('settingsPanel.blurHint') },
+            h(RangeControl, {
+              value: settings.settingsBackgroundBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('settingsPanel.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('settingsBackgroundBlur', value),
+            })
+          )
+        ),
+        h(StudioCard, { title: t('changedFiles.title') },
+          h(FieldRow, { label: t('changedFiles.opacity'), hint: t('changedFiles.opacityHint') },
+            h(RangeControl, {
+              value: settings.changedFilesOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('changedFiles.opacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('changedFilesOpacity', value),
+            })
+          ),
+          h(FieldRow, { label: t('changedFiles.blur'), hint: t('changedFiles.blurHint') },
+            h(RangeControl, {
+              value: settings.changedFilesBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('changedFiles.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('changedFilesBlur', value),
+            })
+          )
         ),
         h(StudioCard, { title: t('badge.title') },
           h('p', { className: 'dfy-studio-hint' }, t('badge.hint')),

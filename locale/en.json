@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Big Fish workshop",
-    "description": "Per-theme-preset workshop settings: logo size, sidebar wording, background motion, independent message box, environment panel and right sidebar backgrounds/glass, message bubbles, and thinking status. Preferences and images stay in this browser."
+    "description": "Per-theme-preset workshop: border color, logo, sidebar wording, background motion, message box/environment panel/right sidebar/settings panel backgrounds and blur, changed-files card, message bubbles, and thinking status. Preferences and images stay in this browser."
   }
 }
