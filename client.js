@@ -67,6 +67,25 @@ window.__ModuleLoader__.load({
       'composerPlusIcon',
     ]
     const UI_COLOR_DEFAULTS = Object.fromEntries(UI_COLOR_KEYS.map((key) => [key, '']))
+    const UI_COLOR_PREVIEWS = {
+      settingsNavActiveBg: 'var(--dsw-specific-sidebar-nav-item-active)',
+      settingsNavActiveText: 'var(--dsw-alias-label-primary)',
+      settingsNavIdleText: 'var(--dsw-alias-label-secondary)',
+      settingsNavHoverBg: 'var(--dsw-alias-interactive-bg-hover)',
+      selectedOptionBg: 'var(--dsw-alias-appearance-selected-fill)',
+      selectedOptionBorder: 'var(--dsw-alias-appearance-selected-border)',
+      settingsCardBg: 'var(--dsw-alias-settings-card-fill)',
+      settingsCardBorder: 'var(--dsw-alias-settings-card-stroke)',
+      settingsInputBg: 'var(--dsw-specific-input-major)',
+      settingsInputBorder: 'var(--dsw-alias-border-l2)',
+      settingsTextPrimary: 'var(--dsw-alias-label-primary)',
+      settingsTextSecondary: 'var(--dsw-alias-label-secondary)',
+      settingsTextMuted: 'var(--dsw-alias-label-tertiary)',
+      changedFilesFill: 'var(--dsw-alias-card-fill)',
+      changedFilesBorder: 'var(--dsw-alias-border-l2)',
+      composerPlusBg: 'var(--dsw-specific-selector)',
+      composerPlusIcon: 'var(--dsw-alias-label-primary)',
+    }
     const COLOR_PALETTE = [
       '#f8e45c', '#f6d32d', '#d9b877', '#deba75', '#c9a45c', '#8b5a2b',
       '#071322', '#0f2741', '#163a5d', '#23669e', '#7fc5ff', '#eaf3ff',
@@ -198,7 +217,7 @@ window.__ModuleLoader__.load({
         'bubble.opacity': '气泡不透明度',
         'bubble.hint': '只调整已发送消息的对话框底色；文字保持不透明。',
         'colors.title': '颜色中心',
-        'colors.hint': '这里的每一项都是独立颜色设置，留空时跟随当前主题。点击彩色小圆打开光谱取色器精调颜色，展开「快速调色盘」可以一键选择主题色和常用色。',
+        'colors.hint': '这里的每一项都是独立颜色设置，留空时跟随当前主题。快速调色盘标题旁的小圆显示当前颜色；展开后可以用「打开光谱取色器」精调颜色。',
         'colors.settings': '设置界面',
         'colors.main': '主页面与输入框',
         'colors.settingsNavActiveBg': '设置侧栏选中项背景',
@@ -226,7 +245,7 @@ window.__ModuleLoader__.load({
         'colors.inherit': '跟随主题',
         'colors.followTheme': '恢复跟随主题',
         'colors.palette': '快速调色盘',
-        'colors.paletteHint': '点击色块可快速应用；需要精调时点击左侧彩色小圆打开光谱取色器。',
+        'colors.paletteHint': '点击色块可快速应用；需要精调时点击上方的「打开光谱取色器」。',
         'colors.spectrum.trigger': '打开光谱取色器',
         'colors.spectrum.title': '精调颜色',
         'colors.spectrum.hint': '在光谱区域点击或拖动选择颜色，再用色相条调整色调，最后点击确认。',
@@ -421,7 +440,7 @@ window.__ModuleLoader__.load({
         'bubble.opacity': 'Bubble opacity',
         'bubble.hint': 'Changes only the sent-message bubble background; the text stays opaque.',
         'colors.title': 'Color center',
-        'colors.hint': 'Each item is an independent color override; leave it empty to follow the active theme. Click the colored circle for the spectrum picker, or open Quick palette for one-click theme colors.',
+        'colors.hint': 'Each item is an independent color override; leave it empty to follow the active theme. The dot beside Quick palette shows the current color; expand it and use Open spectrum picker for fine tuning.',
         'colors.settings': 'Settings interface',
         'colors.main': 'Main page and composer',
         'colors.settingsNavActiveBg': 'Settings sidebar selected background',
@@ -449,7 +468,7 @@ window.__ModuleLoader__.load({
         'colors.inherit': 'Follow theme',
         'colors.followTheme': 'Restore theme color',
         'colors.palette': 'Quick palette',
-        'colors.paletteHint': 'Click a swatch to apply it immediately; use the colored circle on the left for fine tuning.',
+        'colors.paletteHint': 'Click a swatch to apply it immediately; use Open spectrum picker above for fine tuning.',
         'colors.spectrum.trigger': 'Open spectrum picker',
         'colors.spectrum.title': 'Fine-tune color',
         'colors.spectrum.hint': 'Click or drag in the spectrum area, adjust the hue bar, then confirm.',
@@ -2205,20 +2224,26 @@ body [data-changed-files] {
 }
 .dfy-studio-spectrum-trigger {
   box-sizing: border-box;
-  flex: none;
-  width: 30px;
-  height: 30px;
-  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 0 11px 0 7px;
   border: 0.5px solid var(--dsw-alias-border-l3, rgba(158, 196, 232, 0.24));
   border-radius: 999px;
   background: var(--dsw-specific-input-major, var(--dsw-alias-bg-layer-1, #0a1a2b));
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font: inherit;
+  font-size: 12px;
   cursor: pointer;
 }
-.dfy-studio-spectrum-trigger > span {
-  display: block;
+.dfy-studio-spectrum-dot {
   box-sizing: border-box;
-  width: 100%;
-  height: 100%;
+  flex: none;
+  width: 16px;
+  height: 16px;
   border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: 50%;
 }
@@ -2364,14 +2389,49 @@ body [data-changed-files] {
   text-decoration: underline;
 }
 .dfy-studio-palette summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   width: fit-content;
   color: var(--dsw-alias-label-secondary, #a5c0df);
   font-size: 12px;
   cursor: pointer;
   user-select: none;
+  list-style: none;
+}
+.dfy-studio-palette summary::-webkit-details-marker {
+  display: none;
+}
+.dfy-studio-palette summary::marker {
+  content: '';
 }
 .dfy-studio-palette[open] summary {
   margin-bottom: 6px;
+}
+.dfy-studio-quick-dot {
+  box-sizing: border-box;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.35);
+}
+.dfy-studio-palette-chevron {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.7;
+  transform: rotate(45deg);
+}
+.dfy-studio-palette[open] .dfy-studio-palette-chevron {
+  transform: rotate(225deg);
+}
+.dfy-studio-palette-body {
+  display: grid;
+  gap: 8px;
 }
 .dfy-studio-swatches {
   display: grid;
@@ -3707,6 +3767,16 @@ body [data-changed-files] {
       return `#${channel(r)}${channel(g)}${channel(b)}`
     }
 
+    function sampleBackgroundHex(element, fallback) {
+      if (!element || typeof getComputedStyle !== 'function') return fallback
+      const computed = getComputedStyle(element).backgroundColor || ''
+      const match = /^rgba?\(([^)]+)\)$/i.exec(computed.trim())
+      if (!match) return fallback
+      const channels = match[1].split(',').map((part) => Number.parseFloat(part.trim()))
+      if (channels.length < 3 || channels.slice(0, 3).some((part) => !Number.isFinite(part))) return fallback
+      return rgbToHex(channels[0] / 255, channels[1] / 255, channels[2] / 255)
+    }
+
     function hexToHsv(hex) {
       const { r, g, b } = hexToRgb(hex)
       const maximum = Math.max(r, g, b)
@@ -3866,30 +3936,23 @@ body [data-changed-files] {
       label,
       value,
       fallback = '#deba75',
+      previewColor = '',
       allowInherit = false,
       palette = COLOR_PALETTE,
       onChange,
     }) {
       const [spectrumOpen, setSpectrumOpen] = useState(false)
+      const [spectrumSeed, setSpectrumSeed] = useState(fallback)
+      const previewRef = useRef(null)
       const activeColor = isHexColor(value) ? value : fallback
       const inherited = allowInherit && !value
+      const effectivePreview = value || previewColor || fallback
+      function openSpectrum() {
+        setSpectrumSeed(sampleBackgroundHex(previewRef.current, activeColor))
+        setSpectrumOpen(true)
+      }
       return h('div', { className: 'dfy-studio-color-field' },
         h('div', { className: 'dfy-studio-color' },
-          h('button', {
-            type: 'button',
-            className: 'dfy-studio-spectrum-trigger',
-            title: t('colors.spectrum.trigger'),
-            'aria-label': `${t('colors.spectrum.trigger')} · ${label}`,
-            onClick: () => setSpectrumOpen(true),
-          },
-            h('span', {
-              style: {
-                background: inherited
-                  ? 'conic-gradient(from 0deg, #ff3b3b, #ffb000, #fff200, #39ff14, #00e5ff, #2f6bff, #b13bff, #ff3b3b)'
-                  : activeColor,
-              },
-            })
-          ),
           inherited
             ? h('span', { className: 'dfy-studio-inherit-chip', title: t('colors.inherit') }, t('colors.inherit'))
             : (value ? h('output', null, value) : null),
@@ -3902,27 +3965,50 @@ body [data-changed-files] {
             : null
         ),
         h('details', { className: 'dfy-studio-palette' },
-          h('summary', null, t('colors.palette')),
-          h('div', { className: 'dfy-studio-swatches' },
-            palette.map((color) => h('button', {
-              key: color,
-              type: 'button',
-              title: color,
-              'aria-label': `${label} ${color}`,
-              style: { backgroundColor: color },
-              onClick: (event) => {
-                onChange(color)
-                const details = event.currentTarget.closest('details')
-                if (details) details.open = false
-              },
-            }))
+          h('summary', { title: value || t('colors.inherit') },
+            h('span', {
+              ref: previewRef,
+              className: 'dfy-studio-quick-dot',
+              style: { backgroundColor: effectivePreview },
+            }),
+            h('span', null, t('colors.palette')),
+            h('span', { className: 'dfy-studio-palette-chevron', 'aria-hidden': 'true' })
           ),
-          h('p', { className: 'dfy-studio-hint' }, t('colors.paletteHint'))
+          h('div', { className: 'dfy-studio-palette-body' },
+            h('button', {
+              type: 'button',
+              className: 'dfy-studio-spectrum-trigger',
+              title: t('colors.spectrum.trigger'),
+              'aria-label': `${t('colors.spectrum.trigger')} · ${label}`,
+              onClick: openSpectrum,
+            },
+              h('span', {
+                className: 'dfy-studio-spectrum-dot',
+                style: { backgroundColor: effectivePreview },
+              }),
+              h('span', null, t('colors.spectrum.trigger'))
+            ),
+            h('div', { className: 'dfy-studio-swatches' },
+              palette.map((color) => h('button', {
+                key: color,
+                type: 'button',
+                title: color,
+                'aria-label': `${label} ${color}`,
+                style: { backgroundColor: color },
+                onClick: (event) => {
+                  onChange(color)
+                  const details = event.currentTarget.closest('details')
+                  if (details) details.open = false
+                },
+              }))
+            ),
+            h('p', { className: 'dfy-studio-hint' }, t('colors.paletteHint'))
+          )
         ),
         spectrumOpen ? h(ColorPickerDialog, {
           t,
           label,
-          value: activeColor,
+          value: spectrumSeed,
           palette,
           onCancel: () => setSpectrumOpen(false),
           onConfirm: (color) => {
@@ -4132,6 +4218,7 @@ body [data-changed-files] {
             t,
             label,
             value: settings.uiColors[key] || '',
+            previewColor: UI_COLOR_PREVIEWS[key] || '',
             allowInherit: true,
             palette: colorPalette,
             onChange: (value) => setUiColor(key, value),
