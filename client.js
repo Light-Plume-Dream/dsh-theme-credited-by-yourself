@@ -86,6 +86,50 @@ window.__ModuleLoader__.load({
       composerPlusBg: 'var(--dsw-specific-selector)',
       composerPlusIcon: 'var(--dsw-alias-label-primary)',
     }
+    const BATCH_STYLE_TARGETS = [
+      {
+        key: 'settingsNavActiveBg',
+        label: 'batch.target.settingsNavActiveBg',
+        colorKey: 'settingsNavActiveBg',
+        opacityKey: 'settingsNavActiveBgOpacity',
+        blurKey: 'settingsNavActiveBgBlur',
+      },
+      {
+        key: 'selectedOptionBg',
+        label: 'batch.target.selectedOptionBg',
+        colorKey: 'selectedOptionBg',
+        opacityKey: 'selectedOptionBgOpacity',
+        blurKey: 'selectedOptionBgBlur',
+      },
+      {
+        key: 'settingsCardBg',
+        label: 'batch.target.settingsCardBg',
+        colorKey: 'settingsCardBg',
+        opacityKey: 'settingsCardOpacity',
+        blurKey: 'settingsCardBlur',
+      },
+      {
+        key: 'settingsInputBg',
+        label: 'batch.target.settingsInputBg',
+        colorKey: 'settingsInputBg',
+        opacityKey: 'settingsInputBgOpacity',
+        blurKey: 'settingsInputBgBlur',
+      },
+      {
+        key: 'changedFilesFill',
+        label: 'batch.target.changedFilesFill',
+        colorKey: 'changedFilesFill',
+        opacityKey: 'changedFilesOpacity',
+        blurKey: 'changedFilesBlur',
+      },
+      {
+        key: 'composerPlusBg',
+        label: 'batch.target.composerPlusBg',
+        colorKey: 'composerPlusBg',
+        opacityKey: 'composerPlusBgOpacity',
+        blurKey: 'composerPlusBgBlur',
+      },
+    ]
     const COLOR_PALETTE = [
       '#f8e45c', '#f6d32d', '#d9b877', '#deba75', '#c9a45c', '#8b5a2b',
       '#071322', '#0f2741', '#163a5d', '#23669e', '#7fc5ff', '#eaf3ff',
@@ -129,13 +173,9 @@ window.__ModuleLoader__.load({
         'page.title': '大肥鱼工坊',
         'page.description': '这里管理当前主题的完整外观：预设切换、主页壁纸、Logo、品牌名与铭牌、基础配色、颜色中心、输入框边框、发送状态图标、字体、页面背景和透明效果都在本插件里。切换预设会整套替换，不依赖其他主题插件。点击面板标题可以展开或折叠。',
         'theme.select': '主题预设',
-        'theme.hint': '切换预设会同时更换主页壁纸、Logo、名称、基础配色和整套工坊设置。每张主题卡都可以单独调整底色和不透明度。',
+        'theme.hint': '切换预设会同时更换主页壁纸、Logo、名称、基础配色和整套工坊设置。',
         'theme.active': '当前使用',
         'theme.new': '新建自定义主题',
-        'theme.optionTone': '底色',
-        'theme.optionTonePicker': '调整主题卡底色',
-        'theme.optionOpacity': '背景不透明度',
-        'theme.optionToneReset': '恢复主题色调',
         'theme.newTitle': '新建自定义主题',
         'theme.newHint': '将复制当前主题的外观、素材和工坊设置，之后可以继续修改。',
         'theme.namePlaceholder': '输入新主题名称',
@@ -260,6 +300,24 @@ window.__ModuleLoader__.load({
         'colors.spectrum.quick': '快速选择',
         'colors.spectrum.cancel': '取消',
         'colors.spectrum.confirm': '确认',
+        'batch.title': '批量调整背景',
+        'batch.hint': '勾选多个背景内容，再统一设置颜色、不透明度和背景模糊；可以按需单项应用，也可以一次全部应用。',
+        'batch.color': '统一颜色',
+        'batch.opacity': '统一不透明度',
+        'batch.blur': '统一背景模糊',
+        'batch.applyColor': '应用颜色',
+        'batch.applyOpacity': '应用不透明度',
+        'batch.applyBlur': '应用背景模糊',
+        'batch.applyAll': '全部应用',
+        'batch.selectAll': '全选',
+        'batch.clear': '清空',
+        'batch.selected': '已选 {count} 项',
+        'batch.target.settingsNavActiveBg': '设置侧栏选中项背景',
+        'batch.target.selectedOptionBg': '已选外观按钮背景',
+        'batch.target.settingsCardBg': '设置内容卡片',
+        'batch.target.settingsInputBg': '设置输入框背景',
+        'batch.target.changedFilesFill': '已编辑文件卡片',
+        'batch.target.composerPlusBg': '输入框 “+” 按钮背景',
         'labels.title': '侧栏文案',
         'labels.hint': '留空会回退到默认名称。',
         'labels.workspace': '工作区标题',
@@ -358,13 +416,9 @@ window.__ModuleLoader__.load({
         'page.title': 'Big Fish workshop',
         'page.description': 'This page owns the complete appearance of the active theme: preset switching, main wallpaper, logo, brand name and nameplate, base palette, color center, composer border, send-state icons, fonts, page backgrounds, and transparency. Switching a preset replaces the whole theme without another theme plugin. Click a panel title to expand or collapse it.',
         'theme.select': 'Theme presets',
-        'theme.hint': 'Switching a preset also replaces the main wallpaper, logo, name, base palette, and the whole workshop configuration. Each preset card can adjust its own base color and opacity.',
+        'theme.hint': 'Switching a preset also replaces the main wallpaper, logo, name, base palette, and the whole workshop configuration.',
         'theme.active': 'Active',
         'theme.new': 'New custom theme',
-        'theme.optionTone': 'Base color',
-        'theme.optionTonePicker': 'Adjust preset card base color',
-        'theme.optionOpacity': 'Background opacity',
-        'theme.optionToneReset': 'Reset to theme tone',
         'theme.newTitle': 'New custom theme',
         'theme.newHint': 'Copies the current theme’s appearance, assets, and workshop settings; you can modify them afterwards.',
         'theme.namePlaceholder': 'Enter a new theme name',
@@ -489,6 +543,24 @@ window.__ModuleLoader__.load({
         'colors.spectrum.quick': 'Quick picks',
         'colors.spectrum.cancel': 'Cancel',
         'colors.spectrum.confirm': 'Confirm',
+        'batch.title': 'Batch background styling',
+        'batch.hint': 'Select multiple background surfaces, set a shared color, opacity, and blur, then apply the properties you need or apply all at once.',
+        'batch.color': 'Shared color',
+        'batch.opacity': 'Shared opacity',
+        'batch.blur': 'Shared background blur',
+        'batch.applyColor': 'Apply color',
+        'batch.applyOpacity': 'Apply opacity',
+        'batch.applyBlur': 'Apply blur',
+        'batch.applyAll': 'Apply all',
+        'batch.selectAll': 'Select all',
+        'batch.clear': 'Clear',
+        'batch.selected': '{count} selected',
+        'batch.target.settingsNavActiveBg': 'Settings sidebar active background',
+        'batch.target.selectedOptionBg': 'Selected appearance-button background',
+        'batch.target.settingsCardBg': 'Settings content cards',
+        'batch.target.settingsInputBg': 'Settings input background',
+        'batch.target.changedFilesFill': 'Edited-files card',
+        'batch.target.composerPlusBg': 'Composer “+” button background',
         'labels.title': 'Sidebar wording',
         'labels.hint': 'Leave a field blank to fall back to its default.',
         'labels.workspace': 'Workspace heading',
@@ -601,6 +673,13 @@ window.__ModuleLoader__.load({
       rightSidebarButtonOpacity: 100,
       settingsBackgroundBlur: 0,
       settingsCardOpacity: 100,
+      settingsCardBlur: 0,
+      settingsNavActiveBgOpacity: 100,
+      settingsNavActiveBgBlur: 0,
+      selectedOptionBgOpacity: 100,
+      selectedOptionBgBlur: 0,
+      settingsInputBgOpacity: 100,
+      settingsInputBgBlur: 0,
       changedFilesOpacity: 100,
       changedFilesBlur: 0,
       userBubbleOpacity: 100,
@@ -608,6 +687,7 @@ window.__ModuleLoader__.load({
       composerBorderOpacity: 0,
       composerPlusBgOpacity: 100,
       composerPlusIconOpacity: 100,
+      composerPlusBgBlur: 0,
       uiColors: { ...UI_COLOR_DEFAULTS },
       brandLogoSize: 40,
       thinking: {
@@ -668,6 +748,13 @@ window.__ModuleLoader__.load({
         rightSidebarButtonOpacity: clampNumber(input.rightSidebarButtonOpacity, 0, 100, 100),
         settingsBackgroundBlur: clampNumber(input.settingsBackgroundBlur, 0, 24, 0),
         settingsCardOpacity: clampNumber(input.settingsCardOpacity, 0, 100, 100),
+        settingsCardBlur: clampNumber(input.settingsCardBlur, 0, 24, 0),
+        settingsNavActiveBgOpacity: clampNumber(input.settingsNavActiveBgOpacity, 0, 100, 100),
+        settingsNavActiveBgBlur: clampNumber(input.settingsNavActiveBgBlur, 0, 24, 0),
+        selectedOptionBgOpacity: clampNumber(input.selectedOptionBgOpacity, 0, 100, 100),
+        selectedOptionBgBlur: clampNumber(input.selectedOptionBgBlur, 0, 24, 0),
+        settingsInputBgOpacity: clampNumber(input.settingsInputBgOpacity, 0, 100, 100),
+        settingsInputBgBlur: clampNumber(input.settingsInputBgBlur, 0, 24, 0),
         changedFilesOpacity: clampNumber(input.changedFilesOpacity, 0, 100, 100),
         changedFilesBlur: clampNumber(input.changedFilesBlur, 0, 24, 0),
         userBubbleOpacity: clampNumber(input.userBubbleOpacity, 0, 100, 100),
@@ -679,6 +766,7 @@ window.__ModuleLoader__.load({
           0, 100, DEFAULT_SETTINGS.composerBorderOpacity),
         composerPlusBgOpacity: clampNumber(input.composerPlusBgOpacity, 0, 100, 100),
         composerPlusIconOpacity: clampNumber(input.composerPlusIconOpacity, 0, 100, 100),
+        composerPlusBgBlur: clampNumber(input.composerPlusBgBlur, 0, 24, 0),
         uiColors: normalizedUiColors,
         brandLogoSize: clampNumber(input.brandLogoSize, 24, 64, 40),
         thinking: {
@@ -808,14 +896,6 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function normalizeThemeOptionTile(input) {
-      const source = input && typeof input === 'object' ? input : {}
-      return {
-        color: isHexColor(source.color) ? source.color.toLowerCase() : '',
-        opacity: clampNumber(source.opacity, 0, 100, 20),
-      }
-    }
-
     function canonicalThemeKey(themeKey) {
       return LEGACY_THEME_ALIASES[themeKey] || themeKey
     }
@@ -828,7 +908,6 @@ window.__ModuleLoader__.load({
         builtIn: true,
         appearance: normalizeThemeAppearance(source.appearance),
         customCss: source.customCssFile ? (BUILTIN_THEME_CSS[themeKey] || '') : '',
-        optionTile: normalizeThemeOptionTile(source.optionTile),
       }
     }
 
@@ -839,7 +918,6 @@ window.__ModuleLoader__.load({
         builtIn: source.builtIn === true,
         appearance: normalizeThemeAppearance(source.appearance),
         customCss: typeof source.customCss === 'string' ? source.customCss : '',
-        optionTile: normalizeThemeOptionTile(source.optionTile),
       }
     }
 
@@ -1069,20 +1147,6 @@ window.__ModuleLoader__.load({
       }
       saveThemeStore()
       refreshThemeCssResolution()
-      notify()
-    }
-
-    function setThemeOptionTile(themeKey, patch) {
-      const theme = state.themes[themeKey]
-      if (!theme) return
-      state.themes = {
-        ...state.themes,
-        [themeKey]: normalizeThemeRecord(themeKey, {
-          ...theme,
-          optionTile: { ...theme.optionTile, ...patch },
-        }),
-      }
-      saveThemeStore()
       notify()
     }
 
@@ -1497,11 +1561,20 @@ body::before {
 
       const nav = '[data-shortcut-modal="settings"] nav button'
       const navActiveBg = color('settingsNavActiveBg')
+      const navActiveBgOpacity = settings.settingsNavActiveBgOpacity
+      const navActiveBgBlur = settings.settingsNavActiveBgBlur
       const navActiveText = color('settingsNavActiveText')
       const navIdleText = color('settingsNavIdleText')
       const navHoverBg = color('settingsNavHoverBg')
-      if (navActiveBg) {
-        css += `\n${nav}[aria-current="true"] { background-color: ${navActiveBg} !important; }`
+      if (navActiveBg || navActiveBgOpacity < 100) {
+        const base = navActiveBg || 'var(--dsw-specific-sidebar-nav-item-active, rgba(127, 197, 255, 0.16))'
+        const background = navActiveBgOpacity >= 100
+          ? base
+          : `color-mix(in srgb, ${base} ${navActiveBgOpacity}%, transparent)`
+        css += `\n${nav}[aria-current="true"] { background-color: ${background} !important; }`
+      }
+      if (navActiveBgBlur > 0) {
+        css += `\n${nav}[aria-current="true"] { -webkit-backdrop-filter: blur(${navActiveBgBlur}px); backdrop-filter: blur(${navActiveBgBlur}px); }`
       }
       if (navActiveText) {
         css += `\n${nav}[aria-current="true"] { color: ${navActiveText} !important; }`
@@ -1514,8 +1587,21 @@ body::before {
       }
 
       const selectedOptionBg = color('selectedOptionBg')
-      if (selectedOptionBg) {
-        css += `\n[data-shortcut-modal="settings"] { --dsw-alias-appearance-selected-fill: ${selectedOptionBg} !important; }`
+      const selectedOptionBgOpacity = settings.selectedOptionBgOpacity
+      const selectedOptionBgBlur = settings.selectedOptionBgBlur
+      if (selectedOptionBg || selectedOptionBgOpacity < 100) {
+        const base = selectedOptionBg || 'var(--dsw-alias-appearance-selected-fill)'
+        css += `
+[data-shortcut-modal="settings"] {
+  --dfy-selected-option-base: ${base};
+}
+[data-shortcut-modal="settings"] * {
+  --dsw-alias-appearance-selected-fill: color-mix(in srgb, var(--dfy-selected-option-base) ${selectedOptionBgOpacity}%, transparent) !important;
+}
+`
+      }
+      if (selectedOptionBgBlur > 0) {
+        css += `\n[data-shortcut-modal="settings"] [class*="themeCube"][class*="selected"] { -webkit-backdrop-filter: blur(${selectedOptionBgBlur}px); backdrop-filter: blur(${selectedOptionBgBlur}px); }`
       }
       const selectedOptionBorder = color('selectedOptionBorder')
       if (selectedOptionBorder) {
@@ -1537,13 +1623,28 @@ body::before {
 }
 `
       }
+      if (settings.settingsCardBlur > 0) {
+        css += `\n[data-shortcut-modal="settings"] .dfy-studio-card { -webkit-backdrop-filter: blur(${settings.settingsCardBlur}px); backdrop-filter: blur(${settings.settingsCardBlur}px); }`
+      }
       const settingsCardBorder = color('settingsCardBorder')
       if (settingsCardBorder) {
         css += `\n[data-shortcut-modal="settings"] { --dsw-alias-settings-card-stroke: ${settingsCardBorder} !important; }`
       }
       const settingsInputBg = color('settingsInputBg')
-      if (settingsInputBg) {
-        css += `\n[data-shortcut-modal="settings"] { --dsw-specific-input-major: ${settingsInputBg} !important; }`
+      const settingsInputBgOpacity = settings.settingsInputBgOpacity
+      if (settingsInputBg || settingsInputBgOpacity < 100) {
+        const base = settingsInputBg || 'var(--dsw-specific-input-major)'
+        css += `
+[data-shortcut-modal="settings"] {
+  --dfy-input-major-base: ${base};
+}
+[data-shortcut-modal="settings"] * {
+  --dsw-specific-input-major: color-mix(in srgb, var(--dfy-input-major-base) ${settingsInputBgOpacity}%, transparent) !important;
+}
+`
+      }
+      if (settings.settingsInputBgBlur > 0) {
+        css += `\n[data-shortcut-modal="settings"] input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), [data-shortcut-modal="settings"] textarea, [data-shortcut-modal="settings"] select { -webkit-backdrop-filter: blur(${settings.settingsInputBgBlur}px); backdrop-filter: blur(${settings.settingsInputBgBlur}px); }`
       }
       const settingsInputBorder = color('settingsInputBorder')
       if (settingsInputBorder) {
@@ -1585,6 +1686,7 @@ body [data-changed-files] {
       const composerPlusHover = "body [data-composer-card] button[class*='add']:hover:not(:disabled), body [data-composer-card] button[class*='add']:active:not(:disabled)"
       const composerPlusBg = color('composerPlusBg')
       const composerPlusBgOpacity = settings.composerPlusBgOpacity
+      const composerPlusBgBlur = settings.composerPlusBgBlur
       if (composerPlusBg || composerPlusBgOpacity < 100) {
         const paint = (base, opacity) => (opacity >= 100
           ? base
@@ -1598,6 +1700,9 @@ body [data-changed-files] {
           css += `\n${composerPlusBase} { background-color: ${background} !important; }`
           css += `\n${composerPlusHover} { background-color: ${hoverBackground} !important; }`
         }
+      }
+      if (composerPlusBgBlur > 0) {
+        css += `\n${composerPlusBase}, ${composerPlusHover} { -webkit-backdrop-filter: blur(${composerPlusBgBlur}px); backdrop-filter: blur(${composerPlusBgBlur}px); }`
       }
       const composerPlusIcon = color('composerPlusIcon')
       const composerPlusIconOpacity = settings.composerPlusIconOpacity
@@ -2062,109 +2167,42 @@ body [data-changed-files] {
 }
 .dfy-studio-theme-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 8px;
 }
 .dfy-studio-theme-wrap {
-  --dfy-option-tone: var(--dfy-option-tone-light, #4176e6);
   position: relative;
-  box-sizing: border-box;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
   min-width: 0;
-  overflow: hidden;
-  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
-  border-radius: var(--dsw-radius-lg, 12px);
-  background-color: var(--dsw-alias-bg-module-platform, rgba(11, 28, 47, 0.52));
-  background-color: color-mix(in srgb, var(--dfy-option-tone) var(--dfy-option-tone-opacity, 20%), transparent);
-  color: var(--dsw-alias-label-primary, #eaf3ff);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: border-color 120ms ease, box-shadow 120ms ease;
-}
-body[data-ds-dark-theme] .dfy-studio-theme-wrap {
-  --dfy-option-tone: var(--dfy-option-tone-dark, var(--dfy-option-tone-light, #4176e6));
-}
-.dfy-studio-theme-wrap:hover {
-  border-color: color-mix(in srgb, var(--dfy-option-tone) 55%, transparent);
-}
-.dfy-studio-theme-wrap.is-active {
-  border-color: var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
-  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
 }
 .dfy-studio-theme {
   box-sizing: border-box;
   display: grid;
   align-content: center;
   gap: 4px;
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 12px 4px;
-  border: 0;
-  border-radius: var(--dsw-radius-lg, 12px) var(--dsw-radius-lg, 12px) 0 0;
+  min-height: 62px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: var(--dsw-radius-lg, 12px);
   background: transparent;
-  color: inherit;
+  color: var(--dsw-alias-label-primary, #eaf3ff);
   font: inherit;
   text-align: center;
   cursor: pointer;
+}
+.dfy-studio-theme:hover:not(.is-active) {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #7fc5ff) 50%, transparent);
+}
+.dfy-studio-theme.is-active {
+  border-color: var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
+  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-appearance-selected-border, var(--dsw-alias-state-business-primary, #7fc5ff));
 }
 .dfy-studio-theme.is-custom {
   padding-right: 34px;
 }
 .dfy-studio-theme:focus-visible {
   outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
-  outline-offset: -2px;
-}
-.dfy-studio-theme-options {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  padding: 0 10px 8px;
-}
-.dfy-studio-theme-tone {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--dsw-alias-label-secondary, #a5c0df);
-  font: inherit;
-  font-size: 11px;
-  line-height: 1.2;
-  cursor: pointer;
-}
-.dfy-studio-theme-tone:hover {
-  color: var(--dsw-alias-label-primary, #eaf3ff);
-}
-.dfy-studio-theme-tone:focus-visible {
-  border-radius: 4px;
-  outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
   outline-offset: 2px;
-}
-.dfy-studio-theme-tone-dot {
-  box-sizing: border-box;
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 50%;
-}
-.dfy-studio-theme-opacity {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  accent-color: var(--dsw-alias-state-business-primary, #7fc5ff);
-}
-.dfy-studio-theme-opacity-value {
-  flex: none;
-  min-width: 30px;
-  color: var(--dsw-alias-label-secondary, #a5c0df);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  text-align: end;
 }
 .dfy-studio-theme-delete {
   position: absolute;
@@ -2600,6 +2638,59 @@ body[data-ds-dark-theme] .dfy-studio-theme-wrap {
 .dfy-studio-subhead:first-of-type {
   border-top: 0;
   padding-top: 0;
+}
+.dfy-studio-batch {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--dsw-alias-bg-module-platform, #0b1c2f) 35%, transparent);
+}
+.dfy-studio-batch-targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 6px 12px;
+}
+.dfy-studio-batch-target {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dsw-alias-label-primary, #eaf3ff);
+  font-size: 12px;
+  cursor: pointer;
+}
+.dfy-studio-batch-target input {
+  margin: 0;
+  accent-color: var(--dsw-alias-state-business-primary, #7fc5ff);
+}
+.dfy-studio-batch-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.dfy-studio-batch-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dsw-alias-state-business-primary, #7fc5ff);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.dfy-studio-batch-link:hover {
+  text-decoration: underline;
+}
+.dfy-studio-batch-count {
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  font-variant-numeric: tabular-nums;
+}
+.dfy-studio-batch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .dfy-studio-segment {
   display: inline-flex;
@@ -3913,36 +4004,6 @@ body [data-changed-files] {
       return `#${channel(r)}${channel(g)}${channel(b)}`
     }
 
-    function cssColorToHex(value, fallback) {
-      if (isHexColor(value)) return value.toLowerCase()
-      if (typeof value !== 'string') return fallback
-      const match = /^rgba?\(([^)]+)\)$/i.exec(value.trim())
-      if (!match) return fallback
-      const channels = match[1].split(',').map((part) => Number.parseFloat(part.trim()))
-      if (channels.length < 3 || channels.slice(0, 3).some((part) => !Number.isFinite(part))) return fallback
-      return rgbToHex(channels[0] / 255, channels[1] / 255, channels[2] / 255)
-    }
-
-    function themePrimaryTonePair(theme) {
-      const variables = theme && theme.appearance && theme.appearance.variables
-      const primary = variables && variables['--dsw-alias-state-business-primary']
-      if (primary && typeof primary === 'object') {
-        return {
-          light: cssColorToHex(primary.light || primary.dark, '#4176e6'),
-          dark: cssColorToHex(primary.dark || primary.light, '#4176e6'),
-        }
-      }
-      const tone = cssColorToHex(primary, '#4176e6')
-      return { light: tone, dark: tone }
-    }
-
-    function themePrimaryTone(theme) {
-      const pair = themePrimaryTonePair(theme)
-      const dark = typeof document !== 'undefined' && document.body
-        && document.body.hasAttribute('data-ds-dark-theme')
-      return dark ? pair.dark : pair.light
-    }
-
     function sampleBackgroundHex(element, fallback) {
       if (!element || typeof getComputedStyle !== 'function') return fallback
       const computed = getComputedStyle(element).backgroundColor || ''
@@ -3993,7 +4054,7 @@ body [data-changed-files] {
       return rgbToHex(r + offset, g + offset, b + offset)
     }
 
-    function ColorPickerDialog({ t, label, value, palette, onCancel, onConfirm, onReset, resetLabel }) {
+    function ColorPickerDialog({ t, label, value, palette, onCancel, onConfirm }) {
       const [hsv, setHsv] = useState(() => hexToHsv(value))
       const dragRef = useRef(false)
       const color = hsvToHex(hsv.h, hsv.s, hsv.v)
@@ -4092,11 +4153,6 @@ body [data-changed-files] {
             )
           ),
           h('div', { className: 'dfy-crop-actions' },
-            onReset ? h('button', {
-              type: 'button',
-              className: 'dfy-studio-button',
-              onClick: onReset,
-            }, resetLabel || t('colors.followTheme')) : null,
             h('button', {
               type: 'button',
               className: 'dfy-studio-button',
@@ -4207,10 +4263,13 @@ body [data-changed-files] {
       const [cropTarget, setCropTarget] = useState(null)
       const [legacyThemeActive, setLegacyThemeActive] = useState(false)
       const [themeDialog, setThemeDialog] = useState(null)
-      const [themeOptionDialog, setThemeOptionDialog] = useState(null)
       const [newThemeName, setNewThemeName] = useState('')
       const [themeDialogError, setThemeDialogError] = useState('')
       const [themeDialogBusy, setThemeDialogBusy] = useState(false)
+      const [batchTargets, setBatchTargets] = useState([])
+      const [batchColor, setBatchColor] = useState('#2b75b2')
+      const [batchOpacity, setBatchOpacity] = useState(100)
+      const [batchBlur, setBatchBlur] = useState(0)
       useEffect(() => subscribe(() => bump()), [])
       useEffect(() => {
         const legacyStyle = [...document.querySelectorAll('style')].some(
@@ -4233,14 +4292,40 @@ body [data-changed-files] {
         return (left === -1 ? 99 : left) - (right === -1 ? 99 : right) || a.localeCompare(b)
       })
 
-      function openThemeOptionTone(themeKey) {
-        const target = state.themes[themeKey]
-        if (!target) return
-        setThemeOptionDialog({
-          themeKey,
-          name: target.name || themeKey,
-          value: target.optionTile.color || themePrimaryTone(target),
+      function toggleBatchTarget(key, checked) {
+        setBatchTargets((current) => {
+          if (checked) return current.includes(key) ? current : [...current, key]
+          return current.filter((item) => item !== key)
         })
+      }
+
+      function applyBatchStyle(kind) {
+        if (!batchTargets.length) return
+        const selected = new Set(batchTargets)
+        const next = { ...settings }
+        const applyColor = kind === 'color' || kind === 'all'
+        const applyOpacity = kind === 'opacity' || kind === 'all'
+        const applyBlur = kind === 'blur' || kind === 'all'
+        if (applyColor && !isHexColor(batchColor)) {
+          if (kind === 'color') return
+        } else if (applyColor) {
+          const uiColors = { ...settings.uiColors }
+          for (const target of BATCH_STYLE_TARGETS) {
+            if (selected.has(target.key)) uiColors[target.colorKey] = batchColor
+          }
+          next.uiColors = uiColors
+        }
+        if (applyOpacity) {
+          for (const target of BATCH_STYLE_TARGETS) {
+            if (selected.has(target.key)) next[target.opacityKey] = batchOpacity
+          }
+        }
+        if (applyBlur) {
+          for (const target of BATCH_STYLE_TARGETS) {
+            if (selected.has(target.key)) next[target.blurKey] = batchBlur
+          }
+        }
+        commitSettings(next)
       }
 
       async function pickAsset(key, file) {
@@ -4486,88 +4571,39 @@ body [data-changed-files] {
         h(StudioCard, { title: t('theme.select'), defaultOpen: true },
           h('p', { className: 'dfy-studio-hint dfy-studio-theme-hint' }, t('theme.hint')),
           h('div', { className: 'dfy-studio-theme-grid' },
-            themeKeys.map((key) => {
-              const themeRecord = state.themes[key]
-              const tile = themeRecord.optionTile || { color: '', opacity: 20 }
-              const tone = tile.color || themePrimaryTone(themeRecord)
-              const tonePair = tile.color ? { light: tile.color, dark: tile.color } : themePrimaryTonePair(themeRecord)
-              const active = key === state.activeThemeKey
-              const isCustom = !themeRecord.builtIn
-              return h('div', {
-                key,
+            themeKeys.map((key) => h('div', {
+              key,
+              className: 'dfy-studio-theme-wrap',
+            },
+              h('button', {
+                type: 'button',
                 className: [
-                  'dfy-studio-theme-wrap',
-                  active ? 'is-active' : '',
-                  isCustom ? 'is-custom' : '',
+                  'dfy-studio-theme',
+                  key === state.activeThemeKey ? 'is-active' : '',
+                  !state.themes[key].builtIn ? 'is-custom' : '',
                 ].filter(Boolean).join(' '),
-                style: {
-                  '--dfy-option-tone-light': tonePair.light,
-                  '--dfy-option-tone-dark': tonePair.dark,
-                  '--dfy-option-tone-opacity': `${tile.opacity}%`,
+                'aria-pressed': key === state.activeThemeKey,
+                onClick: () => {
+                  void selectTheme(key).catch((error) => {
+                    console.error('[dafeiyu-studio] failed to switch theme', error)
+                    setError(t('error.storage'))
+                  })
                 },
               },
-                h('button', {
-                  type: 'button',
-                  className: [
-                    'dfy-studio-theme',
-                    active ? 'is-active' : '',
-                    isCustom ? 'is-custom' : '',
-                  ].filter(Boolean).join(' '),
-                  'aria-pressed': active,
-                  onClick: () => {
-                    void selectTheme(key).catch((error) => {
-                      console.error('[dafeiyu-studio] failed to switch theme', error)
-                      setError(t('error.storage'))
-                    })
-                  },
+                h('span', { className: 'dfy-studio-theme-name' }, state.themes[key].name || key),
+                key === state.activeThemeKey ? h('span', { className: 'dfy-studio-theme-state' }, t('theme.active')) : null
+              ),
+              !state.themes[key].builtIn ? h('button', {
+                type: 'button',
+                className: 'dfy-studio-theme-delete',
+                title: t('theme.delete'),
+                'aria-label': `${t('theme.delete')} ${state.themes[key].name || key}`,
+                onClick: (event) => {
+                  event.stopPropagation()
+                  openDeleteThemeDialog(key)
                 },
-                  h('span', { className: 'dfy-studio-theme-name' }, themeRecord.name || key),
-                  active ? h('span', { className: 'dfy-studio-theme-state' }, t('theme.active')) : null
-                ),
-                h('div', { className: 'dfy-studio-theme-options' },
-                  h('button', {
-                    type: 'button',
-                    className: 'dfy-studio-theme-tone',
-                    title: t('theme.optionTonePicker'),
-                    'aria-label': `${t('theme.optionTonePicker')} · ${themeRecord.name || key}`,
-                    onClick: (event) => {
-                      event.stopPropagation()
-                      openThemeOptionTone(key)
-                    },
-                  },
-                    h('span', {
-                      className: 'dfy-studio-theme-tone-dot',
-                      style: { backgroundColor: 'var(--dfy-option-tone, ' + tone + ')' },
-                    }),
-                    h('span', null, t('theme.optionTone'))
-                  ),
-                  h('input', {
-                    type: 'range',
-                    className: 'dfy-studio-theme-opacity',
-                    min: 0,
-                    max: 100,
-                    step: 1,
-                    value: tile.opacity,
-                    'aria-label': `${t('theme.optionOpacity')} · ${themeRecord.name || key}`,
-                    title: t('theme.optionOpacity'),
-                    onChange: (event) => {
-                      setThemeOptionTile(key, { opacity: Number(event.target.value) })
-                    },
-                  }),
-                  h('output', { className: 'dfy-studio-theme-opacity-value' }, `${tile.opacity}%`)
-                ),
-                isCustom ? h('button', {
-                  type: 'button',
-                  className: 'dfy-studio-theme-delete',
-                  title: t('theme.delete'),
-                  'aria-label': `${t('theme.delete')} ${themeRecord.name || key}`,
-                  onClick: (event) => {
-                    event.stopPropagation()
-                    openDeleteThemeDialog(key)
-                  },
-                }, '×') : null
-              )
-            })
+              }, '×') : null
+            ))
           ),
           h('div', { className: 'dfy-studio-theme-actions' },
             h('button', {
@@ -4579,6 +4615,91 @@ body [data-changed-files] {
         ),
         h(StudioCard, { title: t('colors.title') },
           h('p', { className: 'dfy-studio-hint' }, t('colors.hint')),
+          h('h3', { className: 'dfy-studio-subhead' }, t('batch.title')),
+          h('p', { className: 'dfy-studio-hint' }, t('batch.hint')),
+          h('div', { className: 'dfy-studio-batch' },
+            h('div', { className: 'dfy-studio-batch-targets' },
+              BATCH_STYLE_TARGETS.map((target) => h('label', {
+                key: target.key,
+                className: 'dfy-studio-batch-target',
+              },
+                h('input', {
+                  type: 'checkbox',
+                  checked: batchTargets.includes(target.key),
+                  onChange: (event) => toggleBatchTarget(target.key, event.target.checked),
+                }),
+                h('span', null, t(target.label))
+              ))
+            ),
+            h('div', { className: 'dfy-studio-batch-toolbar' },
+              h('button', {
+                type: 'button',
+                className: 'dfy-studio-batch-link',
+                onClick: () => setBatchTargets(BATCH_STYLE_TARGETS.map((target) => target.key)),
+              }, t('batch.selectAll')),
+              h('button', {
+                type: 'button',
+                className: 'dfy-studio-batch-link',
+                onClick: () => setBatchTargets([]),
+              }, t('batch.clear')),
+              h('span', { className: 'dfy-studio-batch-count' },
+                t('batch.selected').replace('{count}', String(batchTargets.length)))
+            ),
+            h(FieldRow, { label: t('batch.color') },
+              h(ColorField, {
+                t,
+                label: t('batch.color'),
+                value: batchColor,
+                fallback: '#2b75b2',
+                palette: colorPalette,
+                onChange: setBatchColor,
+              })
+            ),
+            h(FieldRow, { label: t('batch.opacity') },
+              h(RangeControl, {
+                value: batchOpacity,
+                min: 0, max: 100, step: 1, unit: '%',
+                label: t('batch.opacity'),
+                editHint: t('range.editHint'),
+                onChange: setBatchOpacity,
+              })
+            ),
+            h(FieldRow, { label: t('batch.blur') },
+              h(RangeControl, {
+                value: batchBlur,
+                min: 0, max: 24, step: 1, unit: 'px',
+                label: t('batch.blur'),
+                editHint: t('range.editHint'),
+                onChange: setBatchBlur,
+              })
+            ),
+            h('div', { className: 'dfy-studio-batch-actions' },
+              h('button', {
+                type: 'button',
+                className: 'dfy-studio-button',
+                disabled: batchTargets.length === 0,
+                onClick: () => applyBatchStyle('all'),
+              }, t('batch.applyAll')),
+              h('button', {
+                type: 'button',
+                className: 'dfy-studio-button',
+                disabled: batchTargets.length === 0,
+                onClick: () => applyBatchStyle('color'),
+              }, t('batch.applyColor')),
+              h('button', {
+                type: 'button',
+                className: 'dfy-studio-button',
+                disabled: batchTargets.length === 0,
+                onClick: () => applyBatchStyle('opacity'),
+              }, t('batch.applyOpacity')),
+              h('button', {
+                type: 'button',
+                className: 'dfy-studio-button',
+                disabled: batchTargets.length === 0,
+                onClick: () => applyBatchStyle('blur'),
+              }, t('batch.applyBlur'))
+            )
+          ),
           h('h3', { className: 'dfy-studio-subhead' }, t('colors.settings')),
           uiColorField('settingsNavActiveBg', t('colors.settingsNavActiveBg')),
           uiColorField('settingsNavActiveText', t('colors.settingsNavActiveText')),
@@ -5151,24 +5272,6 @@ body [data-changed-files] {
             )
           )
         ) : null,
-        themeOptionDialog ? h(ColorPickerDialog, {
-          t,
-          label: `${t('theme.optionTonePicker')} · ${themeOptionDialog.name}`,
-          value: themeOptionDialog.value,
-          palette: colorPalette,
-          onCancel: () => setThemeOptionDialog(null),
-          onConfirm: (value) => {
-            const target = themeOptionDialog
-            setThemeOptionDialog(null)
-            if (target) setThemeOptionTile(target.themeKey, { color: value })
-          },
-          onReset: () => {
-            const target = themeOptionDialog
-            setThemeOptionDialog(null)
-            if (target) setThemeOptionTile(target.themeKey, { color: '' })
-          },
-          resetLabel: t('theme.optionToneReset'),
-        }) : null,
         h('footer', { className: 'dfy-studio-footer' },
           h('div', null, t('page.autoSave')),
           h('div', null, t('page.localOnly'))
