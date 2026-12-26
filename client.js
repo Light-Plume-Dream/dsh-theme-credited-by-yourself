@@ -161,10 +161,10 @@ window.__ModuleLoader__.load({
         'badge.position': '铭牌位置',
         'badge.positionHint': '控制整块铭牌在左侧栏里的靠左、居中或靠右位置。',
         'badge.autoLength': '自动长度',
-        'badge.autoLengthHint': '跟随文字内容自动收窄；关闭后使用下方的固定长度。',
+        'badge.autoLengthHint': '跟随文字内容自动收窄；关闭后使用下方的固定长度。拉长时文字会自动拉开字距，贴近两侧边框。',
         'badge.length': '铭牌长度',
         'badge.lengthHint': '关闭上方的「自动长度」后生效；数值是整块铭牌的宽度，超过左侧栏可用空间时会受限。',
-        'badge.hint': '在「自定义主题 → 名称样式」选择「铭牌」后生效。铭牌文字固定居中，可单独调整整块铭牌的位置和长度。',
+        'badge.hint': '在「自定义主题 → 名称样式」选择「铭牌」后生效。自动长度时文字居中；固定长度拉长后，文字会自动拉开字距贴近两侧边框。整块铭牌的位置和长度仍可单独调整。',
         'asset.none': '尚未选择',
         'asset.choose': '选择图片',
         'asset.replace': '更换图片',
@@ -280,10 +280,10 @@ window.__ModuleLoader__.load({
         'badge.position': 'Nameplate position',
         'badge.positionHint': 'Positions the whole nameplate left, center, or right inside the sidebar.',
         'badge.autoLength': 'Automatic length',
-        'badge.autoLengthHint': 'Follows the text length automatically; turn off to use the fixed length below.',
+        'badge.autoLengthHint': 'Follows the text length automatically; turn off to use the fixed length below. When lengthened, the characters spread out to meet both side frames.',
         'badge.length': 'Nameplate length',
         'badge.lengthHint': 'Active after turning off “Automatic length” above; this is the full nameplate width, limited by the sidebar’s available space.',
-        'badge.hint': 'Applies when Name style is set to “Badge” under Custom themes. Its text stays centered; the whole plate position and length are adjustable.',
+        'badge.hint': 'Applies when Name style is set to “Badge” under Custom themes. Text is centered in automatic mode; when the fixed length is stretched, the characters spread out to meet both side frames. The whole plate position and length are adjustable.',
         'asset.none': 'No image selected',
         'asset.choose': 'Choose image',
         'asset.replace': 'Replace image',
@@ -873,8 +873,7 @@ window.__ModuleLoader__.load({
       const light = mixHexColor(base, '#fff6d9', 0.7)
       const mid = mixHexColor(base, '#fff3cf', 0.32)
       const dark = mixHexColor(base, '#3b2508', 0.52)
-      const outline = mixHexColor(base, '#2a1908', 0.8)
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36"><defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".42" stop-color="${mid}"/><stop offset=".72" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="${light}"/><stop offset="1" stop-color="${base}"/></linearGradient></defs><path d="M32 0 C18 0 0 7 0 18 C0 29 18 36 32 36" fill="none" stroke="${dark}" stroke-width="1.5" stroke-linecap="round"/><path d="M32 0 C18 0 0 7 0 18 C0 29 18 36 32 36" fill="none" stroke="url(#w)" stroke-width=".95" stroke-linecap="round"/><path d="M32 5 C21 5 9 9 9 18 C9 27 21 31 32 31" fill="none" stroke="${dark}" stroke-width="1" stroke-linecap="round" opacity=".85"/><path d="M32 5 C21 5 9 9 9 18 C9 27 21 31 32 31" fill="none" stroke="url(#w)" stroke-width=".65" stroke-linecap="round"/><path d="M32 2.2 C18.5 2.2 4 8.4 4 18 C4 27.6 18.5 33.8 32 33.8" fill="none" stroke="url(#l)" stroke-width=".42" opacity=".86"/><path d="M28 9 C24 10.5 20.7 13.2 18.5 16.6 C16.5 19.7 16.3 22.7 18 25.1 C20 27.7 23.2 28.4 25.6 26.6" fill="none" stroke="url(#l)" stroke-width=".68" stroke-linecap="round"/><circle cx="16.3" cy="18.4" r=".72" fill="#f6e2b0" stroke="${outline}" stroke-width=".3"/></svg>`
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 36"><defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".42" stop-color="${mid}"/><stop offset=".72" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="${light}"/><stop offset="1" stop-color="${base}"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".5" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><path d="M10 0 C4.5 0 0 7 0 18 C0 29 4.5 36 10 36" fill="none" stroke="${dark}" stroke-width="1.35" stroke-linecap="round"/><path d="M10 0 C4.5 0 0 7 0 18 C0 29 4.5 36 10 36" fill="none" stroke="url(#w)" stroke-width=".92" stroke-linecap="round"/><path d="M18 0 C12.5 0 8 7 8 18 C8 29 12.5 36 18 36" fill="none" stroke="${dark}" stroke-width=".95" stroke-linecap="round" opacity=".85"/><path d="M18 0 C12.5 0 8 7 8 18 C8 29 12.5 36 18 36" fill="none" stroke="url(#w)" stroke-width=".62" stroke-linecap="round"/><path d="M10 0 H18 M10 36 H18" fill="none" stroke="${dark}" stroke-width="1.35"/><path d="M10 0 H18 M10 36 H18" fill="none" stroke="url(#w)" stroke-width=".92"/><path d="M14 0 C9 2 5 5 4 10 C3.4 13.2 3.2 15.3 3.4 17.9" fill="none" stroke="${dark}" stroke-width="1.35" stroke-linecap="round"/><path d="M14 0 C9 2 5 5 4 10 C3.4 13.2 3.2 15.3 3.4 17.9" fill="none" stroke="url(#w)" stroke-width=".95" stroke-linecap="round"/><path d="M3.4 18.1 C3.2 20.7 3.4 22.8 4 26 C5 31 9 34 14 36" fill="none" stroke="${dark}" stroke-width="1.35" stroke-linecap="round"/><path d="M3.4 18.1 C3.2 20.7 3.4 22.8 4 26 C5 31 9 34 14 36" fill="none" stroke="url(#w)" stroke-width=".95" stroke-linecap="round"/><path d="M3.9 12.5 C2.7 11.4 1.8 10.1 1.4 8.7" fill="none" stroke="url(#l)" stroke-width=".55" stroke-linecap="round"/><circle cx="1.25" cy="8.35" r="1" fill="url(#g)" stroke="${dark}" stroke-width=".45"/><path d="M8.4 3.5 C9.6 3.3 10.4 4.2 10.2 5.4 C9.5 5.9 8.5 5.4 8.4 3.5 Z" fill="none" stroke="${dark}" stroke-width=".65"/><path d="M8.4 3.5 C9.6 3.3 10.4 4.2 10.2 5.4 C9.5 5.9 8.5 5.4 8.4 3.5 Z" fill="none" stroke="url(#l)" stroke-width=".4"/><path d="M4 10 C7.2 13.4 7.2 22.6 4 26 C.8 22.6 .8 13.4 4 10 Z" fill="none" stroke="${dark}" stroke-width=".8"/><path d="M4 10 C7.2 13.4 7.2 22.6 4 26 C.8 22.6 .8 13.4 4 10 Z" fill="none" stroke="url(#w)" stroke-width=".55"/><g fill="none" stroke="url(#l)" stroke-width=".36" stroke-linecap="round"><path d="M4 11.5 C5.05 14.5 5.05 21.5 4 24.5"/><path d="M4 13.4 C2.75 14.4 2.15 15.9 1.95 17.6"/><path d="M4 16.4 C2.55 17.3 1.9 18.7 1.75 20.3"/><path d="M4 13.4 C5.25 14.4 5.85 15.9 6.05 17.6"/><path d="M4 16.4 C5.45 17.3 6.1 18.7 6.25 20.3"/><path d="M4 21.4 C2.8 20.6 2.2 19.3 2.05 17.9"/><path d="M4 21.4 C5.2 20.6 5.8 19.3 5.95 17.9"/></g><path d="M7.3 29.8 C8.5 29.2 9.3 30.2 8.9 31.1 C8.4 32 7.2 31.8 6.9 31" fill="none" stroke="url(#l)" stroke-width=".55" stroke-linecap="round"/></svg>`
       return `data:image/svg+xml;base64,${btoa(svg)}`
     }
 
@@ -1149,7 +1148,7 @@ window.__ModuleLoader__.load({
   max-width: 100% !important;
   min-width: 0 !important;
   height: 36px !important;
-  padding: 0 32px !important;
+  padding: 0 20px !important;
   box-sizing: border-box !important;
   overflow: visible !important;
   border: 0 !important;
@@ -1158,8 +1157,8 @@ window.__ModuleLoader__.load({
   background-image:
     linear-gradient(var(--dfy-badge-border-color, #deba75), var(--dfy-badge-border-color, #deba75)),
     linear-gradient(var(--dfy-badge-border-color, #deba75), var(--dfy-badge-border-color, #deba75)) !important;
-  background-size: calc(100% - 60px) 1px, calc(100% - 60px) 1px !important;
-  background-position: 30px 0, 30px 100% !important;
+  background-size: calc(100% - 36px) 1px, calc(100% - 36px) 1px !important;
+  background-position: 18px 0, 18px 100% !important;
   background-repeat: no-repeat !important;
   color: var(--dfy-badge-text, var(--dsw-alias-label-primary-inverted)) !important;
   isolation: isolate;
@@ -1196,7 +1195,7 @@ window.__ModuleLoader__.load({
   content: "";
   position: absolute;
   top: 0;
-  width: 32px;
+  width: 18px;
   height: 36px;
   pointer-events: none;
   z-index: 0;
@@ -1686,6 +1685,20 @@ body [data-composer-card] {
   --dfy-badge-crescent: url(${cssString(badgeCrescentDataUri(badge.borderColor))});
 }
 `
+      if (!badge.autoLength) {
+        css += `
+body [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) {
+  padding: 0 12px !important;
+}
+body [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge]) > .dsh-custom-themes-brand-name[data-badge] {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  text-align: justify !important;
+  text-align-last: justify !important;
+  text-justify: inter-character !important;
+}
+`
+      }
       const backgroundUrl = state.assets.rightPanelBackground && state.assets.rightPanelBackground.url
       if (backgroundUrl) {
         css += `
