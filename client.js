@@ -60,14 +60,17 @@ window.__ModuleLoader__.load({
         'logo.title': '品牌 Logo',
         'logo.size': 'Logo 大小',
         'logo.hint': '调整左上角 Q 版大肥鱼 Logo 的显示大小；调大时品牌栏会自动撑开。Logo 图片仍在「自定义主题」里更换。',
-        'brand.title': '品牌文字',
-        'brand.align': '名称对齐',
-        'brand.alignHint': '默认居中；文字样式和铭牌都会按这个位置显示。铭牌会按文字内容自动调整宽度。',
+        'brand.title': '铭牌文字',
+        'brand.align': '文字对齐',
+        'brand.alignHint': '仅当「名称样式」选择「文字」时生效；铭牌样式中的文字固定居中，位置和长度在下方「铭牌样式」里调整。',
         'brand.center': '居中',
         'brand.left': '左对齐',
         'brand.right': '右对齐',
+        'position.center': '居中',
+        'position.left': '靠左',
+        'position.right': '靠右',
         'brand.font': '花字字体',
-        'brand.fontHint': '上传 .ttf / .otf / .woff / .woff2 艺术字体后，左上角「大肥鱼」三个字会使用该字体；留空使用原字体。',
+        'brand.fontHint': '上传 .ttf / .otf / .woff / .woff2 艺术字体后，铭牌文字会使用该字体；留空使用原字体。',
         'brand.fontNone': '尚未选择字体',
         'brand.fontChoose': '选择字体',
         'brand.fontReplace': '更换字体',
@@ -90,7 +93,7 @@ window.__ModuleLoader__.load({
         'look.motionHint': '关闭时只保留静态图案，性能负担更低。',
         'border.title': '边框颜色',
         'border.color': '边框颜色',
-        'border.hint': '只调整边框和分隔线颜色；品牌文字、图标、鱼群和铁碗仍保留大肥鱼工坊的默认金色装饰。',
+        'border.hint': '只调整边框和分隔线颜色；铭牌文字、图标、鱼群和铁碗仍保留大肥鱼工坊的默认金色装饰。',
         'corner.title': '侧栏右上角角饰',
         'corner.color': '角饰颜色',
         'corner.colorHint': '只改变左侧栏右上角的金属角饰，和「边框颜色」互不影响。',
@@ -131,7 +134,7 @@ window.__ModuleLoader__.load({
         'sendButton.imageHint': '对话发送后，输入框右下角恢复为默认状态时显示；上传 GIF / WebP 可保留动画。留空时显示原来的空铁碗。',
         'mainRightBar.title': '右侧大侧栏',
         'mainRightBar.background': '右侧大侧栏背景图',
-        'mainRightBar.backgroundHint': '作用于右上角「展开侧栏」后出现的大块侧栏，比如「开始」「工作区文件」所在的面板。',
+        'mainRightBar.backgroundHint': '作用于右上角「展开侧栏」后出现的大块侧栏；留空时保持与主界面背景的无缝衔接。',
         'mainRightBar.buttons': '三个按钮不透明度',
         'mainRightBar.buttonsHint': '调整「工作区文件」「新建终端」「更多工具」三个按钮的底色；文字和图标保持不透明。',
         'settingsPanel.title': '设置面板',
@@ -139,6 +142,8 @@ window.__ModuleLoader__.load({
         'settingsPanel.backgroundHint': '作用于打开「设置」后的整个面板；留空时保持原来的纯色面板。',
         'settingsPanel.blur': '设置面板背景模糊',
         'settingsPanel.blurHint': '拖动调整设置面板背景图的模糊强度；0 表示关闭。',
+        'settingsPanel.cardOpacity': '内容块背景不透明度',
+        'settingsPanel.cardOpacityHint': '调整设置面板里每一块内容卡片的底色不透明度；文字保持不透明，0 表示完全透明。',
         'changedFiles.title': '已编辑文件卡片',
         'changedFiles.opacity': '卡片背景不透明度',
         'changedFiles.opacityHint': '调整主对话里「已编辑 N 个文件」卡片的底色；文字保持不透明。',
@@ -146,14 +151,20 @@ window.__ModuleLoader__.load({
         'changedFiles.blurHint': '拖动调整卡片背景模糊强度；0 表示关闭。',
         'badge.title': '铭牌样式',
         'badge.enable': '启用自定义铭牌颜色',
-        'badge.enableHint': '只控制下面的铭牌内部颜色和文字色；边框、金属角饰和字体仍按各自设置生效。',
+        'badge.enableHint': '只控制下面的铭牌内部颜色和文字色；边框、金属箭头和字体仍按各自设置生效。',
         'badge.background': '铭牌内部颜色',
         'badge.opacity': '铭牌内部不透明度',
-        'badge.opacityHint': '只调整铭牌内部底色；边框、金属角饰和文字保持不透明。',
+        'badge.opacityHint': '只调整铭牌内部底色；边框、金属箭头和文字保持不透明。',
         'badge.text': '铭牌文字色',
         'badge.border': '铭牌边框颜色',
-        'badge.borderHint': '边框和金属角饰使用这个颜色，与「边框颜色」「侧栏角饰」各自独立。',
-        'badge.hint': '在「自定义主题 → 名称样式」选择「铭牌」后生效。铭牌会按文字内容和对齐方式自动调整宽度。',
+        'badge.borderHint': '上下边框和两侧金属箭头使用这个颜色，与「边框颜色」「侧栏角饰」各自独立。',
+        'badge.position': '铭牌位置',
+        'badge.positionHint': '控制整块铭牌在左侧栏里的靠左、居中或靠右位置。',
+        'badge.autoLength': '自动长度',
+        'badge.autoLengthHint': '跟随文字内容自动收窄；关闭后使用下方的固定长度。',
+        'badge.length': '铭牌长度',
+        'badge.lengthHint': '关闭上方的「自动长度」后生效；数值是整块铭牌的宽度，超过左侧栏可用空间时会受限。',
+        'badge.hint': '在「自定义主题 → 名称样式」选择「铭牌」后生效。铭牌文字固定居中，可单独调整整块铭牌的位置和长度。',
         'asset.none': '尚未选择',
         'asset.choose': '选择图片',
         'asset.replace': '更换图片',
@@ -168,14 +179,17 @@ window.__ModuleLoader__.load({
         'logo.title': 'Brand logo',
         'logo.size': 'Logo size',
         'logo.hint': 'Adjusts the top-left chibi Big Fish logo; the brand row grows with larger sizes. The logo image itself stays under Custom themes.',
-        'brand.title': 'Brand text',
-        'brand.align': 'Name alignment',
-        'brand.alignHint': 'Centered by default. Applies to both the text and nameplate styles; the nameplate sizes itself to its text.',
+        'brand.title': 'Nameplate text',
+        'brand.align': 'Text alignment',
+        'brand.alignHint': 'Only when Name style is set to “Text”. Nameplate text is always centered; use the position and length controls under Nameplate style.',
         'brand.center': 'Center',
         'brand.left': 'Left',
         'brand.right': 'Right',
+        'position.center': 'Center',
+        'position.left': 'Left',
+        'position.right': 'Right',
         'brand.font': 'Decorative font',
-        'brand.fontHint': 'Upload a .ttf / .otf / .woff / .woff2 art font for the “Big Fish” brand text. Leave empty for the default font.',
+        'brand.fontHint': 'Upload a .ttf / .otf / .woff / .woff2 art font for the nameplate text. Leave empty for the default font.',
         'brand.fontNone': 'No font selected',
         'brand.fontChoose': 'Choose font',
         'brand.fontReplace': 'Replace font',
@@ -198,7 +212,7 @@ window.__ModuleLoader__.load({
         'look.motionHint': 'When off, the patterns stay static for a lighter load.',
         'border.title': 'Border color',
         'border.color': 'Border color',
-        'border.hint': 'Changes only the border and divider color. The brand text, icons, fish, and bowl keep the Big Fish workshop’s default gold decoration.',
+        'border.hint': 'Changes only the border and divider color. Nameplate text, icons, fish, and bowl keep the Big Fish workshop’s default gold decoration.',
         'corner.title': 'Sidebar corner ornament',
         'corner.color': 'Ornament color',
         'corner.colorHint': 'Changes only the top-right ornament of the left sidebar; independent of the border color.',
@@ -239,7 +253,7 @@ window.__ModuleLoader__.load({
         'sendButton.imageHint': 'Shown when the composer returns to its default state after sending. GIF / WebP keeps animating. Leave empty for the original empty iron bowl.',
         'mainRightBar.title': 'Large right sidebar',
         'mainRightBar.background': 'Large right sidebar image',
-        'mainRightBar.backgroundHint': 'Applies to the large sidebar opened by the top-right expand control, where the Start and Workspace files tabs live.',
+        'mainRightBar.backgroundHint': 'Applies to the large sidebar opened by the top-right expand control; leave empty to keep it seamlessly connected to the main backdrop.',
         'mainRightBar.buttons': 'Three-button opacity',
         'mainRightBar.buttonsHint': 'Adjusts the background of the Workspace files, New terminal, and More tools buttons; text and icons stay opaque.',
         'settingsPanel.title': 'Settings panel',
@@ -247,6 +261,8 @@ window.__ModuleLoader__.load({
         'settingsPanel.backgroundHint': 'Applies to the whole panel opened by Settings; leave empty for the original solid panel.',
         'settingsPanel.blur': 'Settings panel background blur',
         'settingsPanel.blurHint': 'Adjust the blur of the selected settings-panel image; 0 turns it off.',
+        'settingsPanel.cardOpacity': 'Content card background opacity',
+        'settingsPanel.cardOpacityHint': 'Adjusts the background opacity of every content card in Settings; text stays opaque, 0 makes cards fully transparent.',
         'changedFiles.title': 'Changed-files card',
         'changedFiles.opacity': 'Card background opacity',
         'changedFiles.opacityHint': 'Changes the background of the “Edited N files” card in the conversation; text stays opaque.',
@@ -254,14 +270,20 @@ window.__ModuleLoader__.load({
         'changedFiles.blurHint': 'Adjust the card’s background blur; 0 turns it off.',
         'badge.title': 'Nameplate style',
         'badge.enable': 'Use custom nameplate colors',
-        'badge.enableHint': 'Controls only the nameplate fill and text colors below; border, metal ornament, and font still apply independently.',
+        'badge.enableHint': 'Controls only the nameplate fill and text colors below; border, metal arrows, and font still apply independently.',
         'badge.background': 'Nameplate fill',
         'badge.opacity': 'Nameplate fill opacity',
-        'badge.opacityHint': 'Only the fill opacity changes; the border, metal ornament, and text stay opaque.',
+        'badge.opacityHint': 'Only the fill opacity changes; the border, metal arrows, and text stay opaque.',
         'badge.text': 'Nameplate text color',
         'badge.border': 'Nameplate border color',
-        'badge.borderHint': 'Colors the border and metal corner ornament; independent of the border color and sidebar ornament settings.',
-        'badge.hint': 'Applies when Name style is set to “Badge” under Custom themes. The nameplate now sizes itself to its text and alignment.',
+        'badge.borderHint': 'Colors the top/bottom frame and the metal arrow ends; independent of the border color and sidebar ornament settings.',
+        'badge.position': 'Nameplate position',
+        'badge.positionHint': 'Positions the whole nameplate left, center, or right inside the sidebar.',
+        'badge.autoLength': 'Automatic length',
+        'badge.autoLengthHint': 'Follows the text length automatically; turn off to use the fixed length below.',
+        'badge.length': 'Nameplate length',
+        'badge.lengthHint': 'Active after turning off “Automatic length” above; this is the full nameplate width, limited by the sidebar’s available space.',
+        'badge.hint': 'Applies when Name style is set to “Badge” under Custom themes. Its text stays centered; the whole plate position and length are adjustable.',
         'asset.none': 'No image selected',
         'asset.choose': 'Choose image',
         'asset.replace': 'Replace image',
@@ -288,6 +310,7 @@ window.__ModuleLoader__.load({
       composerGlassBlur: 0,
       rightSidebarButtonOpacity: 100,
       settingsBackgroundBlur: 0,
+      settingsCardOpacity: 100,
       changedFilesOpacity: 100,
       changedFilesBlur: 0,
       userBubbleOpacity: 100,
@@ -303,6 +326,9 @@ window.__ModuleLoader__.load({
         text: '#071322',
         backgroundOpacity: 100,
         borderColor: '#deba75',
+        position: 'center',
+        autoLength: true,
+        length: 160,
       },
     }
 
@@ -342,6 +368,7 @@ window.__ModuleLoader__.load({
           0, 24, 0),
         rightSidebarButtonOpacity: clampNumber(input.rightSidebarButtonOpacity, 0, 100, 100),
         settingsBackgroundBlur: clampNumber(input.settingsBackgroundBlur, 0, 24, 0),
+        settingsCardOpacity: clampNumber(input.settingsCardOpacity, 0, 100, 100),
         changedFilesOpacity: clampNumber(input.changedFilesOpacity, 0, 100, 100),
         changedFilesBlur: clampNumber(input.changedFilesBlur, 0, 24, 0),
         userBubbleOpacity: clampNumber(input.userBubbleOpacity, 0, 100, 100),
@@ -359,6 +386,9 @@ window.__ModuleLoader__.load({
           text: isHexColor(badge.text) ? badge.text : DEFAULT_SETTINGS.badge.text,
           backgroundOpacity: clampNumber(badge.backgroundOpacity, 0, 100, 100),
           borderColor: isHexColor(badge.borderColor) ? badge.borderColor : DEFAULT_SETTINGS.badge.borderColor,
+          position: ['center', 'left', 'right'].includes(badge.position) ? badge.position : 'center',
+          autoLength: badge.autoLength !== false,
+          length: clampNumber(badge.length, 120, 320, 160),
         },
       }
     }
@@ -823,6 +853,34 @@ window.__ModuleLoader__.load({
       refreshThemeCssResolution()
     }
 
+    function mixHexColor(from, to, amount) {
+      const a = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(from)
+      const b = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(to)
+      if (!a || !b) return from
+      const t = Math.max(0, Math.min(1, amount))
+      const channel = (index) => {
+        const fromValue = parseInt(a[index], 16)
+        const toValue = parseInt(b[index], 16)
+        return Math.round(fromValue + (toValue - fromValue) * t)
+          .toString(16)
+          .padStart(2, '0')
+      }
+      return `#${channel(1)}${channel(2)}${channel(3)}`
+    }
+
+    function badgeArrowDataUri(color) {
+      const base = isHexColor(color) ? color : '#deba75'
+      const light = mixHexColor(base, '#fff3d0', 0.58)
+      const midLight = mixHexColor(base, '#fff3d0', 0.28)
+      const dark = mixHexColor(base, '#4a320d', 0.55)
+      const deep = mixHexColor(base, '#211506', 0.74)
+      const outline = mixHexColor(base, '#2a1908', 0.78)
+      const shadow = mixHexColor(base, '#000000', 0.8)
+      const highlight = mixHexColor(base, '#ffffff', 0.7)
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 36"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".28" stop-color="${midLight}"/><stop offset=".58" stop-color="${base}"/><stop offset=".82" stop-color="${dark}"/><stop offset="1" stop-color="${deep}"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7d8"/><stop offset=".45" stop-color="#f3d48d"/><stop offset="1" stop-color="#c18d3f"/></linearGradient></defs><path d="M29 3 L5 18 L29 33 L29 26 L13 18 L29 10 Z" fill="${shadow}" opacity=".55"/><path d="M29 0 L0 18 L29 36 L29 29 L10 18 L29 7 Z" fill="url(#m)" stroke="${outline}" stroke-width="1"/><path d="M25 5.5 L8 18 L25 30.5" fill="none" stroke="${highlight}" stroke-width="1.1" opacity=".8"/><path d="M26 12 L16 18 L26 24" fill="none" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(13 18)" fill="url(#g)" stroke="#a6752c" stroke-width=".45" stroke-linejoin="round"><path d="M0 -4.5 C2.2 -3 2.2 3 0 4.5 C-2.2 3 -2.2 -3 0 -4.5Z"/><path d="M-4.5 0 C-3 -2.2 3 -2.2 4.5 0 C3 2.2 -3 2.2 -4.5 0Z"/><circle r="1.2" fill="#fff5d4" stroke="#a6752c" stroke-width=".4"/></g><path d="M23 8 C25 8 26 10 25.5 12" fill="none" stroke="#fae3a5" stroke-width="1" stroke-linecap="round"/><path d="M23 28 C25 28 26 26 25.5 24" fill="none" stroke="#fae3a5" stroke-width="1" stroke-linecap="round"/></svg>`
+      return `data:image/svg+xml;base64,${btoa(svg)}`
+    }
+
     function borderOverrideCss() {
       const color = state.settings.borderColor
       if (!isHexColor(color) || color.toLowerCase() === '#deba75') return ''
@@ -1061,6 +1119,9 @@ window.__ModuleLoader__.load({
   height: auto !important;
   justify-content: var(--dfy-brand-align, center) !important;
 }
+[class*="brandName"]:has(.dsh-custom-themes-brand-name[data-badge]) {
+  justify-content: var(--dfy-badge-align, center) !important;
+}
 .dsh-custom-themes-brand-name {
   font-family: var(--dfy-brand-font, inherit) !important;
 }
@@ -1087,17 +1148,19 @@ window.__ModuleLoader__.load({
   align-items: center !important;
   justify-content: center !important;
   flex: 0 1 auto !important;
-  width: auto !important;
+  width: var(--dfy-badge-width, auto) !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  height: 34px !important;
-  padding: 0 22px !important;
+  height: 36px !important;
+  padding: 0 32px !important;
   box-sizing: border-box !important;
   overflow: visible !important;
-  border: 1px solid var(--dfy-badge-border-color, #deba75) !important;
-  border-radius: 9px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--dfy-badge-border-color, #deba75) !important;
+  border-bottom: 1px solid var(--dfy-badge-border-color, #deba75) !important;
+  border-radius: 0 !important;
   background-color: color-mix(in srgb, var(--dfy-badge-color, var(--dsw-alias-label-primary)) var(--dfy-badge-opacity, 100%), transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dfy-badge-border-color, #deba75) 35%, transparent), 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
   color: var(--dfy-badge-text, var(--dsw-alias-label-primary-inverted)) !important;
   isolation: isolate;
 }
@@ -1127,26 +1190,28 @@ window.__ModuleLoader__.load({
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
-/* Reuse the sidebar ornament as a pair of small metal corner flourishes. */
+/* Metal arrow ends; the top/bottom frame lines remain on the plate itself. */
 [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::before,
 [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::after {
   content: "";
   position: absolute;
-  top: -8px;
-  width: 34px;
-  height: 34px;
+  top: -1px;
+  width: 30px;
+  height: 36px;
   pointer-events: none;
   z-index: 0;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--dfy-badge-border-color, #deba75) 45%, white) 0%, var(--dfy-badge-border-color, #deba75) 48%, color-mix(in srgb, var(--dfy-badge-border-color, #deba75) 55%, black) 100%);
-  -webkit-mask: var(--dfy-badge-ornament, var(--dfy-corner)) center / contain no-repeat;
-  mask: var(--dfy-badge-ornament, var(--dfy-corner)) center / contain no-repeat;
+  background-image: var(--dfy-badge-arrow, none) !important;
+  background-position: center !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  transform-origin: center;
 }
 [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::before {
-  left: -8px;
-  transform: scaleX(-1);
+  left: 0;
 }
 [class*="brandName"] > :has(> .dsh-custom-themes-brand-name[data-badge])::after {
-  right: -8px;
+  right: 0;
+  transform: scaleX(-1);
 }
 `
 
@@ -1264,6 +1329,9 @@ window.__ModuleLoader__.load({
   gap: 12px;
   min-height: 28px;
 }
+.dfy-studio-range.is-disabled {
+  opacity: 0.45;
+}
 .dfy-studio-range input[type="range"] {
   flex: 1;
   min-width: 0;
@@ -1295,6 +1363,12 @@ window.__ModuleLoader__.load({
 .dfy-studio-value:hover {
   color: var(--dsw-alias-label-primary, #eaf3ff);
   background: var(--dsw-alias-interactive-bg-hover, rgba(127, 197, 255, 0.10));
+}
+.dfy-studio-value:disabled,
+.dfy-studio-value:disabled:hover {
+  color: var(--dsw-alias-label-secondary, #a5c0df);
+  background: transparent;
+  cursor: default;
 }
 .dfy-studio-value:focus-visible {
   outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
@@ -1513,6 +1587,8 @@ window.__ModuleLoader__.load({
       css += `\n:root { --dfy-status-icon-height: ${settings.thinking.iconHeight}px; --dfy-user-bubble-opacity: ${settings.userBubbleOpacity}%; --dfy-brand-logo-size: ${settings.brandLogoSize}px; --dfy-corner-color: ${cssColor(settings.cornerColor, '#deba75')}; }`
       const brandAlign = { center: 'center', left: 'flex-start', right: 'flex-end' }[settings.brandAlign] || 'center'
       css += `\n[class*="brandName"]:has(.dsh-custom-themes-brand-name) { --dfy-brand-align: ${brandAlign}; }`
+      const badgeAlign = { center: 'center', left: 'flex-start', right: 'flex-end' }[settings.badge.position] || 'center'
+      css += `\n[class*="brandName"]:has(.dsh-custom-themes-brand-name[data-badge]) { --dfy-badge-align: ${badgeAlign}; }`
       const brandFont = state.assets.brandFont
       if (brandFont && brandFont.url) {
         const format = fontFormatForAsset(brandFont)
@@ -1606,6 +1682,8 @@ body [data-composer-card] {
   --dfy-badge-text: ${badgeText};
   --dfy-badge-opacity: ${badge.backgroundOpacity}%;
   --dfy-badge-border-color: ${cssColor(badge.borderColor, '#deba75')};
+  --dfy-badge-width: ${badge.autoLength ? 'auto' : `${badge.length}px`};
+  --dfy-badge-arrow: url(${cssString(badgeArrowDataUri(badge.borderColor))});
 }
 `
       const backgroundUrl = state.assets.rightPanelBackground && state.assets.rightPanelBackground.url
@@ -1640,11 +1718,13 @@ body [data-sidebar-right-panel][data-sidebar-right-open] {
   background-position: center !important;
   background-repeat: no-repeat !important;
 }
+`
+      }
+      css += `
 body [data-sidebar-right-panel][data-sidebar-right-open] [class*="tabHost"]:not([class*="float"]) {
   background: transparent !important;
 }
 `
-      }
       if (settings.rightSidebarButtonOpacity < 100) {
         const opacity = settings.rightSidebarButtonOpacity
         css += `
@@ -1704,6 +1784,17 @@ body [data-shortcut-modal="settings"]::before {
   background-position: center;
   background-repeat: no-repeat;
   filter: blur(${settings.settingsBackgroundBlur}px);
+}
+`
+      }
+      if (settings.settingsCardOpacity < 100) {
+        const opacity = settings.settingsCardOpacity
+        css += `
+[data-shortcut-modal="settings"] {
+  --dfy-settings-card-base: var(--dsw-alias-settings-card-fill);
+}
+[data-shortcut-modal="settings"] * {
+  --dsw-alias-settings-card-fill: color-mix(in srgb, var(--dfy-settings-card-base) ${opacity}%, transparent);
 }
 `
       }
@@ -2042,7 +2133,7 @@ body [data-changed-files] {
       )
     }
 
-    function RangeControl({ value, min, max, step, unit, label, editHint, onChange }) {
+    function RangeControl({ value, min, max, step, unit, label, editHint, disabled = false, onChange }) {
       const [editing, setEditing] = useState(false)
       const [draft, setDraft] = useState('')
       const inputRef = useRef(null)
@@ -2055,6 +2146,7 @@ body [data-changed-files] {
       }, [editing])
 
       function startEditing() {
+        if (disabled) return
         finishingRef.current = false
         setDraft(String(value))
         setEditing(true)
@@ -2077,13 +2169,14 @@ body [data-changed-files] {
         setEditing(false)
       }
 
-      return h('div', { className: 'dfy-studio-range' },
+      return h('div', { className: disabled ? 'dfy-studio-range is-disabled' : 'dfy-studio-range' },
         h('input', {
           type: 'range',
           min,
           max,
           step,
           value,
+          disabled,
           'aria-label': label,
           onChange: (event) => onChange(Number(event.target.value)),
         }),
@@ -2116,7 +2209,8 @@ body [data-changed-files] {
               type: 'button',
               className: 'dfy-studio-value',
               title: editHint,
-              onDoubleClick: startEditing,
+              disabled,
+              onDoubleClick: disabled ? undefined : startEditing,
             }, `${value}${unit}`)
       )
     }
@@ -2524,6 +2618,15 @@ body [data-changed-files] {
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('settingsBackgroundBlur', value),
             })
+          ),
+          h(FieldRow, { label: t('settingsPanel.cardOpacity'), hint: t('settingsPanel.cardOpacityHint') },
+            h(RangeControl, {
+              value: settings.settingsCardOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('settingsPanel.cardOpacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('settingsCardOpacity', value),
+            })
           )
         ),
         h(StudioCard, { title: t('changedFiles.title') },
@@ -2557,6 +2660,38 @@ body [data-changed-files] {
                 onChange: (event) => setBadgeValue('enabled', event.target.checked),
               })
             )
+          ),
+          h(FieldRow, { label: t('badge.position'), hint: t('badge.positionHint') },
+            h(SegmentedControl, {
+              value: settings.badge.position,
+              label: t('badge.position'),
+              options: [
+                { value: 'left', label: t('position.left') },
+                { value: 'center', label: t('position.center') },
+                { value: 'right', label: t('position.right') },
+              ],
+              onChange: (value) => setBadgeValue('position', value),
+            })
+          ),
+          h(FieldRow, { label: t('badge.autoLength'), hint: t('badge.autoLengthHint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.badge.autoLength,
+                'aria-label': t('badge.autoLength'),
+                onChange: (event) => setBadgeValue('autoLength', event.target.checked),
+              })
+            )
+          ),
+          h(FieldRow, { label: t('badge.length'), hint: t('badge.lengthHint') },
+            h(RangeControl, {
+              value: settings.badge.length,
+              min: 120, max: 320, step: 1, unit: 'px',
+              label: t('badge.length'),
+              editHint: t('range.editHint'),
+              disabled: settings.badge.autoLength,
+              onChange: (value) => setBadgeValue('length', value),
+            })
           ),
           h(FieldRow, { label: t('badge.background') },
             h('div', { className: 'dfy-studio-color' },
