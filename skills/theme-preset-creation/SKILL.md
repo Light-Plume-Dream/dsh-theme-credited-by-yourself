@@ -1,0 +1,95 @@
+---
+name: theme-preset-creation
+description: Create a complete DSH Web UI theme preset from a user's idea by using the Big Fish Deep Sea Workshop theme as a reusable mother template, researching the theme, sourcing and processing images, writing icons, and producing a theme package that the plugin can load.
+whenToUse: Use when the user wants to create a new theme preset, wants a theme based on a character/IP, or invokes /theme-preset-creation. Also use when the user asks to turn reference images or a visual direction into a new theme preset.
+user-invocable: true
+---
+
+# Theme preset creation
+
+Create a **new complete theme preset**, not a blank preset and not just a color swap. The
+base is the installed **大肥鱼·深海工坊** theme: its CSS, layout, component colors, panel
+settings, icons, fonts, and background configuration are all part of the mother template.
+Only replace or adjust what the user's theme needs.
+
+If invoked with an initial idea, use it. If important information is missing, ask a few
+concise questions (name, character/IP, palette, motifs, whether the user has reference
+images, and whether to use the current Big Fish look as the base). Do not ask questions
+that web research or the template can answer.
+
+## Source layout
+
+- Plugin repository: `/home/honor/dsh-project/dsh-theme-credited-by-youself`
+- Template package: `theme/ai-presets/_template/theme.json` and its `assets/` folder
+- Final package: `theme/ai-presets/<id>/theme.json` plus that package's `assets/`
+- Sync script: `node scripts/sync-theme.mjs`
+- Credit file: `theme/CREDITS.md` (append source/license notes for external images)
+
+The `_template` folder is intentionally skipped by the scan. Each final package must have
+a lowercase kebab-case `id` and a unique display name. Copy the template, do not edit it.
+
+## Package format
+
+`theme.json` contains:
+
+- `version`: package format version (currently `1`)
+- `name`: user-visible theme name
+- `theme.appearance`: appearance settings (variables, backdrop, brand, hero)
+- `theme.customCss`: the theme's Custom CSS layer
+- `preset`: the complete workshop preset settings object
+- `assets`: asset-key to relative-path mapping, for example
+  `{"themeBackdrop":"assets/wallpaper.webp","brandLogo":"assets/logo.png"}`.
+  Supported asset keys must come from the template's `assets` keys.
+
+The package must be self-contained: put every custom image, font, icon, and video for that
+theme under its own `assets/` folder. Do not mix files from two themes. Remove template
+assets and mappings that the new theme does not need.
+
+Use the template preset as the base, but set `backgroundMotion` to `false` unless the user
+provides a dynamic wallpaper/video, and remove/unset the Big Fish dynamic video settings so
+a new theme does not silently point at the previous theme's dynamic asset.
+
+## Workflow
+
+1. Choose a unique `id` and display name. Check `theme/ai-presets/` for collisions.
+2. Copy `theme/ai-presets/_template` to `theme/ai-presets/<id>`.
+3. Research the subject first when it is a character/IP:
+   - use web search and reliable wikis/pages for canonical colors, symbols, personality,
+     preferences, motifs, official emblems, and official emoji/stickers;
+   - record the URLs and any license/attribution notes.
+   Do not invent a character's established traits when you can verify them.
+4. Plan the element set: static wallpaper, logo/brand image, hero image, settings
+   background, status icons, send/sending/stop icons, guide icons, switch thumb, fonts,
+   avatar/nameplate decorations, and SVG icons. Reuse or replace template assets
+   deliberately; every replaced file must be listed in `assets` under the correct author.
+5. Source images:
+   - use user-provided files first (crop, resize, convert to WebP/PNG, optimize);
+   - otherwise search the web for suitable images/official emoji/stickers;
+   - do not use AI image generation; if no suitable raster exists, build clean SVG icons
+     in the theme's visual language.
+   Keep source copies out of the package; keep only the processed runtime files.
+6. Edit `theme.json`: set the name, appearance, preset colors/panel values/copy, and asset
+   map. Keep the Big Fish structural CSS and settings as the base. Use the template's
+   `theme.customCss` rather than editing the global built-in theme CSS.
+7. Add attribution/source notes for external images to `theme/CREDITS.md` (or a package
+   `CREDITS.md` when the source is specific to that theme).
+8. Validate JSON, then run:
+   `node scripts/sync-theme.mjs`
+   This copies package assets into `lib/assets`, embeds the AI theme pack into the plugin,
+   and preserves the built-in themes. Run it from the plugin repository root.
+9. Reload the DSH web page so the new theme card can appear. Do not activate the theme
+   without the user's confirmation; tell them the card name and ask whether to enable it.
+   After activation, the user can continue fine-tuning from the workshop settings.
+
+## Rules
+
+- Never overwrite the user's existing themes or other packages.
+- Never copy another theme's assets into a new package.
+- Do not treat the Big Fish theme as blank: preserve its structure, CSS, and working
+  component settings unless the user's theme specifically calls for a change.
+- Prefer images the user supplied; when using internet images, prefer official/clearly
+  attributed sources and note the license/author. Do not claim ownership of third-party art.
+- Keep dynamic/video assets only when the user asked for motion; otherwise use static
+  wallpapers.
+- When deleting a theme later, remove its package folder and run the sync script; do not
+  delete other themes' assets.

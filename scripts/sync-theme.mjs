@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto'
 import { readFile, readdir, unlink, writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { basename, dirname, extname, join, relative, resolve } from 'node:path'
+import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const themeDir = join(root, 'theme')
@@ -16,6 +16,50 @@ const packageName = '@local/dsh-dafeiyu-studio'
 const pack = JSON.parse(await readFile(join(themeDir, 'builtin-themes.json'), 'utf8'))
 const customCss = await readFile(join(themeDir, 'theme-custom.css'), 'utf8')
 const sources = [...new Set(Object.values(pack.themes || {}).flatMap((theme) => Object.values(theme.assets || {})))].sort()
+
+const aiRoot = join(themeDir, 'ai-presets')
+const aiThemes = {}
+const aiPresets = {}
+const aiAssetUrls = {}
+let aiDirs = []
+try {
+  aiDirs = (await readdir(aiRoot, { withFileTypes: true }))
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('_'))
+    .map((entry) => entry.name)
+    .sort()
+} catch (error) {
+  if (error && error.code !== 'ENOENT') throw error
+}
+for (const dirName of aiDirs) {
+  const directory = join(aiRoot, dirName)
+  const manifestPath = join(directory, 'theme.json')
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
+  const id = typeof manifest.id === 'string' && manifest.id ? manifest.id : dirName
+  if (!/^[a-z0-9][a-z0-9-]*$/u.test(id)) throw new Error(`Invalid AI theme id: ${id}`)
+  const key = `ai:${id}`
+  const assets = {}
+  for (const [assetKey, source] of Object.entries(manifest.assets || {})) {
+    if (typeof source !== 'string' || source === '') continue
+    const sourcePath = resolve(directory, source)
+    if (!sourcePath.startsWith(directory + sep)) throw new Error(`AI theme asset escapes its folder: ${directory}/${source}`)
+    const bytes = await readFile(sourcePath)
+    const revision = createHash('sha1').update(bytes).digest('hex').slice(0, 12)
+    const extension = extname(source)
+    const stem = basename(source, extension).replace(/[^A-Za-z0-9._-]+/gu, '-')
+    const outputName = `ai-${id}-${stem}-${revision}${extension}`
+    await writeFile(join(assetsDir, outputName), bytes)
+    assets[assetKey] = `plugins/${packageName}/assets/${outputName}`
+  }
+  if (Object.keys(assets).length) aiAssetUrls[key] = assets
+  aiThemes[key] = {
+    ...(manifest.theme && typeof manifest.theme === 'object' ? manifest.theme : {}),
+    name: typeof manifest.name === 'string' && manifest.name.trim() ? manifest.name : id,
+    builtIn: false,
+    aiPreset: true,
+    aiId: id,
+  }
+  if (manifest.preset && typeof manifest.preset === 'object') aiPresets[key] = manifest.preset
+}
 
 await mkdir(assetsDir, { recursive: true })
 for (const name of await readdir(assetsDir)) await unlink(join(assetsDir, name))
@@ -31,6 +75,7 @@ for (const source of sources) {
   assetUrls[source] = `plugins/${packageName}/assets/${outputName}`
 }
 await writeFile(join(themeDir, 'asset-urls.json'), `${JSON.stringify(assetUrls, null, 2)}\n`)
+const aiPack = { themes: aiThemes, presets: aiPresets }
 
 const client = await readFile(clientPath, 'utf8')
 const start = client.indexOf('    // Generated from theme/builtin-themes.json')
@@ -43,8 +88,10 @@ const block = [
   `    const BUILTIN_THEME_PACK = ${JSON.stringify(pack)}`,
   `    const BUILTIN_THEME_CSS = ${JSON.stringify(css)}`,
   `    const BUILTIN_ASSET_URLS = ${JSON.stringify(assetUrls)}`,
+  `    const AI_THEME_PACK = ${JSON.stringify(aiPack)}`,
+  `    const AI_THEME_ASSET_URLS = ${JSON.stringify(aiAssetUrls)}`,
   '',
   '',
 ].join('\n')
 await writeFile(clientPath, `${client.slice(0, start)}${block}${client.slice(end)}`)
-console.log(`Synced ${sources.length} assets and the embedded theme data into client.js.`)
+console.log(`Synced ${sources.length} built-in assets, ${aiDirs.length} AI theme package(s), and the embedded theme data into client.js.`)
