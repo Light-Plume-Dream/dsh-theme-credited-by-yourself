@@ -126,9 +126,11 @@ adjust button below it.
 
 ## Left sidebar corner ornament
 
-The left sidebar has a filigree ornament at its top-right. Include a
-`cornerBackground` asset for it (draw one that matches the theme and border
-colours). If no suitable ornament can be drawn, reuse the Big Fish filigree
-instead — the `_template` package already includes it as
-`assets/corner-ornament.webp`. Do not leave the corner empty. The plugin uses
-`cornerBackground` first and falls back to the Big Fish `--dfy-corner` filigree.
+The left sidebar has an ornament at its top-right edge. Include a
+`cornerBackground` asset and keep it about 96px, hugging the top and right
+border. It should be a fine-line filigree; avoid large filled motifs, red seals,
+high-contrast blocks, or anything that crowds the sidebar collapse control.
+Recolouring the Big Fish filigree to the theme's border colours is the proven
+fallback and the `_template` package ships it as `assets/corner-ornament.webp`.
+A custom drawing is fine only if it is just as restrained and flush with the
+border.
