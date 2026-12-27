@@ -72,6 +72,9 @@ window.__ModuleLoader__.load({
       'accountMenuContactIcon',
       'accountMenuSignOutIcon',
       'accountMenuSignInIcon',
+      'workspaceSearchIcon',
+      'workspaceViewOptionsIcon',
+      'workspaceAddIcon',
       'heroImage',
     ]
     const LOGO_BOW_SVG_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 128">
@@ -210,6 +213,12 @@ window.__ModuleLoader__.load({
       { id: 'contact', nameKey: 'accountMenu.contact', assetKey: 'accountMenuContactIcon', names: ['意见反馈', 'Feedback'] },
       { id: 'signOut', nameKey: 'accountMenu.signOut', assetKey: 'accountMenuSignOutIcon', names: ['退出登录', 'Sign out'] },
       { id: 'signIn', nameKey: 'accountMenu.signIn', assetKey: 'accountMenuSignInIcon', names: ['登录', 'Sign in'] },
+    ]
+    const WORKSPACE_HEADER_KEYS = ['search', 'viewOptions', 'add']
+    const WORKSPACE_HEADER_ICON_DEFS = [
+      { id: 'search', nameKey: 'workspaceHeader.search', assetKey: 'workspaceSearchIcon', iconAttr: 'dsw-icon-search-outline-regular' },
+      { id: 'viewOptions', nameKey: 'workspaceHeader.viewOptions', assetKey: 'workspaceViewOptionsIcon', iconAttr: 'dsw-icon-sliders-two-outline-regular' },
+      { id: 'add', nameKey: 'workspaceHeader.add', assetKey: 'workspaceAddIcon', iconAttr: 'dsw-icon-project-add-outline-regular' },
     ]
     const AGENT_PRESET_ICON = 'dsw-icon-agent-preset-outline-regular'
     const AGENT_PRESET_ICON_MASK = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuMyI+PHBhdGggZD0iTTYuNTE4NjcgMTIuMzI4MkM3LjI5ODE2IDEyLjYwMTEgOC4xNjQ3NSAxMi42NTE0IDkuMDIyNjkgMTIuNDIxNkM5LjU3ODc5IDEyLjI3MjYgMTAuMDc4NCAxMi4wMTg1IDEwLjUwODcgMTEuNjg4OEMxMC43ODE5IDEyLjA1NTUgMTEuMTYwNiAxMi4zMzA0IDExLjU5MTMgMTIuNDgwNUMxMC45Njg4IDEzLjAyOSAxMC4yMTQ5IDEzLjQ0NzggOS4zNTkxMSAxMy42NzcxQzguMTM5NDYgMTQuMDAzOCA2LjkwNjMyIDEzLjg5NzEgNS44MjEyNiAxMy40NTMzQzYuMTU4MjEgMTMuMTU2MiA2LjQwMjEgMTIuNzY1MiA2LjUxODY3IDEyLjMyODJaTTkuMTc2MjkgMi44OTQwOUMxMS4xMTAxIDMuMzQ0MzMgMTIuNzM5IDQuODE4NzIgMTMuMjg4OSA2Ljg3MDQzQzEzLjQyMTkgNy4zNjY1IDEzLjQ4MTEgNy44NjQ5IDEzLjQ3NzQgOC4zNTQ2NkMxMy4wOTI0IDguMTMyMTMgMTIuNjQyMiA4LjAxODM3IDEyLjE3NDEgOC4wNTI3NkwxMi4xNzExIDguMDUyNTdDMTIuMTUzOSA3Ljc3MTk5IDEyLjEwOSA3LjQ4ODg5IDEyLjAzMzQgNy4yMDY4NEMxMS42MzYzIDUuNzI1MzMgMTAuNTA0OCA0LjYzNzIgOS4xMzU0OSA0LjIyODQ0QzkuMjU1NTkgMy44NzY2NyA5LjI5MjE0IDMuNDkwODcgOS4yMjMwOSAzLjA5ODkyQzkuMjEwOCAzLjAyOTIyIDkuMTk0NTEgMi45NjEwOCA5LjE3NjI5IDIuODk0MDlaTTQuNzMxMSAzLjg5MTA3TDQuNzgzMDIgNC4xMTg3OUM0Ljg3NjQ4IDQuNDQ4OCA1LjA0MTQ2IDQuNzQyNjMgNS4yNTU3OSA0Ljk4ODk2QzMuOTgwNzggNi4wMTM1NSAzLjM1ODQ4IDcuNzI5MDQgMy44MDg5IDkuNDEwNTlDMy44MTgyOCA5LjQ0NTU5IDMuODI4NjYgOS40ODAyNSAzLjgzODg1IDkuNTE0NzlDMy4zODIxNyA5LjYxMjY4IDIuOTg1NDggOS44NDEzNyAyLjY4MTA3IDEwLjE1NTZDMi42MzQxNCAxMC4wMjIgMi41ODk3IDkuODg2MzIgMi41NTI0NCA5Ljc0NzI2QzEuOTMzMDEgNy40MzQ4OSAyLjg2NzE3IDUuMDcxNzMgNC43MTUwNCAzLjc2Njk3TDQuNzMxMSAzLjg5MTA3WiIgZmlsbD0iIzAwMCI+PC9wYXRoPjxwYXRoIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iTTcuOTkxMzYgNS4yODEwNUM4Ljg3NTAxIDUuMjgxMDUgOS41OTEzNiA0LjU2NDcxIDkuNTkxMzYgMy42ODEwNUM5LjU5MTM2IDIuNzk3NCA4Ljg3NTAxIDIuMDgxMDUgNy45OTEzNiAyLjA4MTA1QzcuMTA3NyAyLjA4MTA1IDYuMzkxMzYgMi43OTc0IDYuMzkxMzYgMy42ODEwNUM2LjM5MTM2IDQuNTY0NzEgNy4xMDc3IDUuMjgxMDUgNy45OTEzNiA1LjI4MTA1WiIgc3Ryb2tlPSIjMDAwIj48L3BhdGg+PHBhdGggdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIiBkPSJNMy45NDAwOSAxMi45NDE3QzQuODIzNzQgMTIuOTQxNyA1LjU0MDA5IDEyLjIyNTQgNS41NDAwOSAxMS4zNDE3QzUuNTQwMDkgMTAuNDU4IDQuODIzNzQgOS43NDE3IDMuOTQwMDkgOS43NDE3QzMuMDU2NDMgOS43NDE3IDIuMzQwMDkgMTAuNDU4IDIuMzQwMDkgMTEuMzQxN0MyLjM0MDA5IDEyLjIyNTQgMy4wNTY0MyAxMi45NDE3IDMuOTQwMDkgMTIuOTQxN1oiIHN0cm9rZT0iIzAwMCI+PC9wYXRoPjxwYXRoIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iTTEyLjA4NTEgMTIuOTQxN0MxMi45Njg4IDEyLjk0MTcgMTMuNjg1MSAxMi4yMjU0IDEzLjY4NTEgMTEuMzQxN0MxMy42ODUxIDEwLjQ1OCAxMi45Njg4IDkuNzQxNyAxMi4wODUxIDkuNzQxN0MxMS4yMDE1IDkuNzQxNyAxMC40ODUxIDEwLjQ1OCAxMC40ODUxIDExLjM0MTdDMTAuNDg1MSAxMi4yMjU0IDExLjIwMTUgMTIuOTQxNyAxMi4wODUxIDEyLjk0MTdaIiBzdHJva2U9IiMwMDAiPjwvcGF0aD48L3N2Zz4='
@@ -640,6 +649,15 @@ window.__ModuleLoader__.load({
         'accountMenu.signOut': '退出登录',
         'accountMenu.signIn': '登录',
         'switchAppearance.title': '滑动条与开关',
+        'workspaceHeader.title': '工作区标题栏',
+        'workspaceHeader.hint': '调整左侧「餐桌」所在工作区标题栏右侧的三个图标：搜索会话、视图选项、添加工作区；颜色和图标可以分别修改。',
+        'workspaceHeader.search': '搜索会话',
+        'workspaceHeader.viewOptions': '视图选项',
+        'workspaceHeader.add': '添加工作区',
+        'workspaceHeader.color': '图标颜色',
+        'workspaceHeader.colorHint': '留空时使用原图标颜色。',
+        'workspaceHeader.icon': '图标',
+        'workspaceHeader.iconHint': '上传后替换该图标；留空使用 DSH 原图标。支持静态图片和 GIF / WebP 动画。',
         'sectionIcon.title': '设置入口铁碗图标',
         'sectionIcon.image': '设置按钮前端图标',
         'sectionIcon.imageHint': '上传后替换设置侧栏「大肥鱼工坊」前面的铁碗；图标按主题分别保存。留空使用内置铁碗，GIF / WebP 可保留动画。',
@@ -1038,6 +1056,15 @@ window.__ModuleLoader__.load({
         'accountMenu.signOut': 'Sign out',
         'accountMenu.signIn': 'Sign in',
         'switchAppearance.title': 'Sliders and switches',
+        'workspaceHeader.title': 'Workspace header',
+        'workspaceHeader.hint': 'Adjust the three icons on the right side of the workspace header: Search conversations, View options, and Add workspace; color and icon can be changed separately.',
+        'workspaceHeader.search': 'Search conversations',
+        'workspaceHeader.viewOptions': 'View options',
+        'workspaceHeader.add': 'Add workspace',
+        'workspaceHeader.color': 'Icon color',
+        'workspaceHeader.colorHint': 'Leave empty to keep the original icon color.',
+        'workspaceHeader.icon': 'Icon',
+        'workspaceHeader.iconHint': 'Replaces this icon; leave empty for the original DSH icon. Static images and GIF / WebP animations are supported.',
         'sectionIcon.title': 'Settings entry bowl icon',
         'sectionIcon.image': 'Icon before the settings button',
         'sectionIcon.imageHint': 'Replaces the iron bowl before the “Big Fish workshop” settings row; stored per theme. Leave empty for the built-in bowl. GIF / WebP keeps animating.',
@@ -1205,6 +1232,11 @@ window.__ModuleLoader__.load({
         signOut: '',
         signIn: '',
       },
+      workspaceHeaderColors: {
+        search: '',
+        viewOptions: '',
+        add: '',
+      },
       modeShowSuffix: true,
       accessShowSuffix: true,
       beautifyAdjustMode: true,
@@ -1263,6 +1295,7 @@ window.__ModuleLoader__.load({
       const accessNamesInput = input.accessNames && typeof input.accessNames === 'object' ? input.accessNames : {}
       const settingsNavNamesInput = input.settingsNavNames && typeof input.settingsNavNames === 'object' ? input.settingsNavNames : {}
       const accountMenuNamesInput = input.accountMenuNames && typeof input.accountMenuNames === 'object' ? input.accountMenuNames : {}
+      const workspaceHeaderColorsInput = input.workspaceHeaderColors && typeof input.workspaceHeaderColors === 'object' ? input.workspaceHeaderColors : {}
       const normalizedLabels = {}
       for (const key of LABEL_KEYS) {
         normalizedLabels[key] = typeof labels[key] === 'string'
@@ -1295,6 +1328,12 @@ window.__ModuleLoader__.load({
       for (const key of ACCOUNT_MENU_KEYS) {
         normalizedAccountMenuNames[key] = typeof accountMenuNamesInput[key] === 'string'
           ? accountMenuNamesInput[key].trim().slice(0, 80)
+          : ''
+      }
+      const normalizedWorkspaceHeaderColors = {}
+      for (const key of WORKSPACE_HEADER_KEYS) {
+        normalizedWorkspaceHeaderColors[key] = isHexColor(workspaceHeaderColorsInput[key])
+          ? workspaceHeaderColorsInput[key]
           : ''
       }
       return {
@@ -1346,6 +1385,7 @@ window.__ModuleLoader__.load({
         accessNames: normalizedAccessNames,
         settingsNavNames: normalizedSettingsNavNames,
         accountMenuNames: normalizedAccountMenuNames,
+        workspaceHeaderColors: normalizedWorkspaceHeaderColors,
         modeShowSuffix: input.modeShowSuffix !== false,
         accessShowSuffix: input.accessShowSuffix !== false,
         beautifyAdjustMode: input.beautifyAdjustMode !== false,
@@ -1706,6 +1746,9 @@ window.__ModuleLoader__.load({
         accountMenuContactIcon: null,
         accountMenuSignOutIcon: null,
         accountMenuSignInIcon: null,
+        workspaceSearchIcon: null,
+        workspaceViewOptionsIcon: null,
+        workspaceAddIcon: null,
         heroImage: null,
       },
     }
@@ -1804,6 +1847,13 @@ window.__ModuleLoader__.load({
       commitSettings({
         ...state.settings,
         accountMenuNames: { ...state.settings.accountMenuNames, [key]: value },
+      })
+    }
+
+    function setWorkspaceHeaderColor(key, value) {
+      commitSettings({
+        ...state.settings,
+        workspaceHeaderColors: { ...state.settings.workspaceHeaderColors, [key]: value },
       })
     }
 
@@ -2068,6 +2118,9 @@ window.__ModuleLoader__.load({
         accountMenuContactIcon: null,
         accountMenuSignOutIcon: null,
         accountMenuSignInIcon: null,
+        workspaceSearchIcon: null,
+        workspaceViewOptionsIcon: null,
+        workspaceAddIcon: null,
         heroImage: null,
         ...loaded,
       }
@@ -2130,6 +2183,9 @@ window.__ModuleLoader__.load({
         accountMenuContactIcon: null,
         accountMenuSignOutIcon: null,
         accountMenuSignInIcon: null,
+        workspaceSearchIcon: null,
+        workspaceViewOptionsIcon: null,
+        workspaceAddIcon: null,
         heroImage: null,
       }
     }
@@ -4405,6 +4461,18 @@ body [class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge][data-namepl
 .dfy-account-menu-custom-icon [class*="itemIcon"] > * {
   display: none !important;
 }
+button[data-dfy-workspace-title-icon] {
+  color: var(--dfy-workspace-title-icon-color, currentColor) !important;
+}
+button[data-dfy-workspace-title-icon].dfy-workspace-title-custom-icon > svg {
+  display: none !important;
+}
+button[data-dfy-workspace-title-icon].dfy-workspace-title-custom-icon {
+  background-image: var(--dfy-workspace-title-icon-image) !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 16px 16px !important;
+}
 .dfy-custom-name {
   font-size: 0 !important;
 }
@@ -5038,6 +5106,7 @@ ${selector} > * {
       apply('button[class*="panelRow"]', 'labels', 'end')
       apply('[data-row-key^="workspace:"]', 'labels', 'end')
       apply('[data-sidebar-workspace-header]', 'labels', 'end')
+      apply('button[data-dfy-workspace-title-icon]', 'workspaceHeader', 'end')
       apply('button[data-signed-out]', 'userAvatar', 'end', '', {
         skip: (element) => element.getAttribute('data-signed-out') === 'true',
       })
@@ -5359,7 +5428,29 @@ ${selector} > * {
       applyUserAccountCustomization()
       applySettingsNavCustomization()
       applyAccountMenuCustomization()
+      applyWorkspaceHeaderCustomization()
       if (adjustOn) applyAdjustTargets()
+    }
+
+    function applyWorkspaceHeaderCustomization() {
+      const header = document.querySelector('[data-sidebar-workspace-header]')
+      if (!header) return
+      const settings = state.settings || DEFAULT_SETTINGS
+      const colors = settings.workspaceHeaderColors || {}
+      for (const def of WORKSPACE_HEADER_ICON_DEFS) {
+        const svg = header.querySelector(`svg[data-icon="${def.iconAttr}"]`)
+        const button = svg ? svg.closest('button') : null
+        if (!button) continue
+        button.setAttribute('data-dfy-workspace-title-icon', def.id)
+        const color = isHexColor(colors[def.id]) ? colors[def.id] : ''
+        if (color) button.style.setProperty('--dfy-workspace-title-icon-color', color)
+        else button.style.removeProperty('--dfy-workspace-title-icon-color')
+        const asset = state.assets[def.assetKey]
+        const iconUrl = asset && asset.url ? asset.url : ''
+        button.classList.toggle('dfy-workspace-title-custom-icon', Boolean(iconUrl))
+        if (iconUrl) button.style.setProperty('--dfy-workspace-title-icon-image', `url("${iconUrl}")`)
+        else button.style.removeProperty('--dfy-workspace-title-icon-image')
+      }
     }
 
     function applyAccountMenuCustomization() {
@@ -7498,6 +7589,23 @@ ${selector} > * {
           assetField('pluginsIcon', assets.pluginsIcon, t('labels.pluginsIcon'), t('labels.pluginsIconHint'), 'dfy-studio-icon-preview'),
           assetField('automationIcon', assets.automationIcon, t('labels.automationIcon'), t('labels.automationIconHint'), 'dfy-studio-icon-preview'),
           assetField('moreIcon', assets.moreIcon, t('labels.moreIcon'), t('labels.moreIconHint'), 'dfy-studio-icon-preview')
+        ),
+        h(StudioCard, { title: t('workspaceHeader.title'), card: 'workspaceHeader' },
+          h('p', { className: 'dfy-studio-hint' }, t('workspaceHeader.hint')),
+          WORKSPACE_HEADER_ICON_DEFS.map((def) => h(React.Fragment, { key: def.id },
+            h(FieldRow, { label: `${t(def.nameKey)} · ${t('workspaceHeader.color')}`, hint: t('workspaceHeader.colorHint') },
+              h(ColorField, {
+                t,
+                label: `${t(def.nameKey)} ${t('workspaceHeader.color')}`,
+                value: (settings.workspaceHeaderColors || {})[def.id] || '',
+                previewColor: 'var(--dsw-alias-label-secondary)',
+                allowInherit: true,
+                palette: colorPalette,
+                onChange: (value) => setWorkspaceHeaderColor(def.id, value),
+              })
+            ),
+            assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('workspaceHeader.icon')}`, t('workspaceHeader.iconHint'), 'dfy-studio-icon-preview')
+          ))
         ),
         h(StudioCard, { title: t('userAvatar.title'), card: 'userAvatar' },
           h('p', { className: 'dfy-studio-hint' }, t('userAvatar.hint')),
