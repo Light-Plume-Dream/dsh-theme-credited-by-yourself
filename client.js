@@ -543,8 +543,8 @@ window.__ModuleLoader__.load({
         'colors.composerBorder': '输入框边框颜色',
         'colors.composerBorderOpacity': '输入框边框不透明度',
         'colors.composerBorderHint': '不透明度为 0 时边框隐藏；调整后会覆盖主题自带的边框颜色。',
-        'colors.utility': '顶部视图 / 工具与底部状态文字',
-        'colors.utilityHint': '留空时跟随主题颜色；这些颜色只覆盖对应的按钮图标或状态文字。',
+        'colors.utility': '顶部视图与工具栏',
+        'colors.utilityHint': '留空时跟随主题颜色；这些颜色只覆盖对应的顶部按钮图标。',
         'colors.sidebarToggle': '侧边栏打开 / 收起按钮',
         'colors.sessionPanelToggle': '隐藏 / 显示会话面板按钮',
         'colors.headerMore': '顶部「更多操作」按钮',
@@ -552,7 +552,7 @@ window.__ModuleLoader__.load({
         'colors.statsText': '底部轮次 / 步数 / 用量文字',
         'colors.contextMeter': '底部上下文占用文字',
         'colors.viewTabs': '顶部视图标签（对话 / 轨迹 / 更多视图 …）',
-        'colors.messageEnv': '消息下方与右侧环境面板',
+        'colors.messageEnv': '已发送消息下方',
         'colors.sentMessageTime': '已发送消息下方的时间',
         'colors.sentMessageAction': '已发送消息下方的复制 / 操作按钮',
         'colors.environmentTitle': '环境面板的「环境」标题',
@@ -657,16 +657,17 @@ window.__ModuleLoader__.load({
         'thinking.iconFrameImageHint': '上传透明底 PNG / GIF / WebP 头像框；上传后替换内置泡泡头像框；留空使用内置泡泡头像框。',
         'thinking.iconHeight': '思考图标高度',
         'thinking.iconHeightHint': '拖动调整自定义图标显示高度。',
-        'right.title': '右上角环境侧栏',
-        'right.background': '环境侧栏背景图',
-        'right.backgroundHint': '只作用于右上角展开的「环境」小面板；留空时保持透明底。它和右侧大侧栏是两块独立区域。',
-        'right.blur': '环境侧栏背景模糊',
+        'right.title': '右上角环境面板',
+        'right.backgroundGroup': '环境面板背景',
+        'right.background': '环境面板背景图',
+        'right.backgroundHint': '只作用于右上角展开的环境面板；留空时保持透明底。它和右侧大侧栏是两块独立区域。',
+        'right.blur': '环境面板背景模糊',
         'right.blurHint': '拖动调整环境侧栏的背景模糊强度；0 表示关闭。',
         'right.clear': '清除背景',
-        'messageBox.title': '消息框',
-        'messageBox.background': '消息框背景图',
-        'messageBox.backgroundHint': '作用于底部输入消息的框；留空时保持原有的透明金边样式。',
-        'messageBox.blur': '消息框背景模糊',
+        'messageBox.title': '输入框背景',
+        'messageBox.background': '输入框背景图',
+        'messageBox.backgroundHint': '作用于底部输入框；留空时保持原有的透明金边样式。',
+        'messageBox.blur': '输入框背景模糊',
         'messageBox.blurHint': '拖动调整底部消息框的背景模糊强度；0 表示关闭。',
         'sendButton.title': '发送按钮状态图标',
         'sendButton.hint': '铁碗是空闲状态的图标；发送中、思考中以及继续生成 / 重试状态可以分别上传图片替换。上传 GIF / WebP 可保留动画。',
@@ -772,6 +773,20 @@ window.__ModuleLoader__.load({
         'themeNameplate.hint': '主题铭牌的文字、字体、样式、背景图片、位置和配色都在这里统一设置；用户铭牌使用独立的一套设置。',
         'details.title': '界面细节',
         'details.hint': '边框颜色、侧栏右上角角饰、我的消息气泡和全局滑动条 / 开关圆钮统一放在这里。',
+        'inputBox.title': '输入框',
+        'inputBox.hint': '输入框背景、添加文件 / 调用指令按钮、发送按钮、外框和底部状态文字统一放在这里。',
+        'inputBox.addGroup': '添加文件 / 调用指令按钮',
+        'inputBox.borderGroup': '输入框外框',
+        'inputBox.statsGroup': '底部状态显示',
+        'inputBox.statsHint': '调整轮次 / 步数 / 用量与上下文占用的文字颜色；留空时跟随主题。',
+        'environmentPanel.hint': '环境面板背景、标题、文件图标与文件时间统一放在这里。',
+        'environmentPanel.colorsGroup': '标题、文件图标与时间颜色',
+        'leftSidebar.title': '左侧栏',
+        'leftSidebar.hint': '左侧栏文案、图标、工作区标题栏与「更多」按钮颜色统一放在这里。',
+        'leftSidebar.colorGroup': '按钮颜色',
+        'rightSidebar.hint': '右侧大侧栏背景、三个按钮图标与按钮不透明度统一放在这里。',
+        'settingsPanel.hint': '设置面板背景、模糊、卡片不透明度与设置侧栏导航名称 / 图标统一放在这里。',
+        'settingsPanel.backgroundGroup': '设置面板背景',
         'backgrounds.title': '页面与面板背景',
         'backgrounds.hint': '右上角环境侧栏、消息框、右侧大侧栏和设置面板的背景图、模糊及相关控件统一放在这里。',
         'userAvatar.title': '用户头像',
@@ -980,8 +995,8 @@ window.__ModuleLoader__.load({
         'colors.composerBorder': 'Composer border color',
         'colors.composerBorderOpacity': 'Composer border opacity',
         'colors.composerBorderHint': 'Opacity 0 hides the border; an opacity above 0 overrides the theme border color.',
-        'colors.utility': 'Top views, controls, and footer text',
-        'colors.utilityHint': 'Leave empty to follow the theme; these colors only affect the matching button icons or footer text.',
+        'colors.utility': 'Top views and toolbar controls',
+        'colors.utilityHint': 'Leave empty to follow the theme; these colors only affect the matching top-bar button icons.',
         'colors.sidebarToggle': 'Sidebar open / collapse button',
         'colors.sessionPanelToggle': 'Hide / show session panel button',
         'colors.headerMore': 'Top “More actions” button',
@@ -989,7 +1004,7 @@ window.__ModuleLoader__.load({
         'colors.statsText': 'Footer turns / steps / usage text',
         'colors.contextMeter': 'Footer context occupancy text',
         'colors.viewTabs': 'Top view tabs (Chat / Trajectory / more views …)',
-        'colors.messageEnv': 'Message footer and right environment panel',
+        'colors.messageEnv': 'Sent message footer',
         'colors.sentMessageTime': 'Time under sent messages',
         'colors.sentMessageAction': 'Copy / action buttons under sent messages',
         'colors.environmentTitle': '“Environment” section title',
@@ -1095,15 +1110,16 @@ window.__ModuleLoader__.load({
         'thinking.iconHeight': 'Thinking icon height',
         'thinking.iconHeightHint': 'Drag to change the custom icon height.',
         'right.title': 'Top-right environment panel',
+        'right.backgroundGroup': 'Environment panel background',
         'right.background': 'Environment panel image',
-        'right.backgroundHint': 'Applies only to the small Environment panel opened from the top-right corner. It is separate from the large right sidebar.',
+        'right.backgroundHint': 'Applies only to the Environment panel opened from the top-right corner. It is separate from the large right sidebar.',
         'right.blur': 'Environment panel background blur',
         'right.blurHint': 'Adjust the environment panel’s background blur strength; 0 turns it off.',
         'right.clear': 'Clear background',
-        'messageBox.title': 'Message box',
-        'messageBox.background': 'Message box image',
+        'messageBox.title': 'Input box background',
+        'messageBox.background': 'Input box image',
         'messageBox.backgroundHint': 'Applies to the composer at the bottom of the conversation. Leave empty to keep the existing transparent gold-bordered style.',
-        'messageBox.blur': 'Message box background blur',
+        'messageBox.blur': 'Input box background blur',
         'messageBox.blurHint': 'Adjust the composer’s background blur strength; 0 turns it off.',
         'sendButton.title': 'Send button state icons',
         'sendButton.hint': 'The iron bowl is the idle icon; the sending spinner, thinking/stop square, and continue/retry triangle can each be replaced with images. GIF / WebP keeps animating.',
@@ -1209,6 +1225,20 @@ window.__ModuleLoader__.load({
         'themeNameplate.hint': 'The theme nameplate text, font, style, background image, position, and colors are all set here; the user nameplate has its own independent settings.',
         'details.title': 'Interface details',
         'details.hint': 'Border color, sidebar corner ornament, My message bubble, and the global slider / switch thumb are grouped here.',
+        'inputBox.title': 'Input box',
+        'inputBox.hint': 'Input box background, Add-files / invoke-command button, Send button, border, and footer status text are grouped here.',
+        'inputBox.addGroup': 'Add-files / invoke-command button',
+        'inputBox.borderGroup': 'Input box outer border',
+        'inputBox.statsGroup': 'Footer status displays',
+        'inputBox.statsHint': 'Adjust the text color of turn / step / usage / context displays; leave empty to follow the theme.',
+        'environmentPanel.hint': 'Environment panel background, section titles, file icons, and file times are grouped here.',
+        'environmentPanel.colorsGroup': 'Title, file icon, and time colors',
+        'leftSidebar.title': 'Left sidebar',
+        'leftSidebar.hint': 'Sidebar wording, icons, workspace header, and the More button color are grouped here.',
+        'leftSidebar.colorGroup': 'Button color',
+        'rightSidebar.hint': 'Large right sidebar background, three button icons, and button opacity are grouped here.',
+        'settingsPanel.hint': 'Settings panel background, blur, card opacity, and settings-sidebar navigation names / icons are grouped here.',
+        'settingsPanel.backgroundGroup': 'Settings panel background',
         'backgrounds.title': 'Page and panel backgrounds',
         'backgrounds.hint': 'The top-right environment panel, message box, large right sidebar, and settings panel backgrounds, blur, and related controls are grouped here.',
         'userAvatar.title': 'User avatar',
@@ -5376,24 +5406,24 @@ ${selector} > * {
       apply('.dfy-theme-logo-frame', 'logo', 'right', '', {
         skip: (element) => Boolean(element.closest('[class*="brandIdentity"]') || element.closest('[data-shortcut-modal="settings"]')),
       })
-      apply('button[class*="newSession"]', 'labels', 'end')
-      apply('button[class*="panelRow"]', 'labels', 'end', '', {
+      apply('button[class*="newSession"]', 'leftSidebar', 'end', 'leftSidebarLabels')
+      apply('button[class*="panelRow"]', 'leftSidebar', 'end', 'leftSidebarLabels', {
         skip: (element) => ['更多', 'More'].includes((element.getAttribute('aria-label') || '').trim()),
       })
-      apply('[data-row-key^="workspace:"]', 'labels', 'end')
-      apply('[data-sidebar-workspace-header]', 'workspaceHeader', 'center')
+      apply('[data-row-key^="workspace:"]', 'leftSidebar', 'end', 'leftSidebarLabels')
+      apply('[data-sidebar-workspace-header]', 'leftSidebar', 'center', 'workspaceHeader')
       apply('button[data-signed-out]', 'userAvatar', 'end', '', {
         skip: (element) => element.getAttribute('data-signed-out') === 'true',
       })
       apply('.dfy-user-avatar-name', 'userNameplate', 'right')
       apply('button[data-dfy-account-menu]', 'accountMenu', 'end')
-      apply('body [data-composer-card] button[class*="add"]', 'colors', 'left', 'composerPlus')
-      apply('body [data-composer-card] button[class*="primary"]', 'sendButton', 'right')
+      apply('body [data-composer-card] button[class*="add"]', 'inputBox', 'left', 'composerPlus')
+      apply('body [data-composer-card] button[class*="primary"]', 'inputBox', 'right', 'composerSend')
       apply('[data-testid="todo-panel"]', 'todoPanel', 'right')
-      apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [data-sidebar-right-guide-entry]', 'backgrounds', 'end', 'mainRightBar')
-      apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button', 'backgrounds', 'end', 'mainRightBar')
+      apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [data-sidebar-right-guide-entry]', 'rightSidebar', 'end')
+      apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button', 'rightSidebar', 'end')
       apply('[data-chat-running] [class*="runningContent"]', 'thinking', 'right')
-      apply('[data-shortcut-modal="settings"] nav button', 'settingsNav', 'end')
+      apply('[data-shortcut-modal="settings"] nav button', 'settingsPanel', 'end', 'settingsNavNames')
       apply('[data-shortcut-modal="settings"] .dfy-studio-theme-actions', 'colors', 'end', 'settingsButtons')
       apply('[data-shortcut-modal="settings"] .dfy-studio-theme-actions .dfy-studio-button', 'colors', 'right', 'settingsButtons')
       apply('[data-shortcut-modal="settings"] .dfy-studio-actions', 'colors', 'end', 'settingsButtons')
@@ -5403,7 +5433,7 @@ ${selector} > * {
       apply('[data-shortcut-modal="settings"] .dfy-studio-theme', 'colors', 'end', 'selectedOption')
       apply('[data-shortcut-modal="settings"] .dfy-studio-segment', 'colors', 'end', 'selectedOption')
 
-      apply('[class*="panelRow"][aria-label="更多"], [class*="panelRow"][aria-label="More"]', 'colors', 'end', 'utility')
+      apply('[class*="panelRow"][aria-label="更多"], [class*="panelRow"][aria-label="More"]', 'leftSidebar', 'end', 'leftSidebarMore')
       apply('[data-sidebar-toggle], [data-sidebar-opener]', 'colors', 'right', 'utility')
       apply('[data-sidebar-right-toggle]', 'colors', 'right', 'utility')
       const sessionToggle = document.querySelector('[data-session-panel-toggle]')
@@ -5428,13 +5458,13 @@ ${selector} > * {
         let common = contextButton
         while (common && !stats.every((stat) => common.contains(stat))) common = common.parentElement
         if (common && common !== document.body) {
-          setAdjustTarget(common, 'colors', 'left', 'utility')
+          setAdjustTarget(common, 'inputBox', 'left', 'composerStats')
           common.setAttribute('data-dfy-adjust-size', '20')
           common.setAttribute('data-dfy-adjust-clamp', '[data-composer-card]')
         }
       }
       apply('[data-clock="start"]', 'colors', 'right', 'messageEnv')
-      apply('[data-session-panel]', 'colors', 'left', 'messageEnv')
+      apply('[data-session-panel]', 'environmentPanel', 'left', 'environmentPanelColors')
     }
 
     function clearAdjustHideTimer() {
@@ -7599,6 +7629,30 @@ ${selector} > * {
           h('h3', { className: 'dfy-studio-subhead' }, t('colors.main')),
           uiColorField('changedFilesFill', t('colors.changedFilesFill'), t('colors.changedFilesFillHint')),
           uiColorField('changedFilesBorder', t('colors.changedFilesBorder')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'utility' }, t('colors.utility')),
+          h('p', { className: 'dfy-studio-hint' }, t('colors.utilityHint')),
+          uiColorField('sidebarToggleColor', t('colors.sidebarToggle')),
+          uiColorField('sessionPanelToggleColor', t('colors.sessionPanelToggle')),
+          uiColorField('headerMoreColor', t('colors.headerMore')),
+          uiColorField('viewTabsColor', t('colors.viewTabs')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'messageEnv' }, t('colors.messageEnv')),
+          uiColorField('sentMessageTimeColor', t('colors.sentMessageTime')),
+          uiColorField('sentMessageActionColor', t('colors.sentMessageAction')),
+        ),
+        h(StudioCard, { title: t('inputBox.title'), card: 'inputBox' },
+          h('p', { className: 'dfy-studio-hint' }, t('inputBox.hint')),
+          h('h3', { className: 'dfy-studio-subhead' }, t('messageBox.title')),
+          assetField('composerBackground', composerBackground, t('messageBox.background'), t('messageBox.backgroundHint')),
+          h(FieldRow, { label: t('messageBox.blur'), hint: t('messageBox.blurHint') },
+            h(RangeControl, {
+              value: settings.composerGlassBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('messageBox.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('composerGlassBlur', value),
+            })
+          ),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'composerPlus' }, t('inputBox.addGroup')),
           uiColorField('composerPlusBg', t('colors.composerPlusBg'), undefined, 'composerPlus'),
           h(FieldRow, { label: t('colors.composerPlusBgOpacity') },
             h(RangeControl, {
@@ -7619,6 +7673,16 @@ ${selector} > * {
               onChange: (value) => setTopValue('composerPlusIconOpacity', value),
             })
           ),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'composerSend' }, t('sendButton.title')),
+          h('p', { className: 'dfy-studio-hint' }, t('sendButton.hint')),
+          h('h3', { className: 'dfy-studio-subhead' }, t('sendButton.idleGroup')),
+          assetField('composerSendDefault', composerSendDefault, t('sendButton.image'), t('sendButton.imageHint')),
+          assetField('composerSendReady', composerSendReady, t('sendButton.ready'), t('sendButton.readyHint')),
+          h('h3', { className: 'dfy-studio-subhead' }, t('sendButton.activityGroup')),
+          assetField('composerSendSending', composerSendSending, t('sendButton.sending'), t('sendButton.sendingHint')),
+          assetField('composerSendStop', composerSendStop, t('sendButton.stop'), t('sendButton.stopHint')),
+          assetField('composerSendRetry', composerSendRetry, t('sendButton.retry'), t('sendButton.retryHint')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'composerBorder' }, t('inputBox.borderGroup')),
           h(FieldRow, { label: t('colors.composerBorder'), hint: t('colors.composerBorderHint') },
             h(ColorField, {
               t,
@@ -7638,22 +7702,205 @@ ${selector} > * {
               onChange: (value) => setTopValue('composerBorderOpacity', value),
             })
           ),
-          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'utility' }, t('colors.utility')),
-          h('p', { className: 'dfy-studio-hint' }, t('colors.utilityHint')),
-          uiColorField('sidebarToggleColor', t('colors.sidebarToggle')),
-          uiColorField('sessionPanelToggleColor', t('colors.sessionPanelToggle')),
-          uiColorField('headerMoreColor', t('colors.headerMore')),
-          uiColorField('sidebarMoreColor', t('colors.sidebarMore')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'composerStats' }, t('inputBox.statsGroup')),
+          h('p', { className: 'dfy-studio-hint' }, t('inputBox.statsHint')),
           uiColorField('statsTextColor', t('colors.statsText')),
           uiColorField('contextMeterColor', t('colors.contextMeter')),
-          uiColorField('viewTabsColor', t('colors.viewTabs')),
-          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'messageEnv' }, t('colors.messageEnv')),
-          uiColorField('sentMessageTimeColor', t('colors.sentMessageTime')),
-          uiColorField('sentMessageActionColor', t('colors.sentMessageAction')),
+        ),
+        h(StudioCard, { title: t('right.title'), card: 'environmentPanel' },
+          h('p', { className: 'dfy-studio-hint' }, t('environmentPanel.hint')),
+          h('h3', { className: 'dfy-studio-subhead' }, t('right.backgroundGroup')),
+          assetField('rightPanelBackground', environmentBackground, t('right.background'), t('right.backgroundHint')),
+          h(FieldRow, { label: t('right.blur'), hint: t('right.blurHint') },
+            h(RangeControl, {
+              value: settings.environmentGlassBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('right.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('environmentGlassBlur', value),
+            })
+          ),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'environmentPanelColors' }, t('environmentPanel.colorsGroup')),
           uiColorField('environmentTitleColor', t('colors.environmentTitle')),
           uiColorField('backgroundJobsTitleColor', t('colors.backgroundJobsTitle')),
           uiColorField('environmentFileIconColor', t('colors.environmentFileIcon')),
           uiColorField('environmentFileTimeColor', t('colors.environmentFileTime'))
+        ),
+        h(StudioCard, { title: t('leftSidebar.title'), card: 'leftSidebar' },
+          h('p', { className: 'dfy-studio-hint' }, t('leftSidebar.hint')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'leftSidebarLabels' }, t('labels.title')),
+          h(FieldRow, { label: t('labels.newSession') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.newSession,
+              placeholder: DEFAULT_SETTINGS.labels.newSession,
+              'aria-label': t('labels.newSession'),
+              onChange: (event) => setLabelValue('newSession', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('labels.plugins') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.plugins,
+              placeholder: DEFAULT_SETTINGS.labels.plugins,
+              'aria-label': t('labels.plugins'),
+              onChange: (event) => setLabelValue('plugins', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('labels.automation') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.automation,
+              placeholder: DEFAULT_SETTINGS.labels.automation,
+              'aria-label': t('labels.automation'),
+              onChange: (event) => setLabelValue('automation', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('labels.more') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.more,
+              placeholder: DEFAULT_SETTINGS.labels.more,
+              'aria-label': t('labels.more'),
+              onChange: (event) => setLabelValue('more', event.target.value),
+            })
+          ),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'labels-icons' }, t('labels.icons')),
+          assetField('newSessionIcon', assets.newSessionIcon, t('labels.newSessionIcon'), t('labels.newSessionIconHint'), 'dfy-studio-icon-preview'),
+          assetField('workspaceFolderIcon', assets.workspaceFolderIcon, t('labels.workspaceIcon'), t('labels.workspaceIconHint'), 'dfy-studio-icon-preview'),
+          assetField('pluginsIcon', assets.pluginsIcon, t('labels.pluginsIcon'), t('labels.pluginsIconHint'), 'dfy-studio-icon-preview'),
+          assetField('automationIcon', assets.automationIcon, t('labels.automationIcon'), t('labels.automationIconHint'), 'dfy-studio-icon-preview'),
+          assetField('moreIcon', assets.moreIcon, t('labels.moreIcon'), t('labels.moreIconHint'), 'dfy-studio-icon-preview'),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'workspaceHeader' }, t('workspaceHeader.title')),
+          h('p', { className: 'dfy-studio-hint' }, t('workspaceHeader.hint')),
+          h(FieldRow, { label: t('labels.workspace') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.workspace,
+              placeholder: DEFAULT_SETTINGS.labels.workspace,
+              'aria-label': t('labels.workspace'),
+              onChange: (event) => setLabelValue('workspace', event.target.value),
+            })
+          ),
+          WORKSPACE_HEADER_ICON_DEFS.map((def) => h(React.Fragment, { key: def.id },
+            h(FieldRow, { label: `${t(def.nameKey)} · ${t('workspaceHeader.color')}`, hint: t('workspaceHeader.colorHint') },
+              h(ColorField, {
+                t,
+                label: `${t(def.nameKey)} ${t('workspaceHeader.color')}`,
+                value: (settings.workspaceHeaderColors || {})[def.id] || '',
+                previewColor: 'var(--dsw-alias-label-secondary)',
+                allowInherit: true,
+                palette: colorPalette,
+                onChange: (value) => setWorkspaceHeaderColor(def.id, value),
+              })
+            ),
+            assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('workspaceHeader.icon')}`, t('workspaceHeader.iconHint'), 'dfy-studio-icon-preview')
+          )),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'leftSidebarMore' }, t('leftSidebar.colorGroup')),
+          uiColorField('sidebarMoreColor', t('colors.sidebarMore')),
+        ),
+        h(StudioCard, { title: t('mainRightBar.title'), card: 'rightSidebar' },
+          h('p', { className: 'dfy-studio-hint' }, t('rightSidebar.hint')),
+          assetField('rightSidebarBackground', rightSidebarBackground, t('mainRightBar.background'), t('mainRightBar.backgroundHint')),
+          assetField('rightGuideFilesIcon', rightGuideFilesIcon, t('mainRightBar.filesIcon'), t('mainRightBar.filesIconHint')),
+          assetField('rightGuideTerminalIcon', rightGuideTerminalIcon, t('mainRightBar.terminalIcon'), t('mainRightBar.terminalIconHint')),
+          assetField('rightGuideMoreIcon', rightGuideMoreIcon, t('mainRightBar.moreIcon'), t('mainRightBar.moreIconHint')),
+          h(FieldRow, { label: t('mainRightBar.buttons'), hint: t('mainRightBar.buttonsHint') },
+            h(RangeControl, {
+              value: settings.rightSidebarButtonOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('mainRightBar.buttons'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('rightSidebarButtonOpacity', value),
+            })
+          ),
+        ),
+        h(StudioCard, { title: t('settingsPanel.title'), card: 'settingsPanel' },
+          h('p', { className: 'dfy-studio-hint' }, t('settingsPanel.hint')),
+          h('h3', { className: 'dfy-studio-subhead' }, t('settingsPanel.backgroundGroup')),
+          assetField('settingsBackground', settingsBackground, t('settingsPanel.background'), t('settingsPanel.backgroundHint')),
+          h(FieldRow, { label: t('settingsPanel.blur'), hint: t('settingsPanel.blurHint') },
+            h(RangeControl, {
+              value: settings.settingsBackgroundBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('settingsPanel.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('settingsBackgroundBlur', value),
+            })
+          ),
+          h(FieldRow, { label: t('settingsPanel.cardOpacity'), hint: t('settingsPanel.cardOpacityHint') },
+            h(RangeControl, {
+              value: settings.settingsCardOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('settingsPanel.cardOpacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('settingsCardOpacity', value),
+            })
+          ),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'settingsNavNames' }, t('settingsNav.title')),
+          h('p', { className: 'dfy-studio-hint' }, t('settingsNav.hint')),
+          SETTINGS_NAV_DEFS.map((def) => h(React.Fragment, { key: def.id },
+            h(FieldRow, { label: `${t(def.nameKey)} · ${t('settingsNav.name')}` },
+              h('input', {
+                type: 'text',
+                value: (settings.settingsNavNames || {})[def.id] || '',
+                placeholder: t(def.nameKey),
+                'aria-label': `${t(def.nameKey)} ${t('settingsNav.name')}`,
+                onChange: (event) => setSettingsNavName(def.id, event.target.value),
+              })
+            ),
+            assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('settingsNav.icon')}`, t('settingsNav.iconHint'), 'dfy-studio-icon-preview')
+          ))
+        ),
+        h(StudioCard, { title: t('accountMenu.title'), card: 'accountMenu' },
+          h('p', { className: 'dfy-studio-hint' }, t('accountMenu.hint')),
+          h(FieldRow, { label: t('accountMenu.background'), hint: t('accountMenu.backgroundHint') },
+            h(ColorField, {
+              t,
+              label: t('accountMenu.background'),
+              value: settings.accountMenuBg,
+              previewColor: 'var(--dsw-menu-surface-fill)',
+              allowInherit: true,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('accountMenuBg', value),
+            })
+          ),
+          h(FieldRow, { label: t('accountMenu.opacity'), hint: t('accountMenu.opacityHint') },
+            h(RangeControl, {
+              value: settings.accountMenuBgOpacity,
+              min: 0,
+              max: 100,
+              step: 1,
+              unit: '%',
+              label: t('accountMenu.opacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('accountMenuBgOpacity', value),
+            })
+          ),
+          h(FieldRow, { label: t('accountMenu.blur'), hint: t('accountMenu.blurHint') },
+            h(RangeControl, {
+              value: settings.accountMenuBgBlur,
+              min: 0,
+              max: 64,
+              step: 1,
+              unit: 'px',
+              label: t('accountMenu.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('accountMenuBgBlur', value),
+            })
+          ),
+          ACCOUNT_MENU_DEFS.map((def) => h(React.Fragment, { key: def.id },
+            h(FieldRow, { label: `${t(def.nameKey)} · ${t('accountMenu.name')}` },
+              h('input', {
+                type: 'text',
+                value: (settings.accountMenuNames || {})[def.id] || '',
+                placeholder: t(def.nameKey),
+                'aria-label': `${t(def.nameKey)} ${t('accountMenu.name')}`,
+                onChange: (event) => setAccountMenuName(def.id, event.target.value),
+              })
+            ),
+            assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('accountMenu.icon')}`, t('accountMenu.iconHint'), 'dfy-studio-icon-preview')
+          ))
         ),
         h(StudioCard, { title: t('theme.backdrop.title'), card: 'homeBackground' },
           assetField('themeBackdrop', assets.themeBackdrop, t('theme.backdrop.image'), t('theme.backdrop.imageHint')),
@@ -7975,77 +8222,6 @@ ${selector} > * {
           h('h3', { className: 'dfy-studio-subhead' }, t('switchAppearance.title')),
           assetField('suffixSwitchIcon', suffixSwitchIcon, t('modes.switchIcon'), t('modes.switchIconHint'), 'dfy-studio-icon-preview')
         ),
-        h(StudioCard, { title: t('labels.title'), card: 'labels' },
-          h('p', { className: 'dfy-studio-hint' }, t('labels.hint')),
-          h(FieldRow, { label: t('labels.newSession') },
-            h('input', {
-              type: 'text',
-              value: settings.labels.newSession,
-              placeholder: DEFAULT_SETTINGS.labels.newSession,
-              'aria-label': t('labels.newSession'),
-              onChange: (event) => setLabelValue('newSession', event.target.value),
-            })
-          ),
-          h(FieldRow, { label: t('labels.plugins') },
-            h('input', {
-              type: 'text',
-              value: settings.labels.plugins,
-              placeholder: DEFAULT_SETTINGS.labels.plugins,
-              'aria-label': t('labels.plugins'),
-              onChange: (event) => setLabelValue('plugins', event.target.value),
-            })
-          ),
-          h(FieldRow, { label: t('labels.automation') },
-            h('input', {
-              type: 'text',
-              value: settings.labels.automation,
-              placeholder: DEFAULT_SETTINGS.labels.automation,
-              'aria-label': t('labels.automation'),
-              onChange: (event) => setLabelValue('automation', event.target.value),
-            })
-          ),
-          h(FieldRow, { label: t('labels.more') },
-            h('input', {
-              type: 'text',
-              value: settings.labels.more,
-              placeholder: DEFAULT_SETTINGS.labels.more,
-              'aria-label': t('labels.more'),
-              onChange: (event) => setLabelValue('more', event.target.value),
-            })
-          ),
-          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'labels-icons' }, t('labels.icons')),
-          assetField('newSessionIcon', assets.newSessionIcon, t('labels.newSessionIcon'), t('labels.newSessionIconHint'), 'dfy-studio-icon-preview'),
-          assetField('workspaceFolderIcon', assets.workspaceFolderIcon, t('labels.workspaceIcon'), t('labels.workspaceIconHint'), 'dfy-studio-icon-preview'),
-          assetField('pluginsIcon', assets.pluginsIcon, t('labels.pluginsIcon'), t('labels.pluginsIconHint'), 'dfy-studio-icon-preview'),
-          assetField('automationIcon', assets.automationIcon, t('labels.automationIcon'), t('labels.automationIconHint'), 'dfy-studio-icon-preview'),
-          assetField('moreIcon', assets.moreIcon, t('labels.moreIcon'), t('labels.moreIconHint'), 'dfy-studio-icon-preview')
-        ),
-        h(StudioCard, { title: t('workspaceHeader.title'), card: 'workspaceHeader' },
-          h('p', { className: 'dfy-studio-hint' }, t('workspaceHeader.hint')),
-          h(FieldRow, { label: t('labels.workspace') },
-            h('input', {
-              type: 'text',
-              value: settings.labels.workspace,
-              placeholder: DEFAULT_SETTINGS.labels.workspace,
-              'aria-label': t('labels.workspace'),
-              onChange: (event) => setLabelValue('workspace', event.target.value),
-            })
-          ),
-          WORKSPACE_HEADER_ICON_DEFS.map((def) => h(React.Fragment, { key: def.id },
-            h(FieldRow, { label: `${t(def.nameKey)} · ${t('workspaceHeader.color')}`, hint: t('workspaceHeader.colorHint') },
-              h(ColorField, {
-                t,
-                label: `${t(def.nameKey)} ${t('workspaceHeader.color')}`,
-                value: (settings.workspaceHeaderColors || {})[def.id] || '',
-                previewColor: 'var(--dsw-alias-label-secondary)',
-                allowInherit: true,
-                palette: colorPalette,
-                onChange: (value) => setWorkspaceHeaderColor(def.id, value),
-              })
-            ),
-            assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('workspaceHeader.icon')}`, t('workspaceHeader.iconHint'), 'dfy-studio-icon-preview')
-          ))
-        ),
         h(StudioCard, { title: t('userAvatar.title'), card: 'userAvatar' },
           h('p', { className: 'dfy-studio-hint' }, t('userAvatar.hint')),
           h(FieldRow, { label: t('userAvatar.shape') },
@@ -8269,65 +8445,6 @@ ${selector} > * {
           ),
           assetField('statusFrameImage', statusFrameImage, t('thinking.iconFrameImage'), t('thinking.iconFrameImageHint'), 'dfy-studio-icon-preview')
         ),
-        h(StudioCard, { title: t('backgrounds.title'), card: 'backgrounds' },
-          h('p', { className: 'dfy-studio-hint' }, t('backgrounds.hint')),
-          h('h3', { className: 'dfy-studio-subhead' }, t('right.title')),
-          assetField('rightPanelBackground', environmentBackground, t('right.background'), t('right.backgroundHint')),
-          h(FieldRow, { label: t('right.blur'), hint: t('right.blurHint') },
-            h(RangeControl, {
-              value: settings.environmentGlassBlur,
-              min: 0, max: 24, step: 1, unit: 'px',
-              label: t('right.blur'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('environmentGlassBlur', value),
-            })
-          ),
-          h('h3', { className: 'dfy-studio-subhead' }, t('messageBox.title')),
-          assetField('composerBackground', composerBackground, t('messageBox.background'), t('messageBox.backgroundHint')),
-          h(FieldRow, { label: t('messageBox.blur'), hint: t('messageBox.blurHint') },
-            h(RangeControl, {
-              value: settings.composerGlassBlur,
-              min: 0, max: 24, step: 1, unit: 'px',
-              label: t('messageBox.blur'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('composerGlassBlur', value),
-            })
-          ),
-          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'mainRightBar' }, t('mainRightBar.title')),
-          assetField('rightSidebarBackground', rightSidebarBackground, t('mainRightBar.background'), t('mainRightBar.backgroundHint')),
-          assetField('rightGuideFilesIcon', rightGuideFilesIcon, t('mainRightBar.filesIcon'), t('mainRightBar.filesIconHint')),
-          assetField('rightGuideTerminalIcon', rightGuideTerminalIcon, t('mainRightBar.terminalIcon'), t('mainRightBar.terminalIconHint')),
-          assetField('rightGuideMoreIcon', rightGuideMoreIcon, t('mainRightBar.moreIcon'), t('mainRightBar.moreIconHint')),
-          h(FieldRow, { label: t('mainRightBar.buttons'), hint: t('mainRightBar.buttonsHint') },
-            h(RangeControl, {
-              value: settings.rightSidebarButtonOpacity,
-              min: 0, max: 100, step: 1, unit: '%',
-              label: t('mainRightBar.buttons'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('rightSidebarButtonOpacity', value),
-            })
-          ),
-          h('h3', { className: 'dfy-studio-subhead' }, t('settingsPanel.title')),
-          assetField('settingsBackground', settingsBackground, t('settingsPanel.background'), t('settingsPanel.backgroundHint')),
-          h(FieldRow, { label: t('settingsPanel.blur'), hint: t('settingsPanel.blurHint') },
-            h(RangeControl, {
-              value: settings.settingsBackgroundBlur,
-              min: 0, max: 24, step: 1, unit: 'px',
-              label: t('settingsPanel.blur'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('settingsBackgroundBlur', value),
-            })
-          ),
-          h(FieldRow, { label: t('settingsPanel.cardOpacity'), hint: t('settingsPanel.cardOpacityHint') },
-            h(RangeControl, {
-              value: settings.settingsCardOpacity,
-              min: 0, max: 100, step: 1, unit: '%',
-              label: t('settingsPanel.cardOpacity'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('settingsCardOpacity', value),
-            })
-          )
-        ),
         h(StudioCard, { title: t('todoPanel.title'), card: 'todoPanel' },
           h('p', { className: 'dfy-studio-hint' }, t('todoPanel.hint')),
           h(FieldRow, { label: t('todoPanel.background'), hint: t('todoPanel.backgroundHint') },
@@ -8359,81 +8476,6 @@ ${selector} > * {
               onChange: (value) => setTopValue('taskPanelBgBlur', value),
             })
           )
-        ),
-        h(StudioCard, { title: t('sendButton.title'), card: 'sendButton' },
-          h('p', { className: 'dfy-studio-hint' }, t('sendButton.hint')),
-          h('h3', { className: 'dfy-studio-subhead' }, t('sendButton.idleGroup')),
-          assetField('composerSendDefault', composerSendDefault, t('sendButton.image'), t('sendButton.imageHint')),
-          assetField('composerSendReady', composerSendReady, t('sendButton.ready'), t('sendButton.readyHint')),
-          h('h3', { className: 'dfy-studio-subhead' }, t('sendButton.activityGroup')),
-          assetField('composerSendSending', composerSendSending, t('sendButton.sending'), t('sendButton.sendingHint')),
-          assetField('composerSendStop', composerSendStop, t('sendButton.stop'), t('sendButton.stopHint')),
-          assetField('composerSendRetry', composerSendRetry, t('sendButton.retry'), t('sendButton.retryHint'))
-        ),
-        h(StudioCard, { title: t('settingsNav.title'), card: 'settingsNav' },
-          h('p', { className: 'dfy-studio-hint' }, t('settingsNav.hint')),
-          SETTINGS_NAV_DEFS.map((def) => h(React.Fragment, { key: def.id },
-            h(FieldRow, { label: `${t(def.nameKey)} · ${t('settingsNav.name')}` },
-              h('input', {
-                type: 'text',
-                value: (settings.settingsNavNames || {})[def.id] || '',
-                placeholder: t(def.nameKey),
-                'aria-label': `${t(def.nameKey)} ${t('settingsNav.name')}`,
-                onChange: (event) => setSettingsNavName(def.id, event.target.value),
-              })
-            ),
-            assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('settingsNav.icon')}`, t('settingsNav.iconHint'), 'dfy-studio-icon-preview')
-          ))
-        ),
-        h(StudioCard, { title: t('accountMenu.title'), card: 'accountMenu' },
-          h('p', { className: 'dfy-studio-hint' }, t('accountMenu.hint')),
-          h(FieldRow, { label: t('accountMenu.background'), hint: t('accountMenu.backgroundHint') },
-            h(ColorField, {
-              t,
-              label: t('accountMenu.background'),
-              value: settings.accountMenuBg,
-              previewColor: 'var(--dsw-menu-surface-fill)',
-              allowInherit: true,
-              palette: colorPalette,
-              onChange: (value) => setTopValue('accountMenuBg', value),
-            })
-          ),
-          h(FieldRow, { label: t('accountMenu.opacity'), hint: t('accountMenu.opacityHint') },
-            h(RangeControl, {
-              value: settings.accountMenuBgOpacity,
-              min: 0,
-              max: 100,
-              step: 1,
-              unit: '%',
-              label: t('accountMenu.opacity'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('accountMenuBgOpacity', value),
-            })
-          ),
-          h(FieldRow, { label: t('accountMenu.blur'), hint: t('accountMenu.blurHint') },
-            h(RangeControl, {
-              value: settings.accountMenuBgBlur,
-              min: 0,
-              max: 64,
-              step: 1,
-              unit: 'px',
-              label: t('accountMenu.blur'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('accountMenuBgBlur', value),
-            })
-          ),
-          ACCOUNT_MENU_DEFS.map((def) => h(React.Fragment, { key: def.id },
-            h(FieldRow, { label: `${t(def.nameKey)} · ${t('accountMenu.name')}` },
-              h('input', {
-                type: 'text',
-                value: (settings.accountMenuNames || {})[def.id] || '',
-                placeholder: t(def.nameKey),
-                'aria-label': `${t(def.nameKey)} ${t('accountMenu.name')}`,
-                onChange: (event) => setAccountMenuName(def.id, event.target.value),
-              })
-            ),
-            assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('accountMenu.icon')}`, t('accountMenu.iconHint'), 'dfy-studio-icon-preview')
-          ))
         ),
         h(StudioCard, { title: t('changedFiles.title') },
           h(FieldRow, { label: t('changedFiles.opacity'), hint: t('changedFiles.opacityHint') },
