@@ -653,6 +653,10 @@ window.__ModuleLoader__.load({
         'settingsNav.workshop': '大肥鱼工坊',
         'accountMenu.title': '账号菜单',
         'accountMenu.hint': '自定义点击左下角用户头像后弹出的账号菜单项名称和图标；与设置侧栏独立设置，账号菜单里的设置、意见反馈、退出登录 / 登录可以分别修改。',
+        'accountMenu.background': '菜单背景色',
+        'accountMenu.backgroundHint': '留空时跟随主题；设置后只作用于账号菜单面板。',
+        'accountMenu.opacity': '背景不透明度',
+        'accountMenu.opacityHint': '只在设置了菜单背景色后生效；文字和图标保持不透明。',
         'accountMenu.name': '名称',
         'accountMenu.icon': '图标',
         'accountMenu.iconHint': '替换账号菜单该菜单项前面的图标；按主题分别保存，留空使用 DSH 原图标。支持静态图片和 GIF / WebP 动画。',
@@ -1068,6 +1072,10 @@ window.__ModuleLoader__.load({
         'settingsNav.workshop': 'Big Fish workshop',
         'accountMenu.title': 'Account menu',
         'accountMenu.hint': 'Customize the names and icons of the items in the menu opened from the lower-left user avatar; independent from the Settings sidebar items. Settings, Feedback, Sign out, and Sign in can each be changed.',
+        'accountMenu.background': 'Menu background color',
+        'accountMenu.backgroundHint': 'Leave empty to follow the theme; applies only to the account menu panel.',
+        'accountMenu.opacity': 'Background opacity',
+        'accountMenu.opacityHint': 'Only applies after a menu background color is set; text and icons stay opaque.',
         'accountMenu.name': 'Name',
         'accountMenu.icon': 'Icon',
         'accountMenu.iconHint': 'Replaces the icon before this account-menu item; stored per theme. Leave empty for the original DSH icon. Static images and GIF / WebP animations are supported.',
@@ -1259,6 +1267,8 @@ window.__ModuleLoader__.load({
         signOut: '',
         signIn: '',
       },
+      accountMenuBg: '',
+      accountMenuBgOpacity: 70,
       workspaceHeaderColors: {
         search: '',
         viewOptions: '',
@@ -1415,6 +1425,8 @@ window.__ModuleLoader__.load({
         accessNames: normalizedAccessNames,
         settingsNavNames: normalizedSettingsNavNames,
         accountMenuNames: normalizedAccountMenuNames,
+        accountMenuBg: isHexColor(input.accountMenuBg) ? input.accountMenuBg : '',
+        accountMenuBgOpacity: clampNumber(input.accountMenuBgOpacity, 0, 100, 70),
         workspaceHeaderColors: normalizedWorkspaceHeaderColors,
         modeShowSuffix: input.modeShowSuffix !== false,
         accessShowSuffix: input.accessShowSuffix !== false,
@@ -4392,6 +4404,10 @@ body .dfy-theme-brand-name:not([data-badge]) {
 }
 `
       }
+      const accountMenuBg = isHexColor(settings.accountMenuBg) ? settings.accountMenuBg : ''
+      if (accountMenuBg) {
+        css += `\n[data-dfy-account-menu-surface] > [class*="material"] { background: color-mix(in srgb, ${accountMenuBg} ${settings.accountMenuBgOpacity}%, transparent) !important; }`
+      }
       const sliderThumbIcon = state.assets.suffixSwitchIcon
       if (sliderThumbIcon && sliderThumbIcon.url) {
         css += `
@@ -5623,7 +5639,11 @@ ${selector} > * {
         })
         const hasSettings = entries.some((entry) => entry.def && entry.def.id === 'settings')
         const hasOther = entries.some((entry) => entry.def && entry.def.id !== 'settings')
-        if (!hasSettings || !hasOther) continue
+        if (!hasSettings || !hasOther) {
+          menu.removeAttribute('data-dfy-account-menu-surface')
+          continue
+        }
+        menu.setAttribute('data-dfy-account-menu-surface', '')
         for (const entry of entries) {
           if (!entry.labelEl || !entry.def) continue
           entry.button.setAttribute('data-dfy-account-menu', entry.def.id)
@@ -8160,6 +8180,29 @@ ${selector} > * {
         ),
         h(StudioCard, { title: t('accountMenu.title'), card: 'accountMenu' },
           h('p', { className: 'dfy-studio-hint' }, t('accountMenu.hint')),
+          h(FieldRow, { label: t('accountMenu.background'), hint: t('accountMenu.backgroundHint') },
+            h(ColorField, {
+              t,
+              label: t('accountMenu.background'),
+              value: settings.accountMenuBg,
+              previewColor: 'var(--dsw-menu-surface-fill)',
+              allowInherit: true,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('accountMenuBg', value),
+            })
+          ),
+          h(FieldRow, { label: t('accountMenu.opacity'), hint: t('accountMenu.opacityHint') },
+            h(RangeControl, {
+              value: settings.accountMenuBgOpacity,
+              min: 0,
+              max: 100,
+              step: 1,
+              unit: '%',
+              label: t('accountMenu.opacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('accountMenuBgOpacity', value),
+            })
+          ),
           ACCOUNT_MENU_DEFS.map((def) => h(React.Fragment, { key: def.id },
             h(FieldRow, { label: `${t(def.nameKey)} · ${t('accountMenu.name')}` },
               h('input', {
