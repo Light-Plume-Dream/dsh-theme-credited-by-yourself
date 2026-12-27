@@ -472,7 +472,7 @@ window.__ModuleLoader__.load({
         'error.fontStorage': '字体保存失败；请检查浏览器的存储空间或隐私设置。',
         'look.title': '动态壁纸',
         'look.motion': '使用动态壁纸',
-        'look.motionHint': '开启后播放上传的动态壁纸，并保留背景鱼群与气泡动画；未上传动态壁纸时只播放背景动画。关闭后使用静态壁纸并停止动画。',
+        'look.motionHint': '开启后播放上传的动态壁纸；关闭后使用静态壁纸。背景小鱼与气泡特效由下方独立控制。',
         'border.title': '边框颜色',
         'border.color': '边框颜色',
         'border.hint': '只调整边框和分隔线颜色；铭牌文字、图标、鱼群和铁碗仍保留大肥鱼工坊的默认金色装饰。',
@@ -661,6 +661,12 @@ window.__ModuleLoader__.load({
         'accountMenu.signOut': '退出登录',
         'accountMenu.signIn': '登录',
         'switchAppearance.title': '滑动条与开关',
+        'effect.title': '背景特效',
+        'effect.label': '小鱼与气泡',
+        'effect.hint': '无：隐藏特效；静态：显示但不播放动画；动态：显示并播放动画。与动态壁纸的播放开关互相独立。',
+        'effect.none': '无',
+        'effect.static': '静态',
+        'effect.dynamic': '动态',
         'workspaceHeader.title': '工作区标题栏',
         'workspaceHeader.hint': '调整左侧工作区标题栏的标题文字，以及右侧的三个图标：搜索会话、视图选项、添加工作区；文字、颜色和图标可以分别修改。',
         'workspaceHeader.search': '搜索会话',
@@ -881,7 +887,7 @@ window.__ModuleLoader__.load({
         'error.fontStorage': 'The font could not be saved. Check the browser’s storage space or privacy settings.',
         'look.title': 'Dynamic wallpaper',
         'look.motion': 'Use dynamic wallpaper',
-        'look.motionHint': 'When on, plays the uploaded dynamic wallpaper and keeps the background fish-and-bubble animation. With no dynamic wallpaper, only the background animation plays. Turn off to use the static wallpaper and stop the animation.',
+        'look.motionHint': 'When on, plays the uploaded dynamic wallpaper; when off, uses the static wallpaper. The fish-and-bubble background effect is controlled separately below.',
         'border.title': 'Border color',
         'border.color': 'Border color',
         'border.hint': 'Changes only the border and divider color. Nameplate text, icons, fish, and bowl keep the Big Fish workshop’s default gold decoration.',
@@ -1070,6 +1076,12 @@ window.__ModuleLoader__.load({
         'accountMenu.signOut': 'Sign out',
         'accountMenu.signIn': 'Sign in',
         'switchAppearance.title': 'Sliders and switches',
+        'effect.title': 'Background effect',
+        'effect.label': 'Fish and bubbles',
+        'effect.hint': 'None: hide the effect; Static: show it without animation; Dynamic: show and animate it. Independent from the dynamic wallpaper playback switch.',
+        'effect.none': 'None',
+        'effect.static': 'Static',
+        'effect.dynamic': 'Dynamic',
         'workspaceHeader.title': 'Workspace header',
         'workspaceHeader.hint': 'Adjust the workspace heading text and the three icons on its right: Search conversations, View options, and Add workspace; text, color, and icon can each be changed.',
         'workspaceHeader.search': 'Search conversations',
@@ -1189,6 +1201,7 @@ window.__ModuleLoader__.load({
         more: '更多',
       },
       backgroundMotion: false,
+      backgroundEffect: 'static',
       borderColor: '#deba75',
       cornerColor: '#deba75',
       brandAlign: 'center',
@@ -1353,6 +1366,9 @@ window.__ModuleLoader__.load({
       return {
         labels: normalizedLabels,
         backgroundMotion: input.backgroundMotion === true,
+        backgroundEffect: ['none', 'static', 'dynamic'].includes(input.backgroundEffect)
+          ? input.backgroundEffect
+          : (input.backgroundMotion === true ? 'dynamic' : 'static'),
         borderColor: isHexColor(input.borderColor) ? input.borderColor : '#deba75',
         cornerColor: isHexColor(input.cornerColor) ? input.cornerColor : '#deba75',
         brandAlign: ['center', 'left', 'right'].includes(input.brandAlign) ? input.brandAlign : 'center',
@@ -3621,6 +3637,41 @@ body [data-changed-files] {
   margin: 0;
   accent-color: var(--dsw-alias-state-business-primary, #7fc5ff);
 }
+.dfy-tristate {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+.dfy-tristate input[type="range"] {
+  width: 100%;
+  margin: 0;
+}
+.dfy-tristate-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dfy-tristate-label {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary, #7e9cbd);
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+}
+.dfy-tristate-label.is-active {
+  color: var(--dsw-alias-state-business-primary, #7fc5ff);
+  font-weight: 600;
+}
+.dfy-tristate-label:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary, #7fc5ff);
+  outline-offset: 2px;
+}
 .dfy-studio-range output {
   flex: none;
   min-width: 48px;
@@ -4592,7 +4643,9 @@ button[data-dfy-workspace-title-icon].dfy-workspace-title-custom-icon {
 }
 `
       }
-      if (settings.backgroundMotion) {
+      if (settings.backgroundEffect === 'none') {
+        css += `\nbody::after { display: none !important; }`
+      } else if (settings.backgroundEffect === 'dynamic') {
         css += `
 body::after {
   animation: dfy-studio-swim 80s linear infinite;
@@ -6077,6 +6130,35 @@ ${selector} > * {
       )
     }
 
+    function TriStateControl({ value, label, options, onChange }) {
+      const index = Math.max(0, options.findIndex((option) => option.value === value))
+      const active = options[index] || options[0]
+      return h('div', { className: 'dfy-tristate', role: 'group', 'aria-label': label },
+        h('input', {
+          type: 'range',
+          min: 0,
+          max: options.length - 1,
+          step: 1,
+          value: index,
+          'aria-label': label,
+          'aria-valuetext': active ? active.label : '',
+          onChange: (event) => {
+            const option = options[Number(event.target.value)]
+            if (option) onChange(option.value)
+          },
+        }),
+        h('div', { className: 'dfy-tristate-labels' },
+          options.map((option, optionIndex) => h('button', {
+            key: option.value,
+            type: 'button',
+            className: optionIndex === index ? 'dfy-tristate-label is-active' : 'dfy-tristate-label',
+            'aria-pressed': optionIndex === index,
+            onClick: () => onChange(option.value),
+          }, option.label))
+        )
+      )
+    }
+
     function PreviewFrame(props) {
       return h('div', { className: 'dfy-studio-preview-frame' },
         props.children
@@ -7385,6 +7467,19 @@ ${selector} > * {
               checked: settings.backgroundMotion,
               label: t('look.motion'),
               onChange: (value) => setTopValue('backgroundMotion', value),
+            })
+          ),
+          h('h3', { className: 'dfy-studio-subhead' }, t('effect.title')),
+          h(FieldRow, { label: t('effect.label'), hint: t('effect.hint') },
+            h(TriStateControl, {
+              value: settings.backgroundEffect,
+              label: t('effect.label'),
+              options: [
+                { value: 'none', label: t('effect.none') },
+                { value: 'static', label: t('effect.static') },
+                { value: 'dynamic', label: t('effect.dynamic') },
+              ],
+              onChange: (value) => setTopValue('backgroundEffect', value),
             })
           )
         ),
