@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-dafeiyu-studio",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "private": true,
   "type": "module",
   "description": "Standalone Big Fish theme plugin with presets, per-element color center and spectrum picker, custom theme creation/deletion, collapsible panels, mode/permission suffix switches, Beautify-adjust hover shortcuts inside and outside Settings, settings-sidebar name/icon customization, global font and font color, user avatar/nameplate styling with custom nameplate images, task bar styling, composer border, send-state icons, and customizable settings-entry art.",

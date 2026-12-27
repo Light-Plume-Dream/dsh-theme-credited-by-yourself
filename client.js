@@ -650,7 +650,7 @@ window.__ModuleLoader__.load({
         'accountMenu.signIn': '登录',
         'switchAppearance.title': '滑动条与开关',
         'workspaceHeader.title': '工作区标题栏',
-        'workspaceHeader.hint': '调整左侧「餐桌」所在工作区标题栏右侧的三个图标：搜索会话、视图选项、添加工作区；颜色和图标可以分别修改。',
+        'workspaceHeader.hint': '调整左侧工作区标题栏的标题文字，以及右侧的三个图标：搜索会话、视图选项、添加工作区；文字、颜色和图标可以分别修改。',
         'workspaceHeader.search': '搜索会话',
         'workspaceHeader.viewOptions': '视图选项',
         'workspaceHeader.add': '添加工作区',
@@ -1057,7 +1057,7 @@ window.__ModuleLoader__.load({
         'accountMenu.signIn': 'Sign in',
         'switchAppearance.title': 'Sliders and switches',
         'workspaceHeader.title': 'Workspace header',
-        'workspaceHeader.hint': 'Adjust the three icons on the right side of the workspace header: Search conversations, View options, and Add workspace; color and icon can be changed separately.',
+        'workspaceHeader.hint': 'Adjust the workspace heading text and the three icons on its right: Search conversations, View options, and Add workspace; text, color, and icon can each be changed.',
         'workspaceHeader.search': 'Search conversations',
         'workspaceHeader.viewOptions': 'View options',
         'workspaceHeader.add': 'Add workspace',
@@ -5105,8 +5105,7 @@ ${selector} > * {
       apply('button[class*="newSession"]', 'labels', 'end')
       apply('button[class*="panelRow"]', 'labels', 'end')
       apply('[data-row-key^="workspace:"]', 'labels', 'end')
-      apply('[data-sidebar-workspace-header]', 'labels', 'end')
-      apply('button[data-dfy-workspace-title-icon]', 'workspaceHeader', 'end')
+      apply('[data-sidebar-workspace-header]', 'workspaceHeader', 'center')
       apply('button[data-signed-out]', 'userAvatar', 'end', '', {
         skip: (element) => element.getAttribute('data-signed-out') === 'true',
       })
@@ -5180,6 +5179,9 @@ ${selector} > * {
       if (placement === 'end' && rect.width >= 100) {
         x = rect.right - size - 6
         shiftX = 8
+      } else if (placement === 'center') {
+        x = rect.left + (rect.width - size) / 2
+        shiftX = 0
       } else if (placement === 'left') {
         x = rect.left - size - gap
         shiftX = 8
@@ -7538,15 +7540,6 @@ ${selector} > * {
         ),
         h(StudioCard, { title: t('labels.title'), card: 'labels' },
           h('p', { className: 'dfy-studio-hint' }, t('labels.hint')),
-          h(FieldRow, { label: t('labels.workspace') },
-            h('input', {
-              type: 'text',
-              value: settings.labels.workspace,
-              placeholder: DEFAULT_SETTINGS.labels.workspace,
-              'aria-label': t('labels.workspace'),
-              onChange: (event) => setLabelValue('workspace', event.target.value),
-            })
-          ),
           h(FieldRow, { label: t('labels.newSession') },
             h('input', {
               type: 'text',
@@ -7592,6 +7585,15 @@ ${selector} > * {
         ),
         h(StudioCard, { title: t('workspaceHeader.title'), card: 'workspaceHeader' },
           h('p', { className: 'dfy-studio-hint' }, t('workspaceHeader.hint')),
+          h(FieldRow, { label: t('labels.workspace') },
+            h('input', {
+              type: 'text',
+              value: settings.labels.workspace,
+              placeholder: DEFAULT_SETTINGS.labels.workspace,
+              'aria-label': t('labels.workspace'),
+              onChange: (event) => setLabelValue('workspace', event.target.value),
+            })
+          ),
           WORKSPACE_HEADER_ICON_DEFS.map((def) => h(React.Fragment, { key: def.id },
             h(FieldRow, { label: `${t(def.nameKey)} · ${t('workspaceHeader.color')}`, hint: t('workspaceHeader.colorHint') },
               h(ColorField, {
