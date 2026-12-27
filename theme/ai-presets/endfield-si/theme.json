@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "id": "endfield-si",
   "name": "终末地·祀",
   "theme": {
@@ -291,11 +291,11 @@
       "viewTabsColor": "",
       "sentMessageTimeColor": "#ffd84a",
       "sentMessageActionColor": "#7ce0d0",
-      "environmentTitleColor": "#ffd84a",
+      "environmentTitleColor": "#ffe36e",
       "backgroundJobsTitleColor": "#ffd84a",
       "environmentFileIconColor": "#ffd84a",
-      "environmentFileTimeColor": "#ffd84a",
-      "environmentTextColor": "",
+      "environmentFileTimeColor": "#8ae9dc",
+      "environmentTextColor": "#e8fffb",
       "environmentRowHoverBgColor": "",
       "sidebarSessionTextColor": "",
       "sidebarSessionHoverBgColor": "",

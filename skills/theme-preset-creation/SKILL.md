@@ -126,17 +126,18 @@ adjust button below it.
 
 ## Left sidebar corner ornament
 
-Draw a custom filigree for the left sidebar's top-right corner when possible, and
-add it as `cornerBackground`. Keep it about 96px and attached to the top and right
-border.
+Default to the Big Fish corner filigree: reuse its shape and tint it to the
+theme border colours. Keep it about 96px, attached to the top and right border;
+the sidebar collapse button is part of the composition and its 16px glyph must
+remain legible. Avoid red seals and large bright blocks. The `_template` package
+includes the Big Fish filigree as `assets/corner-ornament.webp`; the same artwork
+is the normal default for new themes.
 
-Do not blank out the whole top-right corner. The 28px sidebar collapse button can
-serve as the jewel at the centre of the filigree: fill the band above it and the
-area to its left with scrolls, and let curls pass around and behind the button.
-Only keep the button's 16px glyph legible; do not leave a large empty exclusion
-zone. Avoid large bright filled motifs and red seals. Verify the ornament with the
-sidebar expanded and collapsed.
+## Environment panel colours
 
-If a custom ornament cannot be made cleanly, use the Big Fish filigree
-(`_template/assets/corner-ornament.webp`) recoloured to the theme border colours,
-still at the reduced size.
+Set the environment panel's text and icon colours to the theme palette rather than
+leaving Big Fish's defaults:
+`environmentTitleColor`, `backgroundJobsTitleColor`,
+`environmentFileIconColor`, `environmentFileTimeColor`, and
+`environmentTextColor`. Check the environment/background-jobs sections after
+applying the theme.
