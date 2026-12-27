@@ -597,7 +597,7 @@ window.__ModuleLoader__.load({
         'modes.switchIconHint': '统一替换设置页所有滑动条圆点和开关圆钮，包括模式 / 权限后缀开关、菜单后缀开关以及 DSH 原生开关；只支持静态图片，留空使用默认样式。',
         'thinking.title': '思考状态',
         'thinking.phrases': '思考语句',
-        'thinking.phrasesHint': '用中文分号「；」或英文分号「;」分隔；每次开始思考时随机选一句。',
+        'thinking.phrasesHint': '用中文分号「；」或英文分号「;」分隔；每次开始思考时随机选一句。语句末尾已有标点或符号（如「！」「？」）时，用时前不会再追加逗号。',
         'thinking.showTimer': '显示用时',
         'thinking.showTimerHint': '保留「用时 x…」的计时显示。',
         'thinking.icon': '思考图标',
@@ -1018,7 +1018,7 @@ window.__ModuleLoader__.load({
         'modes.switchIconHint': 'Replaces the thumb on every settings-page slider and switch, including mode/access suffix switches, menu suffix switches, and native DSH switches. Static images only; leave empty for the default style.',
         'thinking.title': 'Thinking status',
         'thinking.phrases': 'Thinking phrases',
-        'thinking.phrasesHint': 'Separate phrases with “；” or “;”. One is chosen at random each time thinking starts.',
+        'thinking.phrasesHint': 'Separate phrases with “；” or “;”. One is chosen at random each time thinking starts. If a phrase already ends with punctuation or a symbol such as “!” or “?”, no extra comma is added before the elapsed timer.',
         'thinking.showTimer': 'Show elapsed time',
         'thinking.showTimerHint': 'Keep the “用时 x…” timer visible.',
         'thinking.icon': 'Thinking icon',
@@ -4964,6 +4964,13 @@ ${selector} > * {
       return phrases[index]
     }
 
+    function thinkingStatusLabel(phrase, timerText) {
+      const text = String(phrase || '')
+      const hasTrailingPunctuation = /[\p{P}\p{S}]$/u.test(text.trim())
+      if (!timerText) return text
+      return `${text}${hasTrailingPunctuation ? '' : '，'}用时 ${timerText} ···`
+    }
+
     function createRunningController(element) {
       let phrase = null
       let hadTimer = false
@@ -5043,7 +5050,7 @@ ${selector} > * {
         }
 
         const showTimer = state.settings.thinking.showTimer && hasTimer
-        const label = phrase + (showTimer ? `，用时 ${timerMatch[1]} ···` : '')
+        const label = thinkingStatusLabel(phrase, showTimer ? timerMatch[1] : '')
         if (text.textContent !== label) text.textContent = label
         element.setAttribute('data-dfy-running-ready', '')
       }
