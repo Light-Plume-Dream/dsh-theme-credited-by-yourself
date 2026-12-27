@@ -250,6 +250,7 @@ window.__ModuleLoader__.load({
       'sidebarMoreColor',
       'statsTextColor',
       'contextMeterColor',
+      'viewTabsColor',
     ]
     const UI_COLOR_DEFAULTS = Object.fromEntries(UI_COLOR_KEYS.map((key) => [key, '']))
     const UI_COLOR_PREVIEWS = {
@@ -279,6 +280,7 @@ window.__ModuleLoader__.load({
       sidebarMoreColor: 'var(--dsw-alias-label-secondary)',
       statsTextColor: 'var(--dsw-alias-label-tertiary)',
       contextMeterColor: 'var(--dsw-alias-label-tertiary)',
+      viewTabsColor: 'var(--dsw-alias-label-secondary)',
     }
     const BATCH_STYLE_TARGETS = [
       {
@@ -529,7 +531,7 @@ window.__ModuleLoader__.load({
         'colors.composerBorder': '输入框边框颜色',
         'colors.composerBorderOpacity': '输入框边框不透明度',
         'colors.composerBorderHint': '不透明度为 0 时边框隐藏；调整后会覆盖主题自带的边框颜色。',
-        'colors.utility': '顶部工具与底部状态文字',
+        'colors.utility': '顶部视图 / 工具与底部状态文字',
         'colors.utilityHint': '留空时跟随主题颜色；这些颜色只覆盖对应的按钮图标或状态文字。',
         'colors.sidebarToggle': '侧边栏打开 / 收起按钮',
         'colors.sessionPanelToggle': '隐藏 / 显示会话面板按钮',
@@ -537,6 +539,7 @@ window.__ModuleLoader__.load({
         'colors.sidebarMore': '侧边栏「更多」按钮',
         'colors.statsText': '底部轮次 / 步数 / 用量文字',
         'colors.contextMeter': '底部上下文占用文字',
+        'colors.viewTabs': '顶部视图标签（对话 / 轨迹 / 更多视图 …）',
         'colors.inherit': '跟随主题',
         'colors.followTheme': '恢复跟随主题',
         'colors.palette': '快速调色盘',
@@ -958,7 +961,7 @@ window.__ModuleLoader__.load({
         'colors.composerBorder': 'Composer border color',
         'colors.composerBorderOpacity': 'Composer border opacity',
         'colors.composerBorderHint': 'Opacity 0 hides the border; an opacity above 0 overrides the theme border color.',
-        'colors.utility': 'Top controls and footer text',
+        'colors.utility': 'Top views, controls, and footer text',
         'colors.utilityHint': 'Leave empty to follow the theme; these colors only affect the matching button icons or footer text.',
         'colors.sidebarToggle': 'Sidebar open / collapse button',
         'colors.sessionPanelToggle': 'Hide / show session panel button',
@@ -966,6 +969,7 @@ window.__ModuleLoader__.load({
         'colors.sidebarMore': 'Sidebar “More” button',
         'colors.statsText': 'Footer turns / steps / usage text',
         'colors.contextMeter': 'Footer context occupancy text',
+        'colors.viewTabs': 'Top view tabs (Chat / Trajectory / more views …)',
         'colors.inherit': 'Follow theme',
         'colors.followTheme': 'Restore theme color',
         'colors.palette': 'Quick palette',
@@ -2748,6 +2752,10 @@ body [data-changed-files] {
       const contextMeterColor = color('contextMeterColor')
       if (contextMeterColor) {
         css += `\nbody button[aria-label^="上下文已用"] > span, body button[aria-label$="of context used"] > span { color: ${contextMeterColor} !important; }`
+      }
+      const viewTabsColor = color('viewTabsColor')
+      if (viewTabsColor) {
+        css += `\nbody [data-conversation-tabs] button[role="tab"], body button[aria-label="更多会话视图"], body button[aria-label="More conversation views"] { color: ${viewTabsColor} !important; }`
       }
 
       const composerBorderColor = isHexColor(settings.composerBorderColor)
@@ -5316,7 +5324,9 @@ ${selector} > * {
         skip: (element) => Boolean(element.closest('[class*="brandIdentity"]') || element.closest('[data-shortcut-modal="settings"]')),
       })
       apply('button[class*="newSession"]', 'labels', 'end')
-      apply('button[class*="panelRow"]', 'labels', 'end')
+      apply('button[class*="panelRow"]', 'labels', 'end', '', {
+        skip: (element) => ['更多', 'More'].includes((element.getAttribute('aria-label') || '').trim()),
+      })
       apply('[data-row-key^="workspace:"]', 'labels', 'end')
       apply('[data-sidebar-workspace-header]', 'workspaceHeader', 'center')
       apply('button[data-signed-out]', 'userAvatar', 'end', '', {
@@ -5339,6 +5349,33 @@ ${selector} > * {
       apply('[data-shortcut-modal="settings"] .dfy-studio-editor-actions', 'colors', 'end', 'settingsButtons')
       apply('[data-shortcut-modal="settings"] .dfy-studio-theme', 'colors', 'end', 'selectedOption')
       apply('[data-shortcut-modal="settings"] .dfy-studio-segment', 'colors', 'end', 'selectedOption')
+
+      apply('[class*="panelRow"][aria-label="更多"], [class*="panelRow"][aria-label="More"]', 'colors', 'end', 'utility')
+      apply('[data-sidebar-toggle], [data-sidebar-opener]', 'colors', 'right', 'utility')
+      apply('[data-sidebar-right-toggle]', 'colors', 'right', 'utility')
+      const sessionToggle = document.querySelector('[data-session-panel-toggle]')
+      const titleRow = sessionToggle ? sessionToggle.closest('[class*="titleRow"]') : null
+      if (titleRow) {
+        setAdjustTarget(titleRow, 'colors', 'end', 'utility')
+      } else if (sessionToggle) {
+        setAdjustTarget(sessionToggle, 'colors', 'right', 'utility')
+      }
+      const tabList = document.querySelector('[data-conversation-tabs]')
+      if (tabList && tabList.parentElement) {
+        setAdjustTarget(tabList.parentElement, 'colors', 'end', 'utility')
+      }
+      const stats = [...document.querySelectorAll('[data-composer-stat]')]
+      const contextButton = [...document.querySelectorAll('button[aria-haspopup="dialog"]')].find((button) => {
+        const label = button.getAttribute('aria-label') || ''
+        return label.startsWith('上下文已用') || label.endsWith(' of context used')
+      })
+      if (stats.length && contextButton) {
+        let common = contextButton
+        while (common && !stats.every((stat) => common.contains(stat))) common = common.parentElement
+        if (common && common !== document.body) {
+          setAdjustTarget(common, 'colors', 'left', 'utility')
+        }
+      }
     }
 
     function clearAdjustHideTimer() {
@@ -7523,14 +7560,15 @@ ${selector} > * {
               onChange: (value) => setTopValue('composerBorderOpacity', value),
             })
           ),
-          h('h3', { className: 'dfy-studio-subhead' }, t('colors.utility')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'utility' }, t('colors.utility')),
           h('p', { className: 'dfy-studio-hint' }, t('colors.utilityHint')),
           uiColorField('sidebarToggleColor', t('colors.sidebarToggle')),
           uiColorField('sessionPanelToggleColor', t('colors.sessionPanelToggle')),
           uiColorField('headerMoreColor', t('colors.headerMore')),
           uiColorField('sidebarMoreColor', t('colors.sidebarMore')),
           uiColorField('statsTextColor', t('colors.statsText')),
-          uiColorField('contextMeterColor', t('colors.contextMeter'))
+          uiColorField('contextMeterColor', t('colors.contextMeter')),
+          uiColorField('viewTabsColor', t('colors.viewTabs'))
         ),
         h(StudioCard, { title: t('theme.backdrop.title'), card: 'homeBackground' },
           assetField('themeBackdrop', assets.themeBackdrop, t('theme.backdrop.image'), t('theme.backdrop.imageHint')),
