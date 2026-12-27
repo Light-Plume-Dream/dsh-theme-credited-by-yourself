@@ -215,7 +215,7 @@ window.__ModuleLoader__.load({
       { id: 'signOut', nameKey: 'accountMenu.signOut', assetKey: 'accountMenuSignOutIcon', names: ['退出登录', 'Sign out'] },
       { id: 'signIn', nameKey: 'accountMenu.signIn', assetKey: 'accountMenuSignInIcon', names: ['登录', 'Sign in'] },
     ]
-    const WORKSPACE_HEADER_KEYS = ['search', 'viewOptions', 'add']
+    const WORKSPACE_HEADER_KEYS = ['title', 'search', 'viewOptions', 'add']
     const WORKSPACE_HEADER_ICON_DEFS = [
       { id: 'search', nameKey: 'workspaceHeader.search', assetKey: 'workspaceSearchIcon', iconAttr: 'dsw-icon-search-outline-regular' },
       { id: 'viewOptions', nameKey: 'workspaceHeader.viewOptions', assetKey: 'workspaceViewOptionsIcon', iconAttr: 'dsw-icon-sliders-two-outline-regular' },
@@ -742,7 +742,9 @@ window.__ModuleLoader__.load({
         'effect.static': '静态',
         'effect.dynamic': '动态',
         'workspaceHeader.title': '工作区标题栏',
-        'workspaceHeader.hint': '调整左侧工作区标题栏的标题文字，以及右侧的三个图标：搜索会话、视图选项、添加工作区；文字、颜色和图标可以分别修改。',
+        'workspaceHeader.hint': '调整左侧工作区标题栏的标题文字颜色，以及右侧的三个图标：搜索会话、视图选项、添加工作区；文字、颜色和图标可以分别修改。',
+        'workspaceHeader.titleColor': '标题文字颜色',
+        'workspaceHeader.titleColorHint': '留空时跟随主题。',
         'workspaceHeader.search': '搜索会话',
         'workspaceHeader.viewOptions': '视图选项',
         'workspaceHeader.add': '添加工作区',
@@ -1209,7 +1211,9 @@ window.__ModuleLoader__.load({
         'effect.static': 'Static',
         'effect.dynamic': 'Dynamic',
         'workspaceHeader.title': 'Workspace header',
-        'workspaceHeader.hint': 'Adjust the workspace heading text and the three icons on its right: Search conversations, View options, and Add workspace; text, color, and icon can each be changed.',
+        'workspaceHeader.hint': 'Adjust the workspace heading text color and the three icons on its right: Search conversations, View options, and Add workspace; text, color, and icon can each be changed.',
+        'workspaceHeader.titleColor': 'Title text color',
+        'workspaceHeader.titleColorHint': 'Leave empty to follow the theme.',
         'workspaceHeader.search': 'Search conversations',
         'workspaceHeader.viewOptions': 'View options',
         'workspaceHeader.add': 'Add workspace',
@@ -1406,6 +1410,7 @@ window.__ModuleLoader__.load({
       accountMenuBgOpacity: 70,
       accountMenuBgBlur: 40,
       workspaceHeaderColors: {
+        title: '',
         search: '',
         viewOptions: '',
         add: '',
@@ -4772,6 +4777,7 @@ body [class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge][data-namepl
 }
 [data-sidebar-workspace-header] [class*="sectionLabel"]::after {
   content: ${cssString(labels.workspace)} !important;
+  color: var(--dfy-workspace-title-color, currentColor) !important;
   font-size: 14px !important;
   font-weight: 500;
   line-height: 20px;
@@ -6130,6 +6136,9 @@ ${selector} > * {
       if (!header) return
       const settings = state.settings || DEFAULT_SETTINGS
       const colors = settings.workspaceHeaderColors || {}
+      const titleColor = isHexColor(colors.title) ? colors.title : ''
+      if (titleColor) header.style.setProperty('--dfy-workspace-title-color', titleColor)
+      else header.style.removeProperty('--dfy-workspace-title-color')
       for (const def of WORKSPACE_HEADER_ICON_DEFS) {
         const svg = header.querySelector(`svg[data-icon="${def.iconAttr}"]`)
         const button = svg ? svg.closest('button') : null
@@ -8198,6 +8207,17 @@ ${selector} > * {
               placeholder: DEFAULT_SETTINGS.labels.workspace,
               'aria-label': t('labels.workspace'),
               onChange: (event) => setLabelValue('workspace', event.target.value),
+            })
+          ),
+          h(FieldRow, { label: t('workspaceHeader.titleColor'), hint: t('workspaceHeader.titleColorHint') },
+            h(ColorField, {
+              t,
+              label: t('workspaceHeader.titleColor'),
+              value: (settings.workspaceHeaderColors || {}).title || '',
+              previewColor: 'var(--dsw-alias-label-secondary)',
+              allowInherit: true,
+              palette: colorPalette,
+              onChange: (value) => setWorkspaceHeaderColor('title', value),
             })
           ),
           WORKSPACE_HEADER_ICON_DEFS.map((def) => h(React.Fragment, { key: def.id },
