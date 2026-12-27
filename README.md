@@ -21,7 +21,7 @@
 
 - 高级入口：用户可直接输入 `/theme-preset-creation <初步想法或关键词>`，由 `theme-preset-creation` skill 接手。skill 会先确认主题需求，再以「大肥鱼·深海工坊」为完整母版创建新主题，而不是从空白预设开始。
 - 新手入口：设置页的「主题预设」卡片提供「AI 创建主题」输入框和按钮。用户不需要知道 slash 命令；点击后设置面板关闭，请求发给当前会话，由 AI 继续询问和创建。
-- AI 主题包放在 `theme/ai-presets/<主题 id>/`：`theme.json` 保存主题外观、工坊预设和资产映射，`assets/` 保存该主题自己的壁纸、图标、背景等文件。母版在 `theme/ai-presets/_template/`。
+- AI 主题包放在 `theme/ai-presets/<主题 id>/`：`theme.json` 保存主题外观、工坊预设和资产映射，`assets/` 保存该主题自己的壁纸、图标、背景等文件。母版在 `theme/ai-presets/_template/`。仓库内已附带第一个 AI 主题「星穹铁道·昔涟」，可在设置的主题预设卡片中选择启用。
 - 修改主题包后运行 `node scripts/sync-theme.mjs`，插件会把 AI 主题包嵌入并加载；删除某个主题包后重新同步即可从主题列表中移除它。
 - AI 创建主题时不使用 AI 生图；图片优先使用用户提供的文件，其次从网上搜索并处理，没有合适位图时用 SVG/PNG 绘制图标。外部图片会尽量注明来源与许可。
 

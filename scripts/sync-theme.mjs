@@ -47,7 +47,6 @@ for (const dirName of aiDirs) {
     const extension = extname(source)
     const stem = basename(source, extension).replace(/[^A-Za-z0-9._-]+/gu, '-')
     const outputName = `ai-${id}-${stem}-${revision}${extension}`
-    await writeFile(join(assetsDir, outputName), bytes)
     assets[assetKey] = `plugins/${packageName}/assets/${outputName}`
   }
   if (Object.keys(assets).length) aiAssetUrls[key] = assets
@@ -73,6 +72,22 @@ for (const source of sources) {
   const outputName = `${basename(source, extension)}-${revision}${extension}`
   await writeFile(join(assetsDir, outputName), bytes)
   assetUrls[source] = `plugins/${packageName}/assets/${outputName}`
+}
+// AI package assets are written after the built-in cleanup so they are not removed.
+for (const dirName of aiDirs) {
+  const directory = join(aiRoot, dirName)
+  const manifest = JSON.parse(await readFile(join(directory, 'theme.json'), 'utf8'))
+  const id = typeof manifest.id === 'string' && manifest.id ? manifest.id : dirName
+  for (const source of Object.values(manifest.assets || {})) {
+    if (typeof source !== 'string' || source === '') continue
+    const sourcePath = resolve(directory, source)
+    if (!sourcePath.startsWith(directory + sep)) throw new Error(`AI theme asset escapes its folder: ${directory}/${source}`)
+    const bytes = await readFile(sourcePath)
+    const extension = extname(source)
+    const stem = basename(source, extension).replace(/[^A-Za-z0-9._-]+/gu, '-')
+    const revision = createHash('sha1').update(bytes).digest('hex').slice(0, 12)
+    await writeFile(join(assetsDir, `ai-${id}-${stem}-${revision}${extension}`), bytes)
+  }
 }
 await writeFile(join(themeDir, 'asset-urls.json'), `${JSON.stringify(assetUrls, null, 2)}\n`)
 const aiPack = { themes: aiThemes, presets: aiPresets }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="55%"><stop stop-color="#5a2a8c"/><stop offset=".65" stop-color="#231147"/><stop offset="1" stop-color="#0f0824"/></radialGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ff"/><stop offset=".9" stop-color="#ffb7eb"/></linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="46" fill="url(#g)" stroke="#ffd1f3" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="40" fill="none" stroke="#e8d4ff" stroke-opacity=".4"/>
+  <path d="M64 25l6.4 23 22-5.6-16.7 16.4 16.7 16.4-22-5.6L64 93l-6.4-23-22 5.6L52.3 59 35.6 42.6l22 5.6Z" fill="url(#s)" stroke="#fff5ff" stroke-width="1.2"/>
+  <circle cx="64" cy="59" r="6" fill="#fff3fd"/>
+  <g fill="none" stroke="#ffcfef" stroke-width="1.7" stroke-linecap="round" opacity=".9">
+    <path d="M64 59c-7-7-4-15 2-18 4 8 4 15-2 18Z"/><path d="M64 59c1-8 9-13 17-12-4 7-10 12-17 12Z"/><path d="M64 59c7-4 15 1 17 8-8 1-14-2-17-8Z"/><path d="M64 59c-3-8-11-12-18-8 5 6 11 9 18 8Z"/>
+  </g>
+</svg>

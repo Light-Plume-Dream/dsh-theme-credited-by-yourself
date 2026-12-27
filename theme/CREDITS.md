@@ -93,3 +93,8 @@
 - 作者：落雨无声（抖音 / B站：落雨无声 / 落雨无声AI）
 - 文件：用户提供的 `壁纸-大肥鱼的日常/大肥鱼的日常生活.mp4`（动态壁纸主体，3840×2160，约 20 秒，带声音）及 `preview.gif`（预览）
 - 许可：未随素材附带额外许可文件；本项目仅在用户个人主题中使用该素材，公开再分发前请向原作者确认授权并保留署名。请尊重原作者。
+
+## AI 主题「星穹铁道·昔涟」
+
+- 角色主视觉与壁纸：米哈游《崩坏：星穹铁道》官方角色视觉图（Cyrene splash art），版权归 miHoYo / HoYoverse 所有；经 Pixground 公开页面获取并处理为 WebP：<https://www.pixground.com/wallpapers/p8cEKwjuju/cyrene-honkai-star-rail-4k-wallpaper>。仅作个人界面美化。
+- 其他图标、装饰与 CSS 叠加由本主题专门绘制，未使用 AI 生图；详见 `theme/ai-presets/cyrene-hsr/CREDITS.md`。
