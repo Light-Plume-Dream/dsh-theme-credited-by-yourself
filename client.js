@@ -68,6 +68,10 @@ window.__ModuleLoader__.load({
       'settingsNavModelsIcon',
       'settingsNavAgentPresetIcon',
       'settingsNavRemoteIcon',
+      'accountMenuSettingsIcon',
+      'accountMenuContactIcon',
+      'accountMenuSignOutIcon',
+      'accountMenuSignInIcon',
       'heroImage',
     ]
     const LOGO_BOW_SVG_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 128">
@@ -199,6 +203,13 @@ window.__ModuleLoader__.load({
       { id: 'agentPresets', nameKey: 'settingsNav.agentPresets', assetKey: 'settingsNavAgentPresetIcon', names: ['Agent 预设', 'Agent presets'] },
       { id: 'remoteConnection', nameKey: 'settingsNav.remoteConnection', assetKey: 'settingsNavRemoteIcon', names: ['远程连接', 'Remote connection'] },
       { id: 'workshop', nameKey: 'settingsNav.workshop', assetKey: 'sectionIcon', names: ['大肥鱼工坊', 'Big Fish workshop'] },
+    ]
+    const ACCOUNT_MENU_KEYS = ['settings', 'contact', 'signOut', 'signIn']
+    const ACCOUNT_MENU_DEFS = [
+      { id: 'settings', nameKey: 'accountMenu.settings', assetKey: 'accountMenuSettingsIcon', names: ['设置', 'Settings'] },
+      { id: 'contact', nameKey: 'accountMenu.contact', assetKey: 'accountMenuContactIcon', names: ['意见反馈', 'Feedback'] },
+      { id: 'signOut', nameKey: 'accountMenu.signOut', assetKey: 'accountMenuSignOutIcon', names: ['退出登录', 'Sign out'] },
+      { id: 'signIn', nameKey: 'accountMenu.signIn', assetKey: 'accountMenuSignInIcon', names: ['登录', 'Sign in'] },
     ]
     const AGENT_PRESET_ICON = 'dsw-icon-agent-preset-outline-regular'
     const AGENT_PRESET_ICON_MASK = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuMyI+PHBhdGggZD0iTTYuNTE4NjcgMTIuMzI4MkM3LjI5ODE2IDEyLjYwMTEgOC4xNjQ3NSAxMi42NTE0IDkuMDIyNjkgMTIuNDIxNkM5LjU3ODc5IDEyLjI3MjYgMTAuMDc4NCAxMi4wMTg1IDEwLjUwODcgMTEuNjg4OEMxMC43ODE5IDEyLjA1NTUgMTEuMTYwNiAxMi4zMzA0IDExLjU5MTMgMTIuNDgwNUMxMC45Njg4IDEzLjAyOSAxMC4yMTQ5IDEzLjQ0NzggOS4zNTkxMSAxMy42NzcxQzguMTM5NDYgMTQuMDAzOCA2LjkwNjMyIDEzLjg5NzEgNS44MjEyNiAxMy40NTMzQzYuMTU4MjEgMTMuMTU2MiA2LjQwMjEgMTIuNzY1MiA2LjUxODY3IDEyLjMyODJaTTkuMTc2MjkgMi44OTQwOUMxMS4xMTAxIDMuMzQ0MzMgMTIuNzM5IDQuODE4NzIgMTMuMjg4OSA2Ljg3MDQzQzEzLjQyMTkgNy4zNjY1IDEzLjQ4MTEgNy44NjQ5IDEzLjQ3NzQgOC4zNTQ2NkMxMy4wOTI0IDguMTMyMTMgMTIuNjQyMiA4LjAxODM3IDEyLjE3NDEgOC4wNTI3NkwxMi4xNzExIDguMDUyNTdDMTIuMTUzOSA3Ljc3MTk5IDEyLjEwOSA3LjQ4ODg5IDEyLjAzMzQgNy4yMDY4NEMxMS42MzYzIDUuNzI1MzMgMTAuNTA0OCA0LjYzNzIgOS4xMzU0OSA0LjIyODQ0QzkuMjU1NTkgMy44NzY2NyA5LjI5MjE0IDMuNDkwODcgOS4yMjMwOSAzLjA5ODkyQzkuMjEwOCAzLjAyOTIyIDkuMTk0NTEgMi45NjEwOCA5LjE3NjI5IDIuODk0MDlaTTQuNzMxMSAzLjg5MTA3TDQuNzgzMDIgNC4xMTg3OUM0Ljg3NjQ4IDQuNDQ4OCA1LjA0MTQ2IDQuNzQyNjMgNS4yNTU3OSA0Ljk4ODk2QzMuOTgwNzggNi4wMTM1NSAzLjM1ODQ4IDcuNzI5MDQgMy44MDg5IDkuNDEwNTlDMy44MTgyOCA5LjQ0NTU5IDMuODI4NjYgOS40ODAyNSAzLjgzODg1IDkuNTE0NzlDMy4zODIxNyA5LjYxMjY4IDIuOTg1NDggOS44NDEzNyAyLjY4MTA3IDEwLjE1NTZDMi42MzQxNCAxMC4wMjIgMi41ODk3IDkuODg2MzIgMi41NTI0NCA5Ljc0NzI2QzEuOTMzMDEgNy40MzQ4OSAyLjg2NzE3IDUuMDcxNzMgNC43MTUwNCAzLjc2Njk3TDQuNzMxMSAzLjg5MTA3WiIgZmlsbD0iIzAwMCI+PC9wYXRoPjxwYXRoIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iTTcuOTkxMzYgNS4yODEwNUM4Ljg3NTAxIDUuMjgxMDUgOS41OTEzNiA0LjU2NDcxIDkuNTkxMzYgMy42ODEwNUM5LjU5MTM2IDIuNzk3NCA4Ljg3NTAxIDIuMDgxMDUgNy45OTEzNiAyLjA4MTA1QzcuMTA3NyAyLjA4MTA1IDYuMzkxMzYgMi43OTc0IDYuMzkxMzYgMy42ODEwNUM2LjM5MTM2IDQuNTY0NzEgNy4xMDc3IDUuMjgxMDUgNy45OTEzNiA1LjI4MTA1WiIgc3Ryb2tlPSIjMDAwIj48L3BhdGg+PHBhdGggdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIiBkPSJNMy45NDAwOSAxMi45NDE3QzQuODIzNzQgMTIuOTQxNyA1LjU0MDA5IDEyLjIyNTQgNS41NDAwOSAxMS4zNDE3QzUuNTQwMDkgMTAuNDU4IDQuODIzNzQgOS43NDE3IDMuOTQwMDkgOS43NDE3QzMuMDU2NDMgOS43NDE3IDIuMzQwMDkgMTAuNDU4IDIuMzQwMDkgMTEuMzQxN0MyLjM0MDA5IDEyLjIyNTQgMy4wNTY0MyAxMi45NDE3IDMuOTQwMDkgMTIuOTQxN1oiIHN0cm9rZT0iIzAwMCI+PC9wYXRoPjxwYXRoIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iTTEyLjA4NTEgMTIuOTQxN0MxMi45Njg4IDEyLjk0MTcgMTMuNjg1MSAxMi4yMjU0IDEzLjY4NTEgMTEuMzQxN0MxMy42ODUxIDEwLjQ1OCAxMi45Njg4IDkuNzQxNyAxMi4wODUxIDkuNzQxN0MxMS4yMDE1IDkuNzQxNyAxMC40ODUxIDEwLjQ1OCAxMC40ODUxIDExLjM0MTdDMTAuNDg1MSAxMi4yMjU0IDExLjIwMTUgMTIuOTQxNyAxMi4wODUxIDEyLjk0MTdaIiBzdHJva2U9IiMwMDAiPjwvcGF0aD48L3N2Zz4='
@@ -561,8 +572,8 @@ window.__ModuleLoader__.load({
         'modes.accessSuffixHint': '修改访问权限名称后，默认在名称后追加原权限名（括号形式）用于区分；关闭后只显示自定义名称。',
         'modes.menuModeSuffix': '显示原模式名后缀',
         'modes.menuAccessSuffix': '显示原权限名后缀',
-        'modes.switchIcon': '后缀开关图标',
-        'modes.switchIconHint': '替换菜单内后缀滑动开关圆钮的图标；只支持静态图片，显示大小受限，不会超过滑动条高度的 1.5 倍。留空使用默认圆钮。',
+        'modes.switchIcon': '全局滑动条圆钮图标',
+        'modes.switchIconHint': '统一替换设置页所有滑动条圆点和开关圆钮，包括模式 / 权限后缀开关、菜单后缀开关以及 DSH 原生开关；只支持静态图片，留空使用默认样式。',
         'thinking.title': '思考状态',
         'thinking.phrases': '思考语句',
         'thinking.phrasesHint': '用中文分号「；」或英文分号「;」分隔；每次开始思考时随机选一句。',
@@ -619,6 +630,16 @@ window.__ModuleLoader__.load({
         'settingsNav.agentPresets': 'Agent 预设',
         'settingsNav.remoteConnection': '远程连接',
         'settingsNav.workshop': '大肥鱼工坊',
+        'accountMenu.title': '账号菜单',
+        'accountMenu.hint': '自定义点击左下角用户头像后弹出的账号菜单项名称和图标；与设置侧栏独立设置，账号菜单里的设置、意见反馈、退出登录 / 登录可以分别修改。',
+        'accountMenu.name': '名称',
+        'accountMenu.icon': '图标',
+        'accountMenu.iconHint': '替换账号菜单该菜单项前面的图标；按主题分别保存，留空使用 DSH 原图标。支持静态图片和 GIF / WebP 动画。',
+        'accountMenu.settings': '设置',
+        'accountMenu.contact': '意见反馈',
+        'accountMenu.signOut': '退出登录',
+        'accountMenu.signIn': '登录',
+        'switchAppearance.title': '滑动条与开关',
         'sectionIcon.title': '设置入口铁碗图标',
         'sectionIcon.image': '设置按钮前端图标',
         'sectionIcon.imageHint': '上传后替换设置侧栏「大肥鱼工坊」前面的铁碗；图标按主题分别保存。留空使用内置铁碗，GIF / WebP 可保留动画。',
@@ -666,7 +687,7 @@ window.__ModuleLoader__.load({
         'themeNameplate.title': '主题铭牌',
         'themeNameplate.hint': '主题铭牌的文字、字体、样式、背景图片、位置和配色都在这里统一设置；用户铭牌使用独立的一套设置。',
         'details.title': '界面细节',
-        'details.hint': '边框颜色、侧栏右上角角饰和我的消息气泡统一放在这里。',
+        'details.hint': '边框颜色、侧栏右上角角饰、我的消息气泡和全局滑动条 / 开关圆钮统一放在这里。',
         'backgrounds.title': '页面与面板背景',
         'backgrounds.hint': '右上角环境侧栏、消息框、右侧大侧栏和设置面板的背景图、模糊及相关控件统一放在这里。',
         'userAvatar.title': '用户头像',
@@ -949,8 +970,8 @@ window.__ModuleLoader__.load({
         'modes.accessSuffixHint': 'After renaming an access permission, the original name is appended in parentheses to distinguish it. Turn off to show only the custom name.',
         'modes.menuModeSuffix': 'Show original mode-name suffix',
         'modes.menuAccessSuffix': 'Show original permission-name suffix',
-        'modes.switchIcon': 'Suffix-switch icon',
-        'modes.switchIconHint': 'Replaces the icon on the knob of the suffix slider switches inside menus. Static images only; the displayed size is capped and never exceeds 1.5× the slider height. Leave empty for the default knob.',
+        'modes.switchIcon': 'Global slider thumb icon',
+        'modes.switchIconHint': 'Replaces the thumb on every settings-page slider and switch, including mode/access suffix switches, menu suffix switches, and native DSH switches. Static images only; leave empty for the default style.',
         'thinking.title': 'Thinking status',
         'thinking.phrases': 'Thinking phrases',
         'thinking.phrasesHint': 'Separate phrases with “；” or “;”. One is chosen at random each time thinking starts.',
@@ -1007,6 +1028,16 @@ window.__ModuleLoader__.load({
         'settingsNav.agentPresets': 'Agent presets',
         'settingsNav.remoteConnection': 'Remote connection',
         'settingsNav.workshop': 'Big Fish workshop',
+        'accountMenu.title': 'Account menu',
+        'accountMenu.hint': 'Customize the names and icons of the items in the menu opened from the lower-left user avatar; independent from the Settings sidebar items. Settings, Feedback, Sign out, and Sign in can each be changed.',
+        'accountMenu.name': 'Name',
+        'accountMenu.icon': 'Icon',
+        'accountMenu.iconHint': 'Replaces the icon before this account-menu item; stored per theme. Leave empty for the original DSH icon. Static images and GIF / WebP animations are supported.',
+        'accountMenu.settings': 'Settings',
+        'accountMenu.contact': 'Feedback',
+        'accountMenu.signOut': 'Sign out',
+        'accountMenu.signIn': 'Sign in',
+        'switchAppearance.title': 'Sliders and switches',
         'sectionIcon.title': 'Settings entry bowl icon',
         'sectionIcon.image': 'Icon before the settings button',
         'sectionIcon.imageHint': 'Replaces the iron bowl before the “Big Fish workshop” settings row; stored per theme. Leave empty for the built-in bowl. GIF / WebP keeps animating.',
@@ -1054,7 +1085,7 @@ window.__ModuleLoader__.load({
         'themeNameplate.title': 'Theme nameplate',
         'themeNameplate.hint': 'The theme nameplate text, font, style, background image, position, and colors are all set here; the user nameplate has its own independent settings.',
         'details.title': 'Interface details',
-        'details.hint': 'Border color, sidebar corner ornament, and the My message bubble are grouped here.',
+        'details.hint': 'Border color, sidebar corner ornament, My message bubble, and the global slider / switch thumb are grouped here.',
         'backgrounds.title': 'Page and panel backgrounds',
         'backgrounds.hint': 'The top-right environment panel, message box, large right sidebar, and settings panel backgrounds, blur, and related controls are grouped here.',
         'userAvatar.title': 'User avatar',
@@ -1168,6 +1199,12 @@ window.__ModuleLoader__.load({
         remoteConnection: '',
         workshop: '',
       },
+      accountMenuNames: {
+        settings: '',
+        contact: '',
+        signOut: '',
+        signIn: '',
+      },
       modeShowSuffix: true,
       accessShowSuffix: true,
       beautifyAdjustMode: true,
@@ -1225,6 +1262,7 @@ window.__ModuleLoader__.load({
       const modeNamesInput = input.modeNames && typeof input.modeNames === 'object' ? input.modeNames : {}
       const accessNamesInput = input.accessNames && typeof input.accessNames === 'object' ? input.accessNames : {}
       const settingsNavNamesInput = input.settingsNavNames && typeof input.settingsNavNames === 'object' ? input.settingsNavNames : {}
+      const accountMenuNamesInput = input.accountMenuNames && typeof input.accountMenuNames === 'object' ? input.accountMenuNames : {}
       const normalizedLabels = {}
       for (const key of LABEL_KEYS) {
         normalizedLabels[key] = typeof labels[key] === 'string'
@@ -1251,6 +1289,12 @@ window.__ModuleLoader__.load({
       for (const key of SETTINGS_NAV_KEYS) {
         normalizedSettingsNavNames[key] = typeof settingsNavNamesInput[key] === 'string'
           ? settingsNavNamesInput[key].trim().slice(0, 80)
+          : ''
+      }
+      const normalizedAccountMenuNames = {}
+      for (const key of ACCOUNT_MENU_KEYS) {
+        normalizedAccountMenuNames[key] = typeof accountMenuNamesInput[key] === 'string'
+          ? accountMenuNamesInput[key].trim().slice(0, 80)
           : ''
       }
       return {
@@ -1301,6 +1345,7 @@ window.__ModuleLoader__.load({
         modeNames: normalizedModeNames,
         accessNames: normalizedAccessNames,
         settingsNavNames: normalizedSettingsNavNames,
+        accountMenuNames: normalizedAccountMenuNames,
         modeShowSuffix: input.modeShowSuffix !== false,
         accessShowSuffix: input.accessShowSuffix !== false,
         beautifyAdjustMode: input.beautifyAdjustMode !== false,
@@ -1657,6 +1702,10 @@ window.__ModuleLoader__.load({
         settingsNavModelsIcon: null,
         settingsNavAgentPresetIcon: null,
         settingsNavRemoteIcon: null,
+        accountMenuSettingsIcon: null,
+        accountMenuContactIcon: null,
+        accountMenuSignOutIcon: null,
+        accountMenuSignInIcon: null,
         heroImage: null,
       },
     }
@@ -1748,6 +1797,13 @@ window.__ModuleLoader__.load({
       commitSettings({
         ...state.settings,
         settingsNavNames: { ...state.settings.settingsNavNames, [key]: value },
+      })
+    }
+
+    function setAccountMenuName(key, value) {
+      commitSettings({
+        ...state.settings,
+        accountMenuNames: { ...state.settings.accountMenuNames, [key]: value },
       })
     }
 
@@ -2008,6 +2064,10 @@ window.__ModuleLoader__.load({
         settingsNavModelsIcon: null,
         settingsNavAgentPresetIcon: null,
         settingsNavRemoteIcon: null,
+        accountMenuSettingsIcon: null,
+        accountMenuContactIcon: null,
+        accountMenuSignOutIcon: null,
+        accountMenuSignInIcon: null,
         heroImage: null,
         ...loaded,
       }
@@ -2066,6 +2126,10 @@ window.__ModuleLoader__.load({
         settingsNavModelsIcon: null,
         settingsNavAgentPresetIcon: null,
         settingsNavRemoteIcon: null,
+        accountMenuSettingsIcon: null,
+        accountMenuContactIcon: null,
+        accountMenuSignOutIcon: null,
+        accountMenuSignInIcon: null,
         heroImage: null,
       }
     }
@@ -4153,6 +4217,76 @@ body .dfy-theme-brand-name:not([data-badge]) {
 }
 `
       }
+      const sliderThumbIcon = state.assets.suffixSwitchIcon
+      if (sliderThumbIcon && sliderThumbIcon.url) {
+        css += `
+html body { --dfy-global-slider-icon: url(${cssString(sliderThumbIcon.url)}); }
+html body .dfy-switch .dfy-switch-knob {
+  left: 0 !important;
+  width: 24px !important;
+  height: 24px !important;
+  background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
+  box-shadow: none !important;
+}
+html body .dfy-switch[aria-checked="true"] .dfy-switch-knob {
+  transform: translate(16px, -50%) !important;
+}
+html body button[role="switch"] > span[class*="thumb"] {
+  background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
+}
+html body input[type="range"]:not(.dfy-studio-hue) {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+html body input[type="range"]:not(.dfy-studio-hue)::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #7e9cbd) 42%, transparent);
+}
+html body input[type="range"]:not(.dfy-studio-hue)::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #7e9cbd) 42%, transparent);
+}
+html body input[type="range"]:not(.dfy-studio-hue)::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 0 !important;
+  border-radius: 50%;
+  background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
+  box-shadow: none !important;
+}
+html body input[type="range"]:not(.dfy-studio-hue)::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0 !important;
+  border-radius: 50%;
+  background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
+  box-shadow: none !important;
+}
+html body input[type="range"].dfy-studio-hue::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -4px;
+  border: 0 !important;
+  border-radius: 50%;
+  background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
+  box-shadow: none !important;
+}
+html body input[type="range"].dfy-studio-hue::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0 !important;
+  border-radius: 50%;
+  background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
+  box-shadow: none !important;
+}
+`
+      }
       const taskPanelColor = isHexColor(settings.taskPanelBg)
         ? settings.taskPanelBg
         : 'var(--dsw-specific-menu)'
@@ -4263,6 +4397,12 @@ body [class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge][data-namepl
   background: var(--dfy-settings-nav-icon) center / contain no-repeat;
 }
 .dfy-settings-nav-custom-icon [class*="navIcon"] > * {
+  display: none !important;
+}
+.dfy-account-menu-custom-icon [class*="itemIcon"] {
+  background: var(--dfy-account-menu-icon) center / contain no-repeat;
+}
+.dfy-account-menu-custom-icon [class*="itemIcon"] > * {
   display: none !important;
 }
 .dfy-custom-name {
@@ -4902,6 +5042,7 @@ ${selector} > * {
         skip: (element) => element.getAttribute('data-signed-out') === 'true',
       })
       apply('.dfy-user-avatar-name', 'userNameplate', 'right')
+      apply('button[data-dfy-account-menu]', 'accountMenu', 'end')
       apply('body [data-composer-card] button[class*="add"]', 'colors', 'left', 'composerPlus')
       apply('body [data-composer-card] button[class*="primary"]', 'sendButton', 'right')
       apply('[data-testid="todo-panel"]', 'todoPanel', 'right')
@@ -5217,7 +5358,34 @@ ${selector} > * {
       applyMenuSuffixSwitches()
       applyUserAccountCustomization()
       applySettingsNavCustomization()
+      applyAccountMenuCustomization()
       if (adjustOn) applyAdjustTargets()
+    }
+
+    function applyAccountMenuCustomization() {
+      const settings = state.settings || DEFAULT_SETTINGS
+      const names = settings.accountMenuNames || {}
+      for (const menu of document.querySelectorAll('[role="menu"]')) {
+        const items = [...menu.querySelectorAll('button[role="menuitem"]')]
+        const entries = items.map((button) => {
+          const labelEl = button.querySelector('[class*="itemLabel"]')
+          const original = labelEl ? (labelEl.textContent || '').trim() : ''
+          return { button, labelEl, def: ACCOUNT_MENU_DEFS.find((item) => item.names.includes(original)) }
+        })
+        const hasSettings = entries.some((entry) => entry.def && entry.def.id === 'settings')
+        const hasOther = entries.some((entry) => entry.def && entry.def.id !== 'settings')
+        if (!hasSettings || !hasOther) continue
+        for (const entry of entries) {
+          if (!entry.labelEl || !entry.def) continue
+          entry.button.setAttribute('data-dfy-account-menu', entry.def.id)
+          applyNameHost(entry.labelEl, names[entry.def.id] || '', 13, 20)
+          const asset = state.assets[entry.def.assetKey]
+          const iconUrl = asset && asset.url ? asset.url : ''
+          entry.button.classList.toggle('dfy-account-menu-custom-icon', Boolean(iconUrl))
+          if (iconUrl) entry.button.style.setProperty('--dfy-account-menu-icon', `url("${iconUrl}")`)
+          else entry.button.style.removeProperty('--dfy-account-menu-icon')
+        }
+      }
     }
 
     function applySettingsNavCustomization() {
@@ -7273,7 +7441,9 @@ ${selector} > * {
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('userBubbleOpacity', value),
             })
-          )
+          ),
+          h('h3', { className: 'dfy-studio-subhead' }, t('switchAppearance.title')),
+          assetField('suffixSwitchIcon', suffixSwitchIcon, t('modes.switchIcon'), t('modes.switchIconHint'), 'dfy-studio-icon-preview')
         ),
         h(StudioCard, { title: t('labels.title'), card: 'labels' },
           h('p', { className: 'dfy-studio-hint' }, t('labels.hint')),
@@ -7463,7 +7633,6 @@ ${selector} > * {
             ),
             assetField(mode.assetKey, assets[mode.assetKey], `${t(mode.labelKey)} · ${t('modes.icon')}`, t('modes.iconHint'), 'dfy-studio-icon-preview')
           )),
-          assetField('suffixSwitchIcon', suffixSwitchIcon, t('modes.switchIcon'), t('modes.switchIconHint'), 'dfy-studio-icon-preview')
         ),
         h(StudioCard, { title: t('thinking.title'), card: 'thinking' },
           h(FieldRow, { label: t('thinking.phrases'), hint: t('thinking.phrasesHint') },
@@ -7667,6 +7836,21 @@ ${selector} > * {
               })
             ),
             assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('settingsNav.icon')}`, t('settingsNav.iconHint'), 'dfy-studio-icon-preview')
+          ))
+        ),
+        h(StudioCard, { title: t('accountMenu.title'), card: 'accountMenu' },
+          h('p', { className: 'dfy-studio-hint' }, t('accountMenu.hint')),
+          ACCOUNT_MENU_DEFS.map((def) => h(React.Fragment, { key: def.id },
+            h(FieldRow, { label: `${t(def.nameKey)} · ${t('accountMenu.name')}` },
+              h('input', {
+                type: 'text',
+                value: (settings.accountMenuNames || {})[def.id] || '',
+                placeholder: t(def.nameKey),
+                'aria-label': `${t(def.nameKey)} ${t('accountMenu.name')}`,
+                onChange: (event) => setAccountMenuName(def.id, event.target.value),
+              })
+            ),
+            assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('accountMenu.icon')}`, t('accountMenu.iconHint'), 'dfy-studio-icon-preview')
           ))
         ),
         h(StudioCard, { title: t('changedFiles.title') },
