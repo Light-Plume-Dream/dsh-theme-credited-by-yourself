@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-dafeiyu-studio",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
-  "description": "Standalone Big Fish theme plugin with presets, a per-element color center with Photoshop-style spectrum picker and quick palette, custom theme creation/deletion, collapsible panels, composer border, send-state icons, and customizable settings-entry art.",
+  "description": "Standalone Big Fish theme plugin with presets, per-element color center and spectrum picker, custom theme creation/deletion, collapsible panels, mode/permission suffix switches and hover adjust shortcuts, user avatar/nameplate styling, task bar styling, composer border, send-state icons, and customizable settings-entry art.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
