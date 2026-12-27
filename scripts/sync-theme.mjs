@@ -12,6 +12,14 @@ const themeDir = join(root, 'theme')
 const assetsDir = join(root, 'lib', 'assets')
 const clientPath = join(root, 'client.js')
 const packageName = '@local/dsh-dafeiyu-studio'
+// The DSH package-asset route serves images and fonts only. AI theme videos are
+// embedded as data URLs so the client can still seed them into IndexedDB.
+const aiInlineMediaMime = new Map([
+  ['.mp4', 'video/mp4'],
+  ['.webm', 'video/webm'],
+  ['.mov', 'video/quicktime'],
+  ['.m4v', 'video/mp4'],
+])
 
 const pack = JSON.parse(await readFile(join(themeDir, 'builtin-themes.json'), 'utf8'))
 const customCss = await readFile(join(themeDir, 'theme-custom.css'), 'utf8')
@@ -47,7 +55,10 @@ for (const dirName of aiDirs) {
     const extension = extname(source)
     const stem = basename(source, extension).replace(/[^A-Za-z0-9._-]+/gu, '-')
     const outputName = `ai-${id}-${stem}-${revision}${extension}`
-    assets[assetKey] = `plugins/${packageName}/assets/${outputName}`
+    const inlineMime = aiInlineMediaMime.get(extension.toLowerCase())
+    assets[assetKey] = inlineMime
+      ? `data:${inlineMime};base64,${bytes.toString('base64')}`
+      : `plugins/${packageName}/assets/${outputName}`
   }
   if (Object.keys(assets).length) aiAssetUrls[key] = assets
   aiThemes[key] = {
@@ -56,6 +67,7 @@ for (const dirName of aiDirs) {
     builtIn: false,
     aiPreset: true,
     aiId: id,
+    aiVersion: Number.isInteger(manifest.version) ? manifest.version : 1,
   }
   if (manifest.preset && typeof manifest.preset === 'object') aiPresets[key] = manifest.preset
 }
@@ -84,6 +96,7 @@ for (const dirName of aiDirs) {
     if (!sourcePath.startsWith(directory + sep)) throw new Error(`AI theme asset escapes its folder: ${directory}/${source}`)
     const bytes = await readFile(sourcePath)
     const extension = extname(source)
+    if (aiInlineMediaMime.has(extension.toLowerCase())) continue
     const stem = basename(source, extension).replace(/[^A-Za-z0-9._-]+/gu, '-')
     const revision = createHash('sha1').update(bytes).digest('hex').slice(0, 12)
     await writeFile(join(assetsDir, `ai-${id}-${stem}-${revision}${extension}`), bytes)

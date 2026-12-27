@@ -93,3 +93,13 @@ a new theme does not silently point at the previous theme's dynamic asset.
   wallpapers.
 - When deleting a theme later, remove its package folder and run the sync script; do not
   delete other themes' assets.
+
+## Package revisions and dynamic assets
+
+- When updating an existing AI theme, increase the `version` number in its `theme.json`.
+  The browser refreshes the theme's appearance and preset from the package when the
+  version increases, while local edits remain until then.
+- A `.mp4`/`.webm`/`.mov` listed in the package assets map can be used for a dynamic
+  wallpaper; `node scripts/sync-theme.mjs` embeds it into the generated client data because
+  the static package-asset route serves images and fonts only. Keep dynamic files reasonably
+  small (prefer a 1080p, short loop).

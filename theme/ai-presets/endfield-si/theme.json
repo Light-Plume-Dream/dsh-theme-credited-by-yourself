@@ -1,0 +1,401 @@
+{
+  "version": 5,
+  "id": "endfield-si",
+  "name": "终末地·祀",
+  "theme": {
+    "name": "终末地·祀",
+    "appearance": {
+      "variables": {
+        "--dsw-alias-bg-base": {
+          "light": "#f6fbf8",
+          "dark": "#061014"
+        },
+        "--dsw-specific-sidebar-fill": {
+          "light": "#e5f3ee",
+          "dark": "#0a1a1e"
+        },
+        "--dsw-specific-sidebar-nav-item-active": {
+          "light": "#d1ebe4",
+          "dark": "#1d4649"
+        },
+        "--dsw-specific-input-major": {
+          "light": "#fbfffc",
+          "dark": "#0d2428"
+        },
+        "--dsw-specific-bubble": {
+          "light": "#d8f2e9",
+          "dark": "#1d474a"
+        },
+        "--dsw-alias-bg-layer-1": {
+          "light": "#fbfffc",
+          "dark": "#0b1b1f"
+        },
+        "--dsw-alias-bg-layer-2": {
+          "light": "#f4fbf7",
+          "dark": "#0e2226"
+        },
+        "--dsw-alias-bg-layer-3": {
+          "light": "#eaf7f0",
+          "dark": "#163336"
+        },
+        "--dsw-alias-bg-module-platform": {
+          "light": "#f7fdfa",
+          "dark": "#0c1d20"
+        },
+        "--dsw-alias-bg-overlay": {
+          "light": "#ffffff",
+          "dark": "#071115"
+        },
+        "--dsw-specific-menu": {
+          "light": "#fbfffc",
+          "dark": "#0e2327"
+        },
+        "--dsw-specific-selector": {
+          "light": "#f3fcf8",
+          "dark": "#112b2f"
+        },
+        "--dsw-specific-tip": {
+          "light": "#e8f7f2",
+          "dark": "#183a3d"
+        },
+        "--dsw-alias-bg-skeleton": {
+          "light": "#d9ece5",
+          "dark": "#19393c"
+        },
+        "--dsw-alias-label-primary": {
+          "light": "#0c272a",
+          "dark": "#f0fcf8"
+        },
+        "--dsw-alias-label-primary-dimmed": {
+          "light": "#2e514b",
+          "dark": "#d7e8e1"
+        },
+        "--dsw-alias-label-secondary": {
+          "light": "#52766f",
+          "dark": "#c6dfd7"
+        },
+        "--dsw-alias-label-tertiary": {
+          "light": "#8eaaa2",
+          "dark": "#b8d1ca"
+        },
+        "--dsw-alias-label-caption": {
+          "light": "#a3bdb5",
+          "dark": "#7f9c94"
+        },
+        "--dsw-alias-label-primary-foreground": {
+          "light": "#ffffff",
+          "dark": "#061014"
+        },
+        "--dsw-alias-border-l1": {
+          "light": "rgba(10, 65, 60, 0.10)",
+          "dark": "rgba(168, 238, 225, 0.10)"
+        },
+        "--dsw-alias-border-l2": {
+          "light": "rgba(10, 65, 60, 0.16)",
+          "dark": "rgba(168, 238, 225, 0.16)"
+        },
+        "--dsw-alias-border-l3": {
+          "light": "rgba(10, 65, 60, 0.24)",
+          "dark": "rgba(168, 238, 225, 0.24)"
+        },
+        "--dsw-alias-border-l4": {
+          "light": "rgba(10, 65, 60, 0.34)",
+          "dark": "rgba(230, 184, 70, 0.40)"
+        },
+        "--dsw-alias-brand-primary": {
+          "light": "#2b7a72",
+          "dark": "#8fe8dd"
+        },
+        "--dsw-alias-button-primary-fill": {
+          "light": "#318b80",
+          "dark": "#34998b"
+        },
+        "--dsw-alias-button-primary-hover": {
+          "light": "#3aa69a",
+          "dark": "#44b0a2"
+        },
+        "--dsw-alias-button-info-fill": {
+          "light": "#b08b32",
+          "dark": "#d6b34a"
+        },
+        "--dsw-alias-button-info-hover": {
+          "light": "#c49b3b",
+          "dark": "#f0ca52"
+        },
+        "--dsw-alias-state-business-primary": {
+          "light": "#2e8a7f",
+          "dark": "#a4f1e8"
+        },
+        "--dsw-alias-state-business-tertiary": {
+          "light": "rgba(63, 180, 165, 0.12)",
+          "dark": "rgba(82, 210, 193, 0.22)"
+        },
+        "--dsw-alias-interactive-bg-hover": {
+          "light": "rgba(45, 155, 143, 0.07)",
+          "dark": "rgba(126, 224, 211, 0.10)"
+        },
+        "--dsw-alias-interactive-bg-active": {
+          "light": "rgba(45, 155, 143, 0.12)",
+          "dark": "rgba(126, 224, 211, 0.16)"
+        },
+        "--dsw-alias-interactive-bg-hover-solid": {
+          "light": "#e3f3ec",
+          "dark": "#17373a"
+        },
+        "--dsw-alias-button-ghost-active-fill": {
+          "light": "rgba(255, 216, 74, 0.14)",
+          "dark": "rgba(230, 184, 70, 0.16)"
+        },
+        "--dsw-alias-button-ghost-active-hover": {
+          "light": "rgba(255, 216, 74, 0.22)",
+          "dark": "rgba(230, 184, 70, 0.24)"
+        },
+        "--dsw-alias-button-ghost-active-border": {
+          "light": "rgba(255, 216, 74, 0.45)",
+          "dark": "rgba(230, 184, 70, 0.55)"
+        },
+        "--dsw-specific-sidebar-tint": {
+          "light": "#eef8f4",
+          "dark": "#0c1f23"
+        },
+        "--dsw-specific-sidebar-glass-fill": {
+          "light": "rgba(255, 255, 255, 0.55)",
+          "dark": "rgba(101, 216, 202, 0.10)"
+        },
+        "--dsw-specific-sidebar-glass-hover": {
+          "light": "rgba(255, 255, 255, 0.80)",
+          "dark": "rgba(101, 216, 202, 0.16)"
+        },
+        "--dsw-specific-sidebar-wash-top": {
+          "light": "rgba(246, 251, 248, 0.95)",
+          "dark": "rgba(6, 17, 19, 0.92)"
+        },
+        "--dsw-specific-sidebar-wash-top-clear": {
+          "light": "rgba(246, 251, 248, 0)",
+          "dark": "rgba(6, 17, 19, 0)"
+        },
+        "--dsw-specific-sidebar-wash-bottom": {
+          "light": "rgba(246, 251, 248, 0.95)",
+          "dark": "rgba(6, 17, 19, 0.92)"
+        },
+        "--dsw-specific-sidebar-wash-bottom-clear": {
+          "light": "rgba(246, 251, 248, 0)",
+          "dark": "rgba(6, 17, 19, 0)"
+        },
+        "--dsw-alias-card-fill": {
+          "light": "#eaf7f0",
+          "dark": "#163336"
+        },
+        "--dsw-alias-card-fill-hover": {
+          "light": "#e3f3ec",
+          "dark": "#1e4649"
+        },
+        "--dsw-alias-card-tile-fill": {
+          "light": "rgba(10, 65, 60, 0.08)",
+          "dark": "rgba(126, 224, 211, 0.12)"
+        },
+        "--dsw-alias-hovercard-bg": {
+          "light": "#f4fbf7",
+          "dark": "#0e2226"
+        },
+        "--dsw-alias-appearance-selected-fill": {
+          "light": "#d6f1e8",
+          "dark": "rgba(82, 210, 193, 0.22)"
+        },
+        "--dsw-alias-appearance-selected-border": {
+          "light": "#c39c43",
+          "dark": "#dfbb4c"
+        }
+      },
+      "backdrop": {
+        "fit": "cover",
+        "blur": 0,
+        "opacity": 60
+      },
+      "brand": {
+        "name": "祀",
+        "hideName": false,
+        "nameStyle": "text"
+      },
+      "hero": {
+        "headline": "祀 · 丹青渡",
+        "hideCode": true
+      }
+    },
+    "customCss": "\n/* Dafeiyu · Deep Sea Atelier custom layer (performance-tuned) */\n:root {\n  --dfy-gold: #d8b24b;\n  --dfy-gold-bright: #ffe98a;\n  --dfy-gold-line: rgba(255, 216, 74, 0.58);\n  --dfy-bowl-empty: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0iaXJvbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2I4Nzk0Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiMzYTQ0NTAiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTgyMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyaW0iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzg3NjkzYyIvPgogICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmNGQ5OWUiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlkN2M0MyIvPgogIDwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHBhdGggZD0iTTYgMjlDOCA0MyAxNyA1NyAzMiA1N3MyNC0xNCAyNi0yOFoiIGZpbGw9InVybCgjaXJvbikiIHN0cm9rZT0iIzFhMjIyZCIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxwYXRoIGQ9Ik0xNCAzN2MzIDEwIDggMTQgMTUgMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmYjJjNCIgc3Ryb2tlLW9wYWNpdHk9Ii40NSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8ZWxsaXBzZSBjeD0iMzIiIGN5PSIyOSIgcng9IjI2IiByeT0iNi41IiBmaWxsPSIjMDkxMjFiIiBzdHJva2U9InVybCgjcmltKSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzAuMiIgcng9IjIwIiByeT0iNCIgZmlsbD0iIzA0MGExMCIvPgo8ZWxsaXBzZSBjeD0iMjIiIGN5PSIyNyIgcng9IjkiIHJ5PSIyLjIiIGZpbGw9IiMyZDM5NDUiIG9wYWNpdHk9Ii4zNSIvPgo8L3N2Zz4=\");\n  --dfy-bowl-rice: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0iaXJvbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2I4Nzk0Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiMzYTQ0NTAiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTgyMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyaW0iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzg3NjkzYyIvPgogICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmNGQ5OWUiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlkN2M0MyIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJyaWNlIiBjeD0iLjQ1IiBjeT0iMC4yIiByPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmRmNiIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTJkNWI2Ii8+CiAgPC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8cGF0aCBkPSJNNiAyOUM4IDQzIDE3IDU3IDMyIDU3czI0LTE0IDI2LTI4WiIgZmlsbD0idXJsKCNpcm9uKSIgc3Ryb2tlPSIjMWEyMjJkIiBzdHJva2Utd2lkdGg9IjEiLz4KPGVsbGlwc2UgY3g9IjMyIiBjeT0iMjkiIHJ4PSIyNiIgcnk9IjYuNSIgZmlsbD0iIzA5MTIxYiIgc3Ryb2tlPSJ1cmwoI3JpbSkiIHN0cm9rZS13aWR0aD0iMi4yIi8+CjxlbGxpcHNlIGN4PSIzMiIgY3k9IjMwLjIiIHJ4PSIyMCIgcnk9IjQiIGZpbGw9IiMwNDBhMTAiLz4KPGVsbGlwc2UgY3g9IjIyIiBjeT0iMjciIHJ4PSI5IiByeT0iMi4yIiBmaWxsPSIjMmQzOTQ1IiBvcGFjaXR5PSIuMzUiLz4KPHBhdGggZD0iTTEyIDI5LjVDMTUgMTggMjIgMTEuNSAzMiAxMS41UzQ5IDE4IDUyIDI5LjVDNDAgMzEuOCAyNCAzMS44IDEyIDI5LjVaIiBmaWxsPSJ1cmwoI3JpY2UpIiBzdHJva2U9IiNkMmMxYTIiIHN0cm9rZS13aWR0aD0iMSIvPgo8ZyBmaWxsPSIjZmZmZGY3IiBzdHJva2U9IiNkOGM5YWIiIHN0cm9rZS13aWR0aD0iLjQ1Ij4KICA8ZWxsaXBzZSBjeD0iMjIiIGN5PSIyMiIgcng9IjMuMiIgcnk9IjEuNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTI4IDIyIDIyKSIvPgogIDxlbGxpcHNlIGN4PSIzMCIgY3k9IjE2LjUiIHJ4PSIzLjEiIHJ5PSIxLjYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDMwIDE2LjUpIi8+CiAgPGVsbGlwc2UgY3g9IjM5IiBjeT0iMjAiIHJ4PSIzLjIiIHJ5PSIxLjYiIHRyYW5zZm9ybT0icm90YXRlKDM0IDM5IDIwKSIvPgogIDxlbGxpcHNlIGN4PSIyNyIgY3k9IjI2LjUiIHJ4PSIzLjQiIHJ5PSIxLjciIHRyYW5zZm9ybT0icm90YXRlKC04IDI3IDI2LjUpIi8+CiAgPGVsbGlwc2UgY3g9IjM3IiBjeT0iMjUuNSIgcng9IjMuMiIgcnk9IjEuNyIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgMzcgMjUuNSkiLz4KICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIyMi41IiByeD0iMy4xIiByeT0iMS43IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMzIgMjIuNSkiLz4KPC9nPgo8L3N2Zz4K\");\n  --dfy-icon-new: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTNjNDg2IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNMy41IDEyLjJjMi40LTQuNCA3LTUuNCAxMC42LTMuMUwxOS4yIDZ2MTJsLTUuMS0zLjFDMTAuNSAxNy4yIDUuOSAxNi4yIDMuNSAxMi4yWiIgZmlsbD0icmdiYSg4NywxNTAsMjEzLC4yMikiLz4KICA8Y2lyY2xlIGN4PSI3LjQiIGN5PSIxMS41IiByPSIuOCIgZmlsbD0iI2UzYzQ4NiIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTTE4LjIgMi43djQuNk0xNS45IDVoNC42Ii8+Cjwvc3ZnPg==\");\n  --dfy-icon-plugins: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTNjNDg2IiBzdHJva2Utd2lkdGg9IjEuNTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0iTTUgNS4yaDQuN2ExLjkgMS45IDAgMSAxIDMuOCAwSDE5djQuNWExLjkgMS45IDAgMSAxIDAgMy44VjE5aC00LjRhMS45IDEuOSAwIDEgMC0zLjggMEg1di00LjRhMS45IDEuOSAwIDEgMCAwLTMuOFY1LjJaIi8+CiAgPGNpcmNsZSBjeD0iMTEuNCIgY3k9IjExLjQiIHI9IjEuMSIgZmlsbD0iIzc0YmRmYSIgc3Ryb2tlPSJub25lIiBvcGFjaXR5PSIuODUiLz4KPC9zdmc+\");\n  --dfy-icon-automation: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTNjNDg2IiBzdHJva2Utd2lkdGg9IjEuNTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOC4zIi8+CiAgPHBhdGggZD0iTTEyIDcuMlYxMmwzLjIgMi4xIi8+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMS4xIiBmaWxsPSIjNzRiZGZhIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJNNy40IDMuNWgzLjFNMTMuNSAzLjVoMy4xIiBvcGFjaXR5PSIuNjUiLz4KPC9zdmc+\");\n  --dfy-icon-more: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTNjNDg2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI3LjgiLz4KICA8Y2lyY2xlIGN4PSI4LjYiIGN5PSIxMiIgcj0iLjkiIGZpbGw9IiNlM2M0ODYiIHN0cm9rZT0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9Ii45IiBmaWxsPSIjNzRiZGZhIiBzdHJva2U9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxNS40IiBjeT0iMTIiIHI9Ii45IiBmaWxsPSIjZTNjNDg2IiBzdHJva2U9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=\");\n  --dfy-fish: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgOTAwIiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjkwMCI+CjxkZWZzPgogIDxnIGlkPSJmaXNoIj4KICAgIDxwYXRoIGQ9Ik0tMzQgMEMtMjItMTYgNi0yMCAyNC02TDQ0LTIwIDQwIDAgNDQgMjAgMjQgNkM2IDIwLTIyIDE2LTM0IDBaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KICAgIDxjaXJjbGUgY3g9Ii0xOSIgY3k9Ii00IiByPSIyLjQiIGZpbGw9IiMwNzEzMjIiIG9wYWNpdHk9Ii43NSIvPgogICAgPHBhdGggZD0iTS04IC04Qy0yIC0xMyA2IC0xMyAxMiAtOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjIyIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9kZWZzPjx1c2UgaHJlZj0iI2Zpc2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzMCAxODApIHJvdGF0ZSgtMTgpIHNjYWxlKDEuMikiIGNvbG9yPSIjZTNjNDg2IiBvcGFjaXR5PSIwLjU1Ii8+PHVzZSBocmVmPSIjZmlzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTMwIDEzMCkgcm90YXRlKDEyKSBzY2FsZSgwLjg1KSIgY29sb3I9IiM3NGJkZmEiIG9wYWNpdHk9IjAuNDIiLz48dXNlIGhyZWY9IiNmaXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjAgNDIwKSByb3RhdGUoMTk4KSBzY2FsZSgxLjM1KSIgY29sb3I9IiNlM2M0ODYiIG9wYWNpdHk9IjAuNCIvPjx1c2UgaHJlZj0iI2Zpc2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1MCA1MjApIHJvdGF0ZSgtMzUpIHNjYWxlKDAuNzUpIiBjb2xvcj0iIzc0YmRmYSIgb3BhY2l0eT0iMC4zNSIvPjx1c2UgaHJlZj0iI2Zpc2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0MCA3NjApIHJvdGF0ZSgtOCkgc2NhbGUoMS4xKSIgY29sb3I9IiNlM2M0ODYiIG9wYWNpdHk9IjAuMzgiLz48dXNlIGhyZWY9IiNmaXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzAgODcwKSByb3RhdGUoMjApIHNjYWxlKDAuOCkiIGNvbG9yPSIjNzRiZGZhIiBvcGFjaXR5PSIwLjMiLz48L3N2Zz4=\");\n  --dfy-bubbles: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCI+PGNpcmNsZSBjeD0iODAiIGN5PSIxMDAiIHI9IjE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9IjczLjciIGN5PSI5My43IiByPSIzLjk2IiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMzAwIiByPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSIxOTYuNSIgY3k9IjI5Ni41IiByPSIyLjIiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMjgiLz48Y2lyY2xlIGN4PSI0MjAiIGN5PSIxMjAiIHI9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4zNSIvPjxjaXJjbGUgY3g9IjQxMS42IiBjeT0iMTExLjYiIHI9IjUuMjgiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMjgiLz48Y2lyY2xlIGN4PSI1MjAiIGN5PSIzNjAiIHI9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9IjUxNS4xIiBjeT0iMzU1LjEiIHI9IjMuMDgiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI0ODAiIHI9IjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4zIi8+PGNpcmNsZSBjeD0iMTAwLjIiIGN5PSI0NzAuMiIgcj0iNi4xNiIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjU0MCIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjMwNy41NSIgY3k9IjUzNy41NSIgcj0iMS41NCIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC40MCIvPjxjaXJjbGUgY3g9IjQ3MCIgY3k9IjU2MCIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjMyIi8+PGNpcmNsZSBjeD0iNDYzLjAiIGN5PSI1NTMuMCIgcj0iNC40IiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjI2Ii8+PGNpcmNsZSBjeD0iMjgwIiBjeT0iODAiIHI9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iMjc3LjkiIGN5PSI3Ny45IiByPSIxLjMyIiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNTYwIiBjeT0iNjAiIHI9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjQiLz48Y2lyY2xlIGN4PSI1NTguNiIgY3k9IjU4LjYiIHI9IjEiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMzIiLz48Y2lyY2xlIGN4PSIzMzAiIGN5PSIyODAiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjM1Ii8+PGNpcmNsZSBjeD0iMzI4LjI1IiBjeT0iMjc4LjI1IiByPSIxLjEiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMjgiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwMCIgcj0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMyIvPjxjaXJjbGUgY3g9IjU4LjYiIGN5PSIyOTguNiIgcj0iMSIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjQwMCIgcj0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjI4Ii8+PGNpcmNsZSBjeD0iMzk1LjgiIGN5PSIzOTUuOCIgcj0iMi42NCIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yMiIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9IjU4MCIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuNCIvPjxjaXJjbGUgY3g9IjE3OC4yNSIgY3k9IjU3OC4yNSIgcj0iMS4xIiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjMyIi8+PGNpcmNsZSBjeD0iNTUwIiBjeT0iNTkwIiByPSI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmU5ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4yOCIvPjxjaXJjbGUgY3g9IjU0Ny4yIiBjeT0iNTg3LjIiIHI9IjEuNzYiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMjIiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjIzMCIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSI4OC45NSIgY3k9IjIyOC45NSIgcj0iMSIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yOCIvPjxjaXJjbGUgY3g9IjIzMCIgY3k9IjIwMCIgcj0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMjgiLz48Y2lyY2xlIGN4PSIyMjguNiIgY3k9IjE5OC42IiByPSIxIiBmaWxsPSIjZTlmYmZmIiBvcGFjaXR5PSIwLjIyIi8+PGNpcmNsZSBjeD0iMzYwIiBjeT0iMTgwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMjIiLz48Y2lyY2xlIGN4PSIzNTIuNjUiIGN5PSIxNzIuNjUiIHI9IjQuNjIiIGZpbGw9IiNlOWZiZmYiIG9wYWNpdHk9IjAuMTgiLz48Y2lyY2xlIGN4PSI0ODAiIGN5PSIyNjAiIHI9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjI1Ii8+PGNpcmNsZSBjeD0iNDc3LjkiIGN5PSIyNTcuOSIgcj0iMS4zMiIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yMCIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjQ0MCIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZlOWZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuMyIvPjxjaXJjbGUgY3g9IjE1OC45NSIgY3k9IjQzOC45NSIgcj0iMSIgZmlsbD0iI2U5ZmJmZiIgb3BhY2l0eT0iMC4yNCIvPjwvc3ZnPg==\");\n  --dfy-corner: url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==\");\n}\n\n/* 1. Send button: iron bowl; empty when the draft is empty, rice when it has content. */\n[data-composer-card] button[class*='primary']:not([data-sending]):not(:has(> svg > rect)) {\n  width: 42px;\n  height: 40px;\n  min-width: 42px;\n  padding: 0;\n  border: none;\n  border-radius: 0;\n  background-color: transparent !important;\n  background-image: var(--dfy-bowl-empty);\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: 40px 40px;\n  box-shadow: none !important;\n  color: transparent;\n  opacity: 0.8;\n  transition: opacity 140ms ease, filter 140ms ease;\n}\n[data-composer-card] button[class*='primary']:not([data-sending]):not(:has(> svg > rect)):not(:disabled) {\n  background-image: var(--dfy-bowl-rice);\n  opacity: 1;\n}\n[data-composer-card] button[class*='primary']:not([data-sending]):not(:has(> svg > rect)) > svg {\n  display: none !important;\n}\n[data-composer-card] button[class*='primary']:not([data-sending]):not(:has(> svg > rect)):hover:not(:disabled) {\n  background-color: transparent !important;\n  filter: drop-shadow(0 0 6px rgba(255, 241, 178, 0.55));\n}\n\n/* 2. Right-side environment panel: nearly transparent, gold outline. */\n[data-session-panel] {\n  background: linear-gradient(180deg, rgba(7, 24, 27, 0.14), rgba(4, 13, 15, 0.06)) !important;\n  box-shadow: 0 0 0 1px var(--dfy-gold-line), 0 16px 38px rgba(0, 0, 0, 0.30) !important;\n}\n[data-session-panel] [data-session-panel-section] {\n  background: transparent !important;\n}\n\n/* 3. Composer: remove the black bottom seat, nearly transparent card, gold edge. */\n[data-composer-seat] {\n  background: transparent !important;\n}\n[data-composer-card] {\n  background-color: rgba(6, 17, 19, 0.10) !important;\n  background-image: linear-gradient(180deg, rgba(12, 36, 39, 0.12), rgba(4, 13, 15, 0.05));\n  border: 1px solid var(--dfy-gold-line);\n  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(255, 216, 74, 0.11) !important;\n}\n\n/* 4. Gold borders on primary surfaces. */\n:is(:dsh(ui-primitives/UserMessageBubble.bubble)) {\n  border: 1px solid rgba(255, 216, 74, 0.42);\n  background-color: color-mix(in srgb, var(--dsw-specific-bubble) var(--dfy-user-bubble-opacity, 100%), transparent) !important;\n  box-shadow: 0 0 0 1px rgba(255, 216, 74, 0.08) inset;\n}\n:is(:dsh(ui-sidebar/SidebarRoot.newSession)) {\n  border-color: var(--dfy-gold-line) !important;\n  background-color: rgba(6, 17, 19, 0.12) !important;\n  box-shadow: 0 0 15px rgba(255, 216, 74, 0.12), inset 0 0 0 1px rgba(255, 216, 74, 0.13) !important;\n}\n:is(:dsh(ui-sidebar/SidebarRoot.newSession)):hover {\n  background-color: rgba(12, 36, 39, 0.20) !important;\n}\n:is(:dsh(ui-layout/AppFrame.sidebarCol)) {\n  border-right-color: rgba(255, 216, 74, 0.42) !important;\n  box-shadow: inset -1px 0 0 rgba(255, 216, 74, 0.16);\n}\n:is(:dsh(ui-sidebar/SidebarRoot.root)) {\n  background-image: var(--dfy-corner) !important;\n  background-position: top right !important;\n  background-size: 128px 128px !important;\n  background-repeat: no-repeat !important;\n}\n.dfy-theme-brand-name {\n  color: var(--dfy-gold-bright) !important;\n  text-shadow: 0 0 12px rgba(255, 216, 74, 0.28);\n}\n\n/* 5. Sidebar small icons: gold fish, puzzle, clock, bubbles. */\n:is(:dsh(ui-sidebar/SidebarRoot.panelGlyph)) {\n  color: var(--dfy-gold) !important;\n}\n[class*='panelList'] button[aria-label='插件'] [class*='panelGlyph'] {\n  background-image: var(--dfy-icon-plugins) !important;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: contain;\n}\n[class*='panelList'] button[aria-label='自动化任务'] [class*='panelGlyph'] {\n  background-image: var(--dfy-icon-automation) !important;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: contain;\n}\n[class*='panelList'] button[aria-label='更多'] [class*='panelGlyph'] {\n  background-image: var(--dfy-icon-more) !important;\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: contain;\n}\n[class*='panelList'] button[aria-label='插件'] [class*='panelGlyph'] > *,\n[class*='panelList'] button[aria-label='自动化任务'] [class*='panelGlyph'] > *,\n[class*='panelList'] button[aria-label='更多'] [class*='panelGlyph'] > * {\n  opacity: 0 !important;\n}\n[class*='newSessionContent'] > svg {\n  display: none !important;\n}\n[class*='newSessionContent']::before {\n  content: '';\n  flex: none;\n  width: 16px;\n  height: 16px;\n  background: var(--dfy-icon-new) center / contain no-repeat;\n}\n\n/* 6. Ambient fish school and bubbles behind the UI (static for performance). */\nbody::after {\n  content: '';\n  position: fixed;\n  inset: 0;\n  z-index: -1;\n  pointer-events: none;\n  background-image: var(--dfy-fish), var(--dfy-bubbles);\n  background-size: 900px 900px, 600px 600px;\n  background-repeat: repeat, repeat;\n  background-position: 0 0, 0 0;\n  opacity: 0.55;\n}\n\n/* Replace the sidebar's closing scroll fade with a fine gold divider. */\n[class*='scrollFade'] {\n  height: 1px !important;\n  bottom: 0 !important;\n  background: linear-gradient(90deg, transparent, var(--dfy-gold-line), transparent) !important;\n}\n/* === 终末地 · 祀 / 丹青渡 theme overlay === */\n:root {\n  --dfy-gold: #ffd84a;\n  --dfy-gold-bright: #ffe98a;\n  --dfy-gold-line: rgba(255, 216, 74, 0.58);\n  --dfy-bowl-empty: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGZmY2Y3IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIzIiBmaWxsPSJyZ2JhKDcsMjQsMjcsLjYpIiBzdHJva2U9IiM4YWU5ZGMiLz4KICAgIDxwYXRoIGQ9Ik0xNyA0MmM4LTE5IDE4LTI1IDMxLTI4LTUgOC05IDE2LTExIDI0IiBvcGFjaXR5PSIuNzUiLz4KICAgIDxwYXRoIGQ9Ik0xNyA0NGM5LTUgMTgtNiAyOC0zIiBzdHJva2U9IiNmZmQ4NGEiLz4KICA8L2c+Cjwvc3ZnPgo=\");\n  --dfy-bowl-rice: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnIiBjeD0iNTAlIiBjeT0iNDAlIiByPSI2MCUiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmY2YzQiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2ZmZDg0YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdkZTBkMiIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIzIiBmaWxsPSJyZ2JhKDcsMjQsMjcsLjcpIiBzdHJva2U9IiNmZmQ4NGEiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgPHBhdGggZD0iTTE2IDQyYzgtMjAgMTgtMjYgMzItMjktNSA5LTkgMTctMTEgMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTcgNDRjMTAtNSAxOS02IDI5LTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZDg0YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQ0IiBjeT0iMTYiIHI9IjMiIGZpbGw9IiNmZmY1Y2QiLz4KPC9zdmc+Cg==\");\n  --dfy-fish: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgOTAwIj4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlOWZjZjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjI2Ij4KICAgIDxwYXRoIGQ9Ik04MCAyMDBjMTIwLTE1MCAzNzAtMTYwIDQ5MC0zMCIgc3Ryb2tlLXdpZHRoPSIzNCIvPgogICAgPHBhdGggZD0iTTcyMCAxMjBjODAgOTAgODAgMjUwIDIwIDM0MCIgc3Ryb2tlLXdpZHRoPSIxOCIvPgogICAgPHBhdGggZD0iTTEyMCA3NDBjMTIwLTcwIDI2MC0xMTAgNDAwLTkwIiBzdHJva2Utd2lkdGg9IjIyIi8+CiAgICA8cGF0aCBkPSJNNzgwIDYyMGMtNTAgOTAtMTUwIDE1MC0yNTAgMTYwIiBzdHJva2Utd2lkdGg9IjEyIi8+CiAgPC9nPgogIDxnIGZpbGw9IiM2NWQ4Y2EiIG9wYWNpdHk9Ii4yMCI+CiAgICA8cGF0aCBkPSJNMjQwIDMwMGM3MC03MCAxODAtODAgMjYwLTIwLTgwIDIwLTE2MCA0MC0yNjAgMjBaIi8+CiAgICA8cGF0aCBkPSJNNjQwIDQ3MGM1MC0zMCAxMDAtMTUgMTIwIDMwLTQwIDAtNzAtNS0xMjAtMzBaIi8+CiAgICA8cGF0aCBkPSJNMjYwIDcwMGM2MC00MCAxMzAtMzAgMTcwIDEwLTcwIDEwLTEyMCAxNS0xNzAtMTBaIi8+CiAgPC9nPgogIDxnIGZpbGw9IiNmZmQ4NGEiIG9wYWNpdHk9Ii40MCI+CiAgICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSIzMzAiIHI9IjUiLz48Y2lyY2xlIGN4PSI3MTAiIGN5PSIyNTAiIHI9IjQiLz48Y2lyY2xlIGN4PSI1NjAiIGN5PSI3MzAiIHI9IjMiLz48Y2lyY2xlIGN4PSI4MjAiIGN5PSI1MjAiIHI9IjQiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSI2MjAiIHI9IjIuNSIvPgogIDwvZz4KPC9zdmc+Cg==\");\n  --dfy-bubbles: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIj4KICA8ZyBmaWxsPSIjZmZkODRhIiBvcGFjaXR5PSIuNDQiPgogICAgPHBhdGggZD0iTTgwIDkwbDMgOCA4IDMtOCAzLTMgOC0zLTgtOC0zIDgtM1oiLz4KICAgIDxwYXRoIGQ9Ik00NDAgMTUwbDIgNS41IDUuNSAyLTUuNSAyLTIgNS41LTItNS41LTUuNS0yIDUuNS0yWiIvPgogICAgPHBhdGggZD0iTTUyMCA0MzBsMi4zIDYuNCA2LjIgMi4xLTYuMiAyLTIuMyA2LjQtMi4yLTYuNC02LjItMiA2LjItMi4xWiIvPgogICAgPGNpcmNsZSBjeD0iMjUwIiBjeT0iMzYwIiByPSIyLjQiLz48Y2lyY2xlIGN4PSIzNjAiIGN5PSI0NzAiIHI9IjEuOCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjUwMCIgcj0iMiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjNjVkOGNhIiBvcGFjaXR5PSIuMzAiPgogICAgPGNpcmNsZSBjeD0iNzAiIGN5PSIzMDAiIHI9IjIiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI5MCIgcj0iMS41Ii8+PGNpcmNsZSBjeD0iNTYwIiBjeT0iMzAwIiByPSIyLjIiLz48Y2lyY2xlIGN4PSIxOTAiIGN5PSIyMjAiIHI9IjEuMyIvPjxjaXJjbGUgY3g9IjQ4MCIgY3k9IjU2MCIgcj0iMS44Ii8+CiAgPC9nPgo8L3N2Zz4K\");\n  --dfy-corner: url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==\");\n  --dfy-icon-new: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjZlZmU3IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNNSAxOWM2LTEgMTAtNSAxMy0xMi02IDEtMTAgNC0xMiA4LTEgMi0xIDMtMSA0WiIgZmlsbD0icmdiYSgyNTUsMjE2LDc0LC4xNikiLz4KICA8cGF0aCBkPSJNNyAxNmMzLTQgNi02IDEwLThNMTggM3Y1TTE1LjUgNS41aDUiLz4KPC9zdmc+Cg==\");\n  --dfy-icon-plugins: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjZlZmU3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI4LjUiIGZpbGw9InJnYmEoMTAxLDIxNiwyMDIsLjEwKSIvPgogIDxwYXRoIGQ9Ik03IDE1YzItNSA1LTggMTAtOS0xIDMtMSA1LTEgNyIgc3Ryb2tlPSIjZmZkODRhIi8+CiAgPGNpcmNsZSBjeD0iMTAiIGN5PSI5IiByPSIxIiBmaWxsPSIjZmZkODRhIiBzdHJva2U9Im5vbmUiLz4KPC9zdmc+Cg==\");\n  --dfy-icon-automation: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjZlZmU3IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNNCAxNmMzLTUgNi03IDEwLTcgMyAwIDUgMSA2IDMtMiAxLTQgMS02IDEtMyAwLTYgMi04IDUiIGZpbGw9InJnYmEoMTAxLDIxNiwyMDIsLjEyKSIvPgogIDxjaXJjbGUgY3g9IjE3IiBjeT0iNyIgcj0iMi4yIiBzdHJva2U9IiNmZmQ4NGEiLz4KICA8cGF0aCBkPSJNNSAyMGM0LTEgOC0yIDEyLTUiIHN0cm9rZT0iI2ZmZDg0YSIgb3BhY2l0eT0iLjciLz4KPC9zdmc+Cg==\");\n  --dfy-icon-more: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjZlZmU3IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI4LjIiLz4KICA8Y2lyY2xlIGN4PSI4LjUiIGN5PSIxMiIgcj0iMS4yIiBmaWxsPSIjZmZkODRhIiBzdHJva2U9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxLjIiIGZpbGw9IiNlYWZmZmIiIHN0cm9rZT0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjE1LjUiIGN5PSIxMiIgcj0iMS4yIiBmaWxsPSIjNjVkOGNhIiBzdHJva2U9Im5vbmUiLz4KPC9zdmc+Cg==\");\n}\nbody::after { opacity: 0.36 !important; }\n"
+  },
+  "preset": {
+    "labels": {
+      "workspace": "丹青渡",
+      "newSession": "落笔新章",
+      "plugins": "插件",
+      "automation": "自动化任务",
+      "more": "更多"
+    },
+    "backgroundMotion": true,
+    "dynamicBackdropPaused": false,
+    "dynamicBackdropVolume": 0,
+    "inlineCodeInvert": true,
+    "backgroundEffect": "static",
+    "borderColor": "#ffd84a",
+    "cornerColor": "#ffd84a",
+    "brandAlign": "center",
+    "environmentGlassBlur": 4,
+    "composerGlassBlur": 8,
+    "rightSidebarButtonOpacity": 22,
+    "settingsBackgroundBlur": 4,
+    "settingsBackgroundOpacity": 78,
+    "settingsCardOpacity": 18,
+    "settingsCardBlur": 0,
+    "settingsNavActiveBgOpacity": 100,
+    "settingsNavActiveBgBlur": 0,
+    "selectedOptionBgOpacity": 100,
+    "selectedOptionBgBlur": 0,
+    "settingsInputBgOpacity": 100,
+    "settingsInputBgBlur": 0,
+    "changedFilesOpacity": 100,
+    "changedFilesBlur": 0,
+    "userBubbleOpacity": 24,
+    "composerBorderColor": "#ffd84a",
+    "composerBorderOpacity": 58,
+    "composerPlusBgOpacity": 100,
+    "composerPlusIconOpacity": 100,
+    "composerPlusBgBlur": 0,
+    "uiColors": {
+      "settingsNavActiveBg": "#103b3f",
+      "settingsNavActiveText": "",
+      "settingsNavIdleText": "",
+      "settingsNavHoverBg": "",
+      "selectedOptionBg": "#113b3f",
+      "selectedOptionBorder": "#ffd84a",
+      "settingsCardBg": "",
+      "settingsCardBorder": "",
+      "settingsInputBg": "",
+      "settingsInputBorder": "",
+      "settingsTextPrimary": "",
+      "settingsTextSecondary": "",
+      "settingsTextMuted": "",
+      "settingsButtonBg": "",
+      "settingsButtonBorder": "",
+      "settingsButtonText": "",
+      "changedFilesFill": "",
+      "changedFilesBorder": "",
+      "composerPlusBg": "#2b7f84",
+      "composerPlusIcon": "#ffe36e",
+      "sidebarToggleColor": "",
+      "sessionPanelToggleColor": "",
+      "headerMoreColor": "",
+      "sidebarMoreColor": "",
+      "statsTextColor": "",
+      "contextMeterColor": "",
+      "viewTabsColor": "",
+      "sentMessageTimeColor": "#ffd84a",
+      "sentMessageActionColor": "#7ce0d0",
+      "environmentTitleColor": "#ffd84a",
+      "backgroundJobsTitleColor": "#ffd84a",
+      "environmentFileIconColor": "#ffd84a",
+      "environmentFileTimeColor": "#ffd84a",
+      "environmentTextColor": "",
+      "environmentRowHoverBgColor": "",
+      "sidebarSessionTextColor": "",
+      "sidebarSessionHoverBgColor": "",
+      "conversationTextColor": "",
+      "conversationBlockBgColor": "",
+      "inlineCodeBgColor": "",
+      "inlineCodeTextColor": "",
+      "codeBlockBgColor": "",
+      "tooltipBgColor": "",
+      "tooltipTextColor": ""
+    },
+    "brandLogoSize": 42,
+    "brandLogoShape": "circle",
+    "brandLogoFrame": true,
+    "brandLogoBow": false,
+    "brandLogoFrameColor": "#ffd84a",
+    "brandLogoBowColor": "#65d8ca",
+    "modeNames": {
+      "standard": "",
+      "chat": "",
+      "ptc": "",
+      "minimal": "",
+      "cordis": ""
+    },
+    "accessNames": {
+      "readOnly": "",
+      "workspaceWrite": "",
+      "fullAccess": "",
+      "auto": ""
+    },
+    "settingsNavNames": {
+      "account": "",
+      "general": "",
+      "models": "",
+      "agentPresets": "",
+      "remoteConnection": "",
+      "workshop": ""
+    },
+    "accountMenuNames": {
+      "settings": "",
+      "contact": "",
+      "signOut": "",
+      "signIn": ""
+    },
+    "accountMenuBg": "#1e5f63",
+    "accountMenuBgOpacity": 8,
+    "accountMenuBgBlur": 5,
+    "workspaceHeaderColors": {
+      "title": "#ffe36e",
+      "search": "#f4fffb",
+      "viewOptions": "#f4fffb",
+      "add": "#c8f3ea"
+    },
+    "modeShowSuffix": true,
+    "accessShowSuffix": true,
+    "beautifyAdjustMode": true,
+    "userAvatarShape": "circle",
+    "userAvatarFrame": true,
+    "userAvatarFrameColor": "#73ded2",
+    "globalFontColor": "",
+    "globalBlockBgColor": "",
+    "userNameplate": {
+      "enabled": false,
+      "background": "",
+      "backgroundOpacity": 0,
+      "text": "",
+      "borderColor": "#deba75"
+    },
+    "taskPanelBg": "#1f4f55",
+    "taskPanelBgOpacity": 21,
+    "taskPanelBgBlur": 12,
+    "thinking": {
+      "phrases": "正在研墨，别催…；墨龙还在打盹；这一笔，落向哪里呢？",
+      "showTimer": true,
+      "iconHeight": 40
+    },
+    "badge": {
+      "enabled": false,
+      "background": "#ffd84a",
+      "text": "#061014",
+      "backgroundOpacity": 85,
+      "borderColor": "#8ae9dc",
+      "position": "center",
+      "autoLength": false,
+      "length": 157
+    }
+  },
+  "assets": {
+    "themeBackdrop": "assets/themeBackdrop.webp",
+    "themeBackdropDynamic": "assets/si-dynamic.mp4",
+    "brandLogo": "assets/brandLogo.webp",
+    "heroImage": "assets/heroImage.webp",
+    "settingsBackground": "assets/settingsBackground.webp",
+    "brandFont": "assets/ZCOOLKuaiLe-Regular.ttf",
+    "rightGuideFilesIcon": "assets/right-guide-files.svg",
+    "rightGuideTerminalIcon": "assets/right-guide-terminal.svg",
+    "rightGuideMoreIcon": "assets/right-guide-more.svg",
+    "statusIcon": "assets/status-seal.svg",
+    "composerSendSending": "assets/send-sending.svg",
+    "composerSendStop": "assets/send-stop.svg",
+    "suffixSwitchIcon": "assets/suffix-switch.svg"
+  }
+}

@@ -98,3 +98,10 @@
 
 - 角色主视觉与壁纸：米哈游《崩坏：星穹铁道》官方角色视觉图（Cyrene splash art），版权归 miHoYo / HoYoverse 所有；经 Pixground 公开页面获取并处理为 WebP：<https://www.pixground.com/wallpapers/p8cEKwjuju/cyrene-honkai-star-rail-4k-wallpaper>。仅作个人界面美化。
 - 其他图标、装饰与 CSS 叠加由本主题专门绘制，未使用 AI 生图；详见 `theme/ai-presets/cyrene-hsr/CREDITS.md`。
+
+## AI 主题「终末地·祀」
+
+- 角色：祀（Si），《明日方舟：终末地》，角色与官方美术版权归鹰角网络所有。
+- 官方透明立绘：萌娘百科共享文件「终末地立绘 祀.png」：<https://commons.moegirl.org.cn/File:%E7%BB%88%E6%9C%AB%E5%9C%B0%E7%AB%8B%E7%BB%98_%E7%A5%80.png>。
+- 动态壁纸/静态背景：元气壁纸「祀明日方舟：终末地」，作者「笑对人生a」，<https://bizhi.cheetahfun.com/dn/pd765387.html>；使用公开 1080p 动态预览，裁去水印、静音循环。
+- 其他图标、印章、墨迹与金粉装饰为本主题专门绘制，未使用 AI 生图。详见 `theme/ai-presets/endfield-si/CREDITS.md`。
