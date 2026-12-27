@@ -363,7 +363,7 @@ window.__ModuleLoader__.load({
         'adjust.button': '改',
         'adjust.buttonTitle': '调整此处设置',
         'theme.builtin': '内置',
-        'theme.backdrop.title': '主页壁纸',
+        'theme.backdrop.title': '主页背景',
         'theme.backdrop.image': '壁纸图片',
         'theme.backdrop.imageHint': '铺满整个界面的主背景图；留空时只使用主题配色。',
         'theme.backdrop.fit': '铺放方式',
@@ -663,8 +663,14 @@ window.__ModuleLoader__.load({
         'badge.length': '铭牌长度',
         'badge.lengthHint': '关闭上方的「自动长度」后生效；数值是整块铭牌的宽度，超过左侧栏可用空间时会受限。',
         'badge.hint': '在「名称样式」选择「铭牌」后生效。自动长度时文字居中；固定长度拉长后，文字会自动拉开字距贴近两侧边框。整块铭牌的位置和长度仍可单独调整。',
-        'userAvatar.title': '用户头像与铭牌',
-        'userAvatar.hint': '调整左下角账户头像的头像框和用户名铭牌外观。用户名由 DSH 账户决定，不能在这里修改文字，只能更换显示字体。',
+        'themeNameplate.title': '主题铭牌',
+        'themeNameplate.hint': '主题铭牌的文字、字体、样式、背景图片、位置和配色都在这里统一设置；用户铭牌使用独立的一套设置。',
+        'details.title': '界面细节',
+        'details.hint': '边框颜色、侧栏右上角角饰和我的消息气泡统一放在这里。',
+        'backgrounds.title': '页面与面板背景',
+        'backgrounds.hint': '右上角环境侧栏、消息框、右侧大侧栏和设置面板的背景图、模糊及相关控件统一放在这里。',
+        'userAvatar.title': '用户头像',
+        'userAvatar.hint': '调整左下角账户头像的形状和头像框；用户名铭牌在下方「用户铭牌」卡片中独立设置。',
         'userAvatar.shape': '用户头像形状',
         'userAvatar.frame': '用户头像框',
         'userAvatar.frameToggle': '显示用户头像框',
@@ -686,6 +692,8 @@ window.__ModuleLoader__.load({
         'userAvatar.nameplateBorder': '用户名铭牌边框颜色',
         'userAvatar.nameplateImage': '用户名铭牌背景图片',
         'userAvatar.nameplateImageHint': '上传后使用这张图片作为用户名铭牌背景；上下边框和背景色会停用，文字与字体仍保留。用户名始终使用 DSH 账号名称，不能改名。未上传时使用无雕纹的简洁铭牌样式。',
+        'userNameplate.title': '用户铭牌',
+        'userNameplate.hint': '用户铭牌与主题铭牌样式互相独立。用户名由 DSH 账号决定，不能改名；字体留空时跟随全局字体。',
         'todoPanel.title': '任务栏',
         'todoPanel.hint': '输入框上方「任务」面板的背景色、不透明度和背景模糊。',
         'todoPanel.background': '任务栏背景色',
@@ -743,7 +751,7 @@ window.__ModuleLoader__.load({
         'adjust.button': '✎',
         'adjust.buttonTitle': 'Adjust these settings',
         'theme.builtin': 'Built in',
-        'theme.backdrop.title': 'Main wallpaper',
+        'theme.backdrop.title': 'Home background',
         'theme.backdrop.image': 'Wallpaper image',
         'theme.backdrop.imageHint': 'Main background image behind the entire interface; leave empty to use the preset palette alone.',
         'theme.backdrop.fit': 'Fit',
@@ -1043,8 +1051,14 @@ window.__ModuleLoader__.load({
         'badge.length': 'Nameplate length',
         'badge.lengthHint': 'Active after turning off “Automatic length” above; this is the full nameplate width, limited by the sidebar’s available space.',
         'badge.hint': 'Applies when Name style is set to “Badge”. Text is centered in automatic mode; when the fixed length is stretched, the characters spread out to meet both side frames. The whole plate position and length are adjustable.',
-        'userAvatar.title': 'User avatar & nameplate',
-        'userAvatar.hint': 'Adjust the avatar frame and username nameplate of the account area in the lower-left corner. The username comes from the DSH account and cannot be edited here; only its display font can be changed.',
+        'themeNameplate.title': 'Theme nameplate',
+        'themeNameplate.hint': 'The theme nameplate text, font, style, background image, position, and colors are all set here; the user nameplate has its own independent settings.',
+        'details.title': 'Interface details',
+        'details.hint': 'Border color, sidebar corner ornament, and the My message bubble are grouped here.',
+        'backgrounds.title': 'Page and panel backgrounds',
+        'backgrounds.hint': 'The top-right environment panel, message box, large right sidebar, and settings panel backgrounds, blur, and related controls are grouped here.',
+        'userAvatar.title': 'User avatar',
+        'userAvatar.hint': 'Adjust the lower-left account avatar shape and frame; the username nameplate is configured separately in the User nameplate card below.',
         'userAvatar.shape': 'User avatar shape',
         'userAvatar.frame': 'User avatar frame',
         'userAvatar.frameToggle': 'Show user avatar frame',
@@ -1066,6 +1080,8 @@ window.__ModuleLoader__.load({
         'userAvatar.nameplateBorder': 'Username nameplate border color',
         'userAvatar.nameplateImage': 'Username nameplate background image',
         'userAvatar.nameplateImageHint': 'Uses this image as the username nameplate background; the top/bottom rails and background color are disabled while the text and font stay. The name is always the DSH account name and cannot be edited. Without an image, the default is the plain nameplate without carvings.',
+        'userNameplate.title': 'User nameplate',
+        'userNameplate.hint': 'The user nameplate style is independent of the theme nameplate. The username comes from the DSH account and cannot be edited; an empty font follows the global font.',
         'todoPanel.title': 'Task bar',
         'todoPanel.hint': 'Background color, opacity, and background blur of the Task panel above the composer.',
         'todoPanel.background': 'Task bar background color',
@@ -4873,8 +4889,8 @@ ${selector} > * {
         }
       }
       apply('[class*="brandIdentity"]', 'logo', 'end')
-      apply('.dfy-theme-brand-name[data-badge]', 'badge', 'right', '', { parent: true })
-      apply('.dfy-theme-brand-name:not([data-badge])', 'brand', 'right')
+      apply('.dfy-theme-brand-name[data-badge]', 'brand', 'right', 'badge', { parent: true })
+      apply('.dfy-theme-brand-name:not([data-badge])', 'brand', 'right', 'text')
       apply('.dfy-theme-logo-frame', 'logo', 'right', '', {
         skip: (element) => Boolean(element.closest('[class*="brandIdentity"]') || element.closest('[data-shortcut-modal="settings"]')),
       })
@@ -4885,11 +4901,12 @@ ${selector} > * {
       apply('button[data-signed-out]', 'userAvatar', 'end', '', {
         skip: (element) => element.getAttribute('data-signed-out') === 'true',
       })
+      apply('.dfy-user-avatar-name', 'userNameplate', 'right')
       apply('body [data-composer-card] button[class*="add"]', 'colors', 'left', 'composerPlus')
       apply('body [data-composer-card] button[class*="primary"]', 'sendButton', 'right')
       apply('[data-testid="todo-panel"]', 'todoPanel', 'right')
-      apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [data-sidebar-right-guide-entry]', 'mainRightBar', 'end')
-      apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button', 'mainRightBar', 'end')
+      apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [data-sidebar-right-guide-entry]', 'backgrounds', 'end', 'mainRightBar')
+      apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button', 'backgrounds', 'end', 'mainRightBar')
       apply('[data-chat-running] [class*="runningContent"]', 'thinking', 'right')
       apply('[data-shortcut-modal="settings"] nav button', 'settingsNav', 'end')
       apply('[data-shortcut-modal="settings"] .dfy-studio-theme-actions', 'colors', 'end', 'settingsButtons')
@@ -6951,7 +6968,7 @@ ${selector} > * {
             })
           )
         ),
-        h(StudioCard, { title: t('theme.backdrop.title') },
+        h(StudioCard, { title: t('theme.backdrop.title'), card: 'homeBackground' },
           assetField('themeBackdrop', assets.themeBackdrop, t('theme.backdrop.image'), t('theme.backdrop.imageHint')),
           h(FieldRow, { label: t('theme.backdrop.fit') },
             h(SegmentedControl, {
@@ -6982,6 +6999,17 @@ ${selector} > * {
               editHint: t('range.editHint'),
               onChange: (value) => setThemeBackdropValue('opacity', value),
             })
+          ),
+          h('h3', { className: 'dfy-studio-subhead' }, t('look.title')),
+          h(FieldRow, { label: t('look.motion'), hint: t('look.motionHint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.backgroundMotion,
+                'aria-label': t('look.motion'),
+                onChange: (event) => setTopValue('backgroundMotion', event.target.checked),
+              })
+            )
           )
         ),
         h(StudioCard, { title: t('theme.hero.title') },
@@ -7086,7 +7114,9 @@ ${selector} > * {
             })
           )
         ),
-        h(StudioCard, { title: t('brand.title'), card: 'brand' },
+        h(StudioCard, { title: t('themeNameplate.title'), card: 'brand' },
+          h('p', { className: 'dfy-studio-hint' }, t('themeNameplate.hint')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'text' }, t('brand.title')),
           h(FieldRow, { label: t('theme.brand.name'), hint: t('theme.brand.nameHint') },
             h('input', {
               type: 'text',
@@ -7128,21 +7158,92 @@ ${selector} > * {
               onChange: (value) => setTopValue('brandAlign', value),
             })
           ),
-          fontField('brandFont', brandFont, t('brand.font'), t('brand.fontHint'), t('brand.fontSample'), '"DFY Brand Font", serif')
-        ),
-        h(StudioCard, { title: t('look.title') },
-          h(FieldRow, { label: t('look.motion'), hint: t('look.motionHint') },
+          fontField('brandFont', brandFont, t('brand.font'), t('brand.fontHint'), t('brand.fontSample'), '"DFY Brand Font", serif'),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'badge' }, t('badge.title')),
+          h('p', { className: 'dfy-studio-hint' }, t('badge.hint')),
+          assetField('brandNameplateImage', brandNameplateImage, t('badge.image'), t('badge.imageHint')),
+          h(FieldRow, { label: t('badge.enable'), hint: t('badge.enableHint') },
             h('label', { className: 'dfy-studio-check' },
               h('input', {
                 type: 'checkbox',
-                checked: settings.backgroundMotion,
-                'aria-label': t('look.motion'),
-                onChange: (event) => setTopValue('backgroundMotion', event.target.checked),
+                checked: settings.badge.enabled,
+                'aria-label': t('badge.enable'),
+                onChange: (event) => setBadgeValue('enabled', event.target.checked),
               })
             )
+          ),
+          h(FieldRow, { label: t('badge.position'), hint: t('badge.positionHint') },
+            h(SegmentedControl, {
+              value: settings.badge.position,
+              label: t('badge.position'),
+              options: [
+                { value: 'left', label: t('position.left') },
+                { value: 'center', label: t('position.center') },
+                { value: 'right', label: t('position.right') },
+              ],
+              onChange: (value) => setBadgeValue('position', value),
+            })
+          ),
+          h(FieldRow, { label: t('badge.autoLength'), hint: t('badge.autoLengthHint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.badge.autoLength,
+                'aria-label': t('badge.autoLength'),
+                onChange: (event) => setBadgeValue('autoLength', event.target.checked),
+              })
+            )
+          ),
+          h(FieldRow, { label: t('badge.length'), hint: t('badge.lengthHint') },
+            h(RangeControl, {
+              value: settings.badge.length,
+              min: 120, max: 320, step: 1, unit: 'px',
+              label: t('badge.length'),
+              editHint: t('range.editHint'),
+              disabled: settings.badge.autoLength,
+              onChange: (value) => setBadgeValue('length', value),
+            })
+          ),
+          h(FieldRow, { label: t('badge.background') },
+            h(ColorField, {
+              t,
+              label: t('badge.background'),
+              value: settings.badge.background,
+              palette: colorPalette,
+              onChange: (value) => setBadgeValue('background', value),
+            })
+          ),
+          h(FieldRow, { label: t('badge.opacity'), hint: t('badge.opacityHint') },
+            h(RangeControl, {
+              value: settings.badge.backgroundOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('badge.opacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setBadgeValue('backgroundOpacity', value),
+            })
+          ),
+          h(FieldRow, { label: t('badge.text') },
+            h(ColorField, {
+              t,
+              label: t('badge.text'),
+              value: settings.badge.text,
+              palette: colorPalette,
+              onChange: (value) => setBadgeValue('text', value),
+            })
+          ),
+          h(FieldRow, { label: t('badge.border'), hint: t('badge.borderHint') },
+            h(ColorField, {
+              t,
+              label: t('badge.border'),
+              value: settings.badge.borderColor,
+              palette: colorPalette,
+              onChange: (value) => setBadgeValue('borderColor', value),
+            })
           )
         ),
-        h(StudioCard, { title: t('border.title') },
+        h(StudioCard, { title: t('details.title'), card: 'details' },
+          h('p', { className: 'dfy-studio-hint' }, t('details.hint')),
+          h('h3', { className: 'dfy-studio-subhead' }, t('border.title')),
           h(FieldRow, { label: t('border.color'), hint: t('border.hint') },
             h(ColorField, {
               t,
@@ -7151,9 +7252,8 @@ ${selector} > * {
               palette: colorPalette,
               onChange: (value) => setTopValue('borderColor', value),
             })
-          )
-        ),
-        h(StudioCard, { title: t('corner.title') },
+          ),
+          h('h3', { className: 'dfy-studio-subhead' }, t('corner.title')),
           h(FieldRow, { label: t('corner.color'), hint: t('corner.colorHint') },
             h(ColorField, {
               t,
@@ -7163,9 +7263,8 @@ ${selector} > * {
               onChange: (value) => setTopValue('cornerColor', value),
             })
           ),
-          assetField('cornerBackground', cornerBackground, t('corner.image'), t('corner.imageHint'))
-        ),
-        h(StudioCard, { title: t('bubble.title') },
+          assetField('cornerBackground', cornerBackground, t('corner.image'), t('corner.imageHint')),
+          h('h3', { className: 'dfy-studio-subhead' }, t('bubble.title')),
           h(FieldRow, { label: t('bubble.opacity'), hint: t('bubble.hint') },
             h(RangeControl, {
               value: settings.userBubbleOpacity,
@@ -7261,6 +7360,9 @@ ${selector} > * {
             })
           ),
           assetField('userAvatarFrameImage', userAvatarFrameImage, t('userAvatar.frameImage'), t('userAvatar.frameImageHint'), 'dfy-studio-icon-preview'),
+        ),
+        h(StudioCard, { title: t('userNameplate.title'), card: 'userNameplate' },
+          h('p', { className: 'dfy-studio-hint' }, t('userNameplate.hint')),
           h(FieldRow, { label: t('userAvatar.nameplate'), hint: t('userAvatar.nameplateToggleHint') },
             h(SwitchControl, {
               checked: settings.userNameplate.enabled,
@@ -7451,7 +7553,9 @@ ${selector} > * {
           ),
           assetField('statusFrameImage', statusFrameImage, t('thinking.iconFrameImage'), t('thinking.iconFrameImageHint'), 'dfy-studio-icon-preview')
         ),
-        h(StudioCard, { title: t('right.title') },
+        h(StudioCard, { title: t('backgrounds.title'), card: 'backgrounds' },
+          h('p', { className: 'dfy-studio-hint' }, t('backgrounds.hint')),
+          h('h3', { className: 'dfy-studio-subhead' }, t('right.title')),
           assetField('rightPanelBackground', environmentBackground, t('right.background'), t('right.backgroundHint')),
           h(FieldRow, { label: t('right.blur'), hint: t('right.blurHint') },
             h(RangeControl, {
@@ -7461,9 +7565,8 @@ ${selector} > * {
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('environmentGlassBlur', value),
             })
-          )
-        ),
-        h(StudioCard, { title: t('messageBox.title') },
+          ),
+          h('h3', { className: 'dfy-studio-subhead' }, t('messageBox.title')),
           assetField('composerBackground', composerBackground, t('messageBox.background'), t('messageBox.backgroundHint')),
           h(FieldRow, { label: t('messageBox.blur'), hint: t('messageBox.blurHint') },
             h(RangeControl, {
@@ -7472,6 +7575,40 @@ ${selector} > * {
               label: t('messageBox.blur'),
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('composerGlassBlur', value),
+            })
+          ),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'mainRightBar' }, t('mainRightBar.title')),
+          assetField('rightSidebarBackground', rightSidebarBackground, t('mainRightBar.background'), t('mainRightBar.backgroundHint')),
+          assetField('rightGuideFilesIcon', rightGuideFilesIcon, t('mainRightBar.filesIcon'), t('mainRightBar.filesIconHint')),
+          assetField('rightGuideTerminalIcon', rightGuideTerminalIcon, t('mainRightBar.terminalIcon'), t('mainRightBar.terminalIconHint')),
+          assetField('rightGuideMoreIcon', rightGuideMoreIcon, t('mainRightBar.moreIcon'), t('mainRightBar.moreIconHint')),
+          h(FieldRow, { label: t('mainRightBar.buttons'), hint: t('mainRightBar.buttonsHint') },
+            h(RangeControl, {
+              value: settings.rightSidebarButtonOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('mainRightBar.buttons'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('rightSidebarButtonOpacity', value),
+            })
+          ),
+          h('h3', { className: 'dfy-studio-subhead' }, t('settingsPanel.title')),
+          assetField('settingsBackground', settingsBackground, t('settingsPanel.background'), t('settingsPanel.backgroundHint')),
+          h(FieldRow, { label: t('settingsPanel.blur'), hint: t('settingsPanel.blurHint') },
+            h(RangeControl, {
+              value: settings.settingsBackgroundBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('settingsPanel.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('settingsBackgroundBlur', value),
+            })
+          ),
+          h(FieldRow, { label: t('settingsPanel.cardOpacity'), hint: t('settingsPanel.cardOpacityHint') },
+            h(RangeControl, {
+              value: settings.settingsCardOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('settingsPanel.cardOpacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('settingsCardOpacity', value),
             })
           )
         ),
@@ -7532,42 +7669,6 @@ ${selector} > * {
             assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('settingsNav.icon')}`, t('settingsNav.iconHint'), 'dfy-studio-icon-preview')
           ))
         ),
-        h(StudioCard, { title: t('mainRightBar.title'), card: 'mainRightBar' },
-          assetField('rightSidebarBackground', rightSidebarBackground, t('mainRightBar.background'), t('mainRightBar.backgroundHint')),
-          assetField('rightGuideFilesIcon', rightGuideFilesIcon, t('mainRightBar.filesIcon'), t('mainRightBar.filesIconHint')),
-          assetField('rightGuideTerminalIcon', rightGuideTerminalIcon, t('mainRightBar.terminalIcon'), t('mainRightBar.terminalIconHint')),
-          assetField('rightGuideMoreIcon', rightGuideMoreIcon, t('mainRightBar.moreIcon'), t('mainRightBar.moreIconHint')),
-          h(FieldRow, { label: t('mainRightBar.buttons'), hint: t('mainRightBar.buttonsHint') },
-            h(RangeControl, {
-              value: settings.rightSidebarButtonOpacity,
-              min: 0, max: 100, step: 1, unit: '%',
-              label: t('mainRightBar.buttons'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('rightSidebarButtonOpacity', value),
-            })
-          )
-        ),
-        h(StudioCard, { title: t('settingsPanel.title') },
-          assetField('settingsBackground', settingsBackground, t('settingsPanel.background'), t('settingsPanel.backgroundHint')),
-          h(FieldRow, { label: t('settingsPanel.blur'), hint: t('settingsPanel.blurHint') },
-            h(RangeControl, {
-              value: settings.settingsBackgroundBlur,
-              min: 0, max: 24, step: 1, unit: 'px',
-              label: t('settingsPanel.blur'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('settingsBackgroundBlur', value),
-            })
-          ),
-          h(FieldRow, { label: t('settingsPanel.cardOpacity'), hint: t('settingsPanel.cardOpacityHint') },
-            h(RangeControl, {
-              value: settings.settingsCardOpacity,
-              min: 0, max: 100, step: 1, unit: '%',
-              label: t('settingsPanel.cardOpacity'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setTopValue('settingsCardOpacity', value),
-            })
-          )
-        ),
         h(StudioCard, { title: t('changedFiles.title') },
           h(FieldRow, { label: t('changedFiles.opacity'), hint: t('changedFiles.opacityHint') },
             h(RangeControl, {
@@ -7585,88 +7686,6 @@ ${selector} > * {
               label: t('changedFiles.blur'),
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('changedFilesBlur', value),
-            })
-          )
-        ),
-        h(StudioCard, { title: t('badge.title'), card: 'badge' },
-          h('p', { className: 'dfy-studio-hint' }, t('badge.hint')),
-          assetField('brandNameplateImage', brandNameplateImage, t('badge.image'), t('badge.imageHint')),
-          h(FieldRow, { label: t('badge.enable'), hint: t('badge.enableHint') },
-            h('label', { className: 'dfy-studio-check' },
-              h('input', {
-                type: 'checkbox',
-                checked: settings.badge.enabled,
-                'aria-label': t('badge.enable'),
-                onChange: (event) => setBadgeValue('enabled', event.target.checked),
-              })
-            )
-          ),
-          h(FieldRow, { label: t('badge.position'), hint: t('badge.positionHint') },
-            h(SegmentedControl, {
-              value: settings.badge.position,
-              label: t('badge.position'),
-              options: [
-                { value: 'left', label: t('position.left') },
-                { value: 'center', label: t('position.center') },
-                { value: 'right', label: t('position.right') },
-              ],
-              onChange: (value) => setBadgeValue('position', value),
-            })
-          ),
-          h(FieldRow, { label: t('badge.autoLength'), hint: t('badge.autoLengthHint') },
-            h('label', { className: 'dfy-studio-check' },
-              h('input', {
-                type: 'checkbox',
-                checked: settings.badge.autoLength,
-                'aria-label': t('badge.autoLength'),
-                onChange: (event) => setBadgeValue('autoLength', event.target.checked),
-              })
-            )
-          ),
-          h(FieldRow, { label: t('badge.length'), hint: t('badge.lengthHint') },
-            h(RangeControl, {
-              value: settings.badge.length,
-              min: 120, max: 320, step: 1, unit: 'px',
-              label: t('badge.length'),
-              editHint: t('range.editHint'),
-              disabled: settings.badge.autoLength,
-              onChange: (value) => setBadgeValue('length', value),
-            })
-          ),
-          h(FieldRow, { label: t('badge.background') },
-            h(ColorField, {
-              t,
-              label: t('badge.background'),
-              value: settings.badge.background,
-              palette: colorPalette,
-              onChange: (value) => setBadgeValue('background', value),
-            })
-          ),
-          h(FieldRow, { label: t('badge.opacity'), hint: t('badge.opacityHint') },
-            h(RangeControl, {
-              value: settings.badge.backgroundOpacity,
-              min: 0, max: 100, step: 1, unit: '%',
-              label: t('badge.opacity'),
-              editHint: t('range.editHint'),
-              onChange: (value) => setBadgeValue('backgroundOpacity', value),
-            })
-          ),
-          h(FieldRow, { label: t('badge.text') },
-            h(ColorField, {
-              t,
-              label: t('badge.text'),
-              value: settings.badge.text,
-              palette: colorPalette,
-              onChange: (value) => setBadgeValue('text', value),
-            })
-          ),
-          h(FieldRow, { label: t('badge.border'), hint: t('badge.borderHint') },
-            h(ColorField, {
-              t,
-              label: t('badge.border'),
-              value: settings.badge.borderColor,
-              palette: colorPalette,
-              onChange: (value) => setBadgeValue('borderColor', value),
             })
           )
         ),
