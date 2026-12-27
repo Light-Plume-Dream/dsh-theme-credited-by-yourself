@@ -103,3 +103,17 @@ a new theme does not silently point at the previous theme's dynamic asset.
   wallpaper; `node scripts/sync-theme.mjs` embeds it into the generated client data because
   the static package-asset route serves images and fonts only. Keep dynamic files reasonably
   small (prefer a 1080p, short loop).
+
+## Right sidebar consistency
+
+The large right sidebar (the environment panel) must be checked while **expanded**, not only
+when the theme is previewed in settings.
+
+- Set `rightSidebarBackground` to a dedicated image or, when it should match the settings
+  panel, the same image as `settingsBackground`.
+- Set `rightSidebarBackgroundBlur` and `rightSidebarBackgroundOpacity` deliberately; use the
+  settings-panel values as a baseline when reusing its image.
+- Do not add custom CSS that moves or restyles the DSH split, fullscreen, or collapse
+  controls. The plugin owns their adjust-button placement: split/fullscreen share an
+  adjust button to the left of split, and the collapse control has its own adjust button
+  below it.

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "id": "cyrene-hsr",
   "name": "星穹铁道·昔涟",
   "theme": {
@@ -381,7 +381,9 @@
       "position": "center",
       "autoLength": false,
       "length": 157
-    }
+    },
+    "rightSidebarBackgroundBlur": 2,
+    "rightSidebarBackgroundOpacity": 100
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",
@@ -395,6 +397,7 @@
     "statusIcon": "assets/status-star.svg",
     "composerSendSending": "assets/send-sending.svg",
     "composerSendStop": "assets/send-stop.svg",
-    "suffixSwitchIcon": "assets/suffix-switch.svg"
+    "suffixSwitchIcon": "assets/suffix-switch.svg",
+    "rightSidebarBackground": "assets/settingsBackground.webp"
   }
 }

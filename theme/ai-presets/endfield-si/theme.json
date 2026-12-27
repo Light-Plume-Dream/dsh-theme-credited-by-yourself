@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "id": "endfield-si",
   "name": "终末地·祀",
   "theme": {
@@ -381,7 +381,9 @@
       "position": "center",
       "autoLength": false,
       "length": 157
-    }
+    },
+    "rightSidebarBackgroundBlur": 4,
+    "rightSidebarBackgroundOpacity": 78
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",
@@ -396,6 +398,7 @@
     "statusIcon": "assets/status-seal.svg",
     "composerSendSending": "assets/send-sending.svg",
     "composerSendStop": "assets/send-stop.svg",
-    "suffixSwitchIcon": "assets/suffix-switch.svg"
+    "suffixSwitchIcon": "assets/suffix-switch.svg",
+    "rightSidebarBackground": "assets/settingsBackground.webp"
   }
 }
