@@ -24,6 +24,7 @@ window.__ModuleLoader__.load({
     const PRESET_STORE_VERSION = 3
     const ASSET_KEYS = [
       'statusIcon',
+      'statusFrameImage',
       'rightPanelBackground',
       'composerBackground',
       'rightSidebarBackground',
@@ -41,9 +42,108 @@ window.__ModuleLoader__.load({
       'brandFont',
       'themeBackdrop',
       'brandLogo',
+      'brandLogoFrameImage',
       'heroImage',
     ]
-    const LOGO_BOW_DATA_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmY1YzgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjI4IiBzdG9wLWNvbG9yPSIjZjRkNThiIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42MiIgc3RvcC1jb2xvcj0iI2Q1YTY0ZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjVlMjQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGREYXJrIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U4YmQ2NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5MTY1MmMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhpZ2hsaWdodCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZiZTgiIHN0b3Atb3BhY2l0eT0iMC45NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmZiZTgiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icGVhcmwiIGN4PSIwLjM1IiBjeT0iMC4zIiByPSIwLjciPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZlZjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjZTlkZGI4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5OGE0YyIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHBhdGggZD0iTTg2IDY5Qzc5IDg2IDY0IDEwMSAzNiAxMTNMNTcgMTEwTDY4IDEyNUM4MyAxMDggOTEgODkgOTQgNzJaIiBmaWxsPSJ1cmwoI2dvbGREYXJrKSIgc3Ryb2tlPSIjNjg0NzE5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTE0IDY5QzEyMSA4NiAxMzYgMTAxIDE2NCAxMTNMMTQzIDExMEwxMzIgMTI1QzExNyAxMDggMTA5IDg5IDEwNiA3MloiIGZpbGw9InVybCgjZ29sZERhcmspIiBzdHJva2U9IiM2ODQ3MTkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04OCA1NUM2MiAyMCAxMyAxNiAxMCA1MEM3IDg0IDU1IDg0IDkyIDYzWiIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjNjg0NzE5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTEyIDU1QzEzOCAyMCAxODcgMTYgMTkwIDUwQzE5MyA4NCAxNDUgODQgMTA4IDYzWiIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjNjg0NzE5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzEgMzZDNDQgMjQgNjUgMjUgODAgNDNDNjUgMzggNDYgNDAgMzEgNTBaIiBmaWxsPSJ1cmwoI2hpZ2hsaWdodCkiIG9wYWNpdHk9IjAuOCIvPgogIDxwYXRoIGQ9Ik0xNjkgMzZDMTU2IDI0IDEzNSAyNSAxMjAgNDNDMTM1IDM4IDE1NCA0MCAxNjkgNTBaIiBmaWxsPSJ1cmwoI2hpZ2hsaWdodCkiIG9wYWNpdHk9IjAuOCIvPgogIDxwYXRoIGQ9Ik0zNSA2M0M0OCA1MCA2OSA1MSA4MyA2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGQ2MjI2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC41Ii8+CiAgPHBhdGggZD0iTTE2NSA2M0MxNTIgNTAgMTMxIDUxIDExNyA2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGQ2MjI2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC41Ii8+CiAgPHJlY3QgeD0iODMiIHk9IjQyIiB3aWR0aD0iMzQiIGhlaWdodD0iMzQiIHJ4PSIxMiIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjNjg0NzE5IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8cGF0aCBkPSJNODkgNDhDOTYgNDQgMTA5IDQ0IDExNCA0OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2hpZ2hsaWdodCkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iNTkiIHI9IjkiIGZpbGw9InVybCgjcGVhcmwpIiBzdHJva2U9IiM4YjY0MmEiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGNpcmNsZSBjeD0iOTciIGN5PSI1NiIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjg1Ii8+Cjwvc3ZnPgo='
+    const LOGO_BOW_SVG_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 128">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="__LIGHTEST__"/>
+      <stop offset="0.28" stop-color="__LIGHT__"/>
+      <stop offset="0.62" stop-color="__BASE__"/>
+      <stop offset="1" stop-color="__DARK__"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="__LIGHT__"/>
+      <stop offset="1" stop-color="__DARK__"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="__HIGHLIGHT__" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="__HIGHLIGHT__" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx="0.35" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="__PEARL_LIGHT__"/>
+      <stop offset="0.55" stop-color="__PEARL_MID__"/>
+      <stop offset="1" stop-color="__PEARL_DARK__"/>
+    </radialGradient>
+  </defs>
+  <path d="M86 69C79 86 64 101 36 113L57 110L68 125C83 108 91 89 94 72Z" fill="url(#goldDark)" stroke="__STROKE__" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M114 69C121 86 136 101 164 113L143 110L132 125C117 108 109 89 106 72Z" fill="url(#goldDark)" stroke="__STROKE__" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M88 55C62 20 13 16 10 50C7 84 55 84 92 63Z" fill="url(#gold)" stroke="__STROKE__" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M112 55C138 20 187 16 190 50C193 84 145 84 108 63Z" fill="url(#gold)" stroke="__STROKE__" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M31 36C44 24 65 25 80 43C65 38 46 40 31 50Z" fill="url(#highlight)" opacity="0.8"/>
+  <path d="M169 36C156 24 135 25 120 43C135 38 154 40 169 50Z" fill="url(#highlight)" opacity="0.8"/>
+  <path d="M35 63C48 50 69 51 83 63" fill="none" stroke="__STROKE_SOFT__" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <path d="M165 63C152 50 131 51 117 63" fill="none" stroke="__STROKE_SOFT__" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <rect x="83" y="42" width="34" height="34" rx="12" fill="url(#gold)" stroke="__STROKE__" stroke-width="4"/>
+  <path d="M89 48C96 44 109 44 114 49" fill="none" stroke="url(#highlight)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="59" r="9" fill="url(#pearl)" stroke="__STROKE__" stroke-width="2.5"/>
+  <circle cx="97" cy="56" r="2.4" fill="#ffffff" opacity="0.85"/>
+</svg>`
+    const STATUS_BUBBLE_CIRCLE_SVG_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="__LIGHTEST__"/>
+      <stop offset="0.32" stop-color="__LIGHT__"/>
+      <stop offset="0.58" stop-color="__BASE__"/>
+      <stop offset="0.8" stop-color="__DARK__"/>
+      <stop offset="1" stop-color="__LIGHT__"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="0.32" cy="0.24" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="__LIGHT__" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="__BASE__" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="__LIGHT__" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="__BASE__" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="92" fill="url(#glass)" stroke="url(#rim)" stroke-width="9"/>
+  <circle cx="100" cy="100" r="87" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6"/>
+  <path d="M26 80C33 51 53 31 82 22" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"/>
+  <path d="M171 124C162 151 141 171 113 181" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="166" cy="31" r="11" fill="url(#bubble)" stroke="url(#rim)" stroke-width="3"/>
+  <circle cx="163" cy="27" r="3" fill="#ffffff" fill-opacity="0.8"/>
+  <circle cx="30" cy="150" r="8" fill="url(#bubble)" stroke="url(#rim)" stroke-width="2.5"/>
+  <circle cx="28" cy="147" r="2" fill="#ffffff" fill-opacity="0.8"/>
+  <circle cx="177" cy="160" r="6" fill="url(#bubble)" stroke="url(#rim)" stroke-width="2"/>
+  <circle cx="48" cy="30" r="5" fill="url(#bubble)" stroke="url(#rim)" stroke-width="2"/>
+</svg>`
+    const STATUS_BUBBLE_SQUARE_SVG_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="__LIGHTEST__"/>
+      <stop offset="0.32" stop-color="__LIGHT__"/>
+      <stop offset="0.58" stop-color="__BASE__"/>
+      <stop offset="0.8" stop-color="__DARK__"/>
+      <stop offset="1" stop-color="__LIGHT__"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="0.32" cy="0.24" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="__LIGHT__" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="__BASE__" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="__LIGHT__" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="__BASE__" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="168" height="168" rx="36" fill="url(#glass)" stroke="url(#rim)" stroke-width="9"/>
+  <rect x="21" y="21" width="158" height="158" rx="31" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6"/>
+  <path d="M43 55C53 39 69 29 88 26" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"/>
+  <path d="M158 146C146 162 130 172 110 175" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="171" cy="30" r="11" fill="url(#bubble)" stroke="url(#rim)" stroke-width="3"/>
+  <circle cx="168" cy="26" r="3" fill="#ffffff" fill-opacity="0.8"/>
+  <circle cx="27" cy="155" r="8" fill="url(#bubble)" stroke="url(#rim)" stroke-width="2.5"/>
+  <circle cx="25" cy="152" r="2" fill="#ffffff" fill-opacity="0.8"/>
+  <circle cx="176" cy="160" r="6" fill="url(#bubble)" stroke="url(#rim)" stroke-width="2"/>
+  <circle cx="42" cy="34" r="5" fill="url(#bubble)" stroke="url(#rim)" stroke-width="2"/>
+</svg>`
+    const logoBowUriCache = new Map()
+    const statusFrameUriCache = new Map()
     const CROP_TARGETS = {
       rightPanelBackground: { selector: '[data-session-panel]', fallback: 0.7 },
       composerBackground: { selector: '[data-composer-card]', fallback: 5.5 },
@@ -202,7 +302,7 @@ window.__ModuleLoader__.load({
         'theme.backdrop.blur': '壁纸模糊',
         'theme.backdrop.opacity': '面板不透明度',
         'theme.brand.logo': 'Logo 图片',
-        'theme.brand.logoHint': '显示在左上角品牌区，自动套上金边圆框和底部蝴蝶结；支持 GIF / WebP / APNG 动图，上传后保留动画。留空时保留 DSH 默认标志。',
+        'theme.brand.logoHint': '显示在左上角品牌区；可在下方选择圆形或方形、头像框和蝴蝶结；支持 GIF / WebP / APNG 动图，上传后保留动画。留空时保留 DSH 默认标志。',
         'theme.brand.name': '名称',
         'theme.brand.nameHint': '显示在品牌区；铭牌样式时使用这段文字。',
         'theme.brand.hideName': '隐藏名称',
@@ -224,7 +324,23 @@ window.__ModuleLoader__.load({
         'legacy.active': '检测到旧的「自定义主题」插件仍在运行。它和本插件都会管理主题样式，可能互相覆盖；请到「插件」里停用它，然后刷新页面。',
         'logo.title': '品牌 Logo',
         'logo.size': 'Logo 大小',
-        'logo.hint': '调整左上角品牌 Logo 的显示大小；调大时品牌栏会自动撑开。Logo 图片在下方选择，自动裁成圆形并加金边蝴蝶结；支持 GIF / WebP 动图。',
+        'logo.hint': '调整左上角品牌 Logo 的显示大小；调大时品牌栏会自动撑开。Logo 图片在下方选择；可选择圆形或方形，并独立开关头像框与蝴蝶结；支持 GIF / WebP 动图。',
+        'logo.shape': 'Logo 形状',
+        'logo.shapeHint': '选择圆形或方形；头像框形状会跟随图片形状。',
+        'logo.shapeCircle': '圆形',
+        'logo.shapeSquare': '方形',
+        'logo.frame': '头像框',
+        'logo.frameToggle': '显示头像框',
+        'logo.frameToggleHint': '关闭后隐藏头像框，但不影响蝴蝶结；上传自定义头像框后会替换内置金边头像框。',
+        'logo.frameColor': '头像框颜色',
+        'logo.frameColorHint': '仅作用于内置头像框；自定义头像框使用图片本身的颜色。',
+        'logo.frameImage': '自定义头像框',
+        'logo.frameImageHint': '上传透明底 PNG / GIF / WebP 头像框；上传后替换内置金边头像框，蝴蝶结仍独立控制；留空使用内置头像框。',
+        'logo.bow': '蝴蝶结',
+        'logo.bowToggle': '显示蝴蝶结',
+        'logo.bowToggleHint': '关闭后隐藏底部蝴蝶结，与头像框互相独立。',
+        'logo.bowColor': '蝴蝶结颜色',
+        'logo.bowColorHint': '调整底部蝴蝶结的金色与高光颜色。',
         'brand.title': '铭牌文字',
         'brand.align': '文字对齐',
         'brand.alignHint': '仅当「名称样式」选择「文字」时生效；铭牌样式中的文字固定居中，位置和长度在下方「铭牌样式」里调整。',
@@ -336,6 +452,17 @@ window.__ModuleLoader__.load({
         'thinking.showTimerHint': '保留「用时 x…」的计时显示。',
         'thinking.icon': '思考图标',
         'thinking.iconHint': '可上传 GIF / WebP 动图或 PNG / JPEG；留空时使用原来的小鲸鱼尾巴。',
+        'thinking.iconShape': '图标形状',
+        'thinking.iconShapeHint': '选择圆形或方形；思考头像框会跟随图标形状。',
+        'thinking.shapeCircle': '圆形',
+        'thinking.shapeSquare': '方形',
+        'thinking.iconFrame': '思考头像框',
+        'thinking.iconFrameToggle': '显示思考头像框',
+        'thinking.iconFrameToggleHint': '内置为泡泡外形头像框，没有蝴蝶结；上传自定义头像框后会替换内置泡泡头像框。',
+        'thinking.iconFrameColor': '思考头像框颜色',
+        'thinking.iconFrameColorHint': '仅作用于内置泡泡头像框；自定义头像框使用图片本身的颜色。',
+        'thinking.iconFrameImage': '自定义思考头像框',
+        'thinking.iconFrameImageHint': '上传透明底 PNG / GIF / WebP 头像框；上传后替换内置泡泡头像框；留空使用内置泡泡头像框。',
         'thinking.iconHeight': '思考图标高度',
         'thinking.iconHeightHint': '拖动调整自定义图标显示高度。',
         'right.title': '右上角环境侧栏',
@@ -451,7 +578,7 @@ window.__ModuleLoader__.load({
         'theme.backdrop.blur': 'Wallpaper blur',
         'theme.backdrop.opacity': 'Panel opacity',
         'theme.brand.logo': 'Logo image',
-        'theme.brand.logoHint': 'Shown in the top-left brand row, automatically framed with a gold ring and a bow at the bottom. GIF / WebP / APNG animations are supported and keep animating after upload. Leave empty to keep the default DSH mark.',
+        'theme.brand.logoHint': 'Shown in the top-left brand row. Choose circle or square, avatar frame and bow below; GIF / WebP / APNG animations are supported and keep animating after upload. Leave empty to keep the default DSH mark.',
         'theme.brand.name': 'Name',
         'theme.brand.nameHint': 'Shown in the brand row; badge style uses this text.',
         'theme.brand.hideName': 'Hide name',
@@ -473,7 +600,23 @@ window.__ModuleLoader__.load({
         'legacy.active': 'The old Custom themes plugin is still running. Both plugins manage theme styles and can override each other. Disable it under Plugins, then reload this page.',
         'logo.title': 'Brand logo',
         'logo.size': 'Logo size',
-        'logo.hint': 'Adjusts the top-left brand logo; the brand row grows with larger sizes. Choose the logo image below; it is cropped into a circle with a gold ring and bow. GIF / WebP animations are supported.',
+        'logo.hint': 'Adjusts the top-left brand logo; the brand row grows with larger sizes. Choose the logo image below; choose a circle or square and independently toggle the avatar frame and bow. GIF / WebP animations are supported.',
+        'logo.shape': 'Logo shape',
+        'logo.shapeHint': 'Choose circle or square; the avatar frame follows the image shape.',
+        'logo.shapeCircle': 'Circle',
+        'logo.shapeSquare': 'Square',
+        'logo.frame': 'Avatar frame',
+        'logo.frameToggle': 'Show avatar frame',
+        'logo.frameToggleHint': 'Turn off to hide the avatar frame without affecting the bow. A custom frame replaces the built-in gold frame.',
+        'logo.frameColor': 'Avatar frame color',
+        'logo.frameColorHint': 'Applies to the built-in frame only; a custom frame keeps its own colors.',
+        'logo.frameImage': 'Custom avatar frame',
+        'logo.frameImageHint': 'Upload a transparent PNG / GIF / WebP avatar frame. It replaces the built-in gold frame while the bow remains independent. Leave empty for the built-in frame.',
+        'logo.bow': 'Bow',
+        'logo.bowToggle': 'Show bow',
+        'logo.bowToggleHint': 'Turn off to hide the bottom bow; it is independent from the avatar frame.',
+        'logo.bowColor': 'Bow color',
+        'logo.bowColorHint': 'Adjusts the gold and highlight colors of the bottom bow.',
         'brand.title': 'Nameplate text',
         'brand.align': 'Text alignment',
         'brand.alignHint': 'Only when Name style is set to “Text”. Nameplate text is always centered; use the position and length controls under Nameplate style.',
@@ -585,6 +728,17 @@ window.__ModuleLoader__.load({
         'thinking.showTimerHint': 'Keep the “用时 x…” timer visible.',
         'thinking.icon': 'Thinking icon',
         'thinking.iconHint': 'Upload a GIF / WebP animation or PNG / JPEG. Leave empty to keep the original whale tail.',
+        'thinking.iconShape': 'Icon shape',
+        'thinking.iconShapeHint': 'Choose circle or square; the thinking avatar frame follows the icon shape.',
+        'thinking.shapeCircle': 'Circle',
+        'thinking.shapeSquare': 'Square',
+        'thinking.iconFrame': 'Thinking avatar frame',
+        'thinking.iconFrameToggle': 'Show thinking avatar frame',
+        'thinking.iconFrameToggleHint': 'The built-in frame is a bubble shape without a bow. A custom frame replaces the built-in bubble frame.',
+        'thinking.iconFrameColor': 'Thinking avatar frame color',
+        'thinking.iconFrameColorHint': 'Applies to the built-in bubble frame only; a custom frame keeps its own colors.',
+        'thinking.iconFrameImage': 'Custom thinking avatar frame',
+        'thinking.iconFrameImageHint': 'Upload a transparent PNG / GIF / WebP avatar frame. It replaces the built-in bubble frame. Leave empty for the built-in bubble frame.',
         'thinking.iconHeight': 'Thinking icon height',
         'thinking.iconHeightHint': 'Drag to change the custom icon height.',
         'right.title': 'Top-right environment panel',
@@ -706,10 +860,18 @@ window.__ModuleLoader__.load({
       composerPlusBgBlur: 0,
       uiColors: { ...UI_COLOR_DEFAULTS },
       brandLogoSize: 40,
+      brandLogoShape: 'circle',
+      brandLogoFrame: true,
+      brandLogoBow: true,
+      brandLogoFrameColor: '#d9b877',
+      brandLogoBowColor: '#e5bb66',
       thinking: {
         phrases: '正在吞噬白米饭',
         showTimer: true,
         iconHeight: 40,
+        iconShape: 'square',
+        iconFrame: false,
+        iconFrameColor: '#8bd8ff',
       },
       badge: {
         enabled: false,
@@ -785,12 +947,26 @@ window.__ModuleLoader__.load({
         composerPlusBgBlur: clampNumber(input.composerPlusBgBlur, 0, 24, 0),
         uiColors: normalizedUiColors,
         brandLogoSize: clampNumber(input.brandLogoSize, 24, 64, 40),
+        brandLogoShape: input.brandLogoShape === 'square' ? 'square' : 'circle',
+        brandLogoFrame: input.brandLogoFrame !== false,
+        brandLogoBow: input.brandLogoBow !== false,
+        brandLogoFrameColor: isHexColor(input.brandLogoFrameColor)
+          ? input.brandLogoFrameColor
+          : DEFAULT_SETTINGS.brandLogoFrameColor,
+        brandLogoBowColor: isHexColor(input.brandLogoBowColor)
+          ? input.brandLogoBowColor
+          : DEFAULT_SETTINGS.brandLogoBowColor,
         thinking: {
           phrases: typeof thinking.phrases === 'string'
             ? thinking.phrases
             : DEFAULT_SETTINGS.thinking.phrases,
           showTimer: thinking.showTimer !== false,
           iconHeight: clampNumber(thinking.iconHeight, 16, 72, DEFAULT_SETTINGS.thinking.iconHeight),
+          iconShape: thinking.iconShape === 'circle' ? 'circle' : 'square',
+          iconFrame: thinking.iconFrame === true,
+          iconFrameColor: isHexColor(thinking.iconFrameColor)
+            ? thinking.iconFrameColor
+            : DEFAULT_SETTINGS.thinking.iconFrameColor,
         },
         badge: {
           enabled: badge.enabled === true,
@@ -1048,6 +1224,7 @@ window.__ModuleLoader__.load({
       assetSeedVersion: loadedThemeStore.assetSeedVersion,
       assets: {
         statusIcon: null,
+        statusFrameImage: null,
         rightPanelBackground: null,
         composerBackground: null,
         rightSidebarBackground: null,
@@ -1065,6 +1242,7 @@ window.__ModuleLoader__.load({
         brandFont: null,
         themeBackdrop: null,
         brandLogo: null,
+        brandLogoFrameImage: null,
         heroImage: null,
       },
     }
@@ -1344,6 +1522,7 @@ window.__ModuleLoader__.load({
       }
       state.assets = {
         statusIcon: null,
+        statusFrameImage: null,
         rightPanelBackground: null,
         composerBackground: null,
         rightSidebarBackground: null,
@@ -1361,6 +1540,7 @@ window.__ModuleLoader__.load({
         brandFont: null,
         themeBackdrop: null,
         brandLogo: null,
+        brandLogoFrameImage: null,
         heroImage: null,
         ...loaded,
       }
@@ -1375,6 +1555,7 @@ window.__ModuleLoader__.load({
       }
       state.assets = {
         statusIcon: null,
+        statusFrameImage: null,
         rightPanelBackground: null,
         composerBackground: null,
         rightSidebarBackground: null,
@@ -1392,6 +1573,7 @@ window.__ModuleLoader__.load({
         brandFont: null,
         themeBackdrop: null,
         brandLogo: null,
+        brandLogoFrameImage: null,
         heroImage: null,
       }
     }
@@ -1577,6 +1759,48 @@ body::before {
   border-right-color: color-mix(in srgb, var(--dfy-border-color) 42%, transparent) !important;
 }
 `)
+    }
+
+    function svgDataUri(svg) {
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+    }
+
+    function logoBowDataUri(color) {
+      const base = isHexColor(color) ? color : DEFAULT_SETTINGS.brandLogoBowColor
+      const key = base.toLowerCase()
+      if (logoBowUriCache.has(key)) return logoBowUriCache.get(key)
+      const svg = LOGO_BOW_SVG_TEMPLATE
+        .replaceAll('__LIGHTEST__', mixHexColor(base, '#ffffff', 0.68))
+        .replaceAll('__LIGHT__', mixHexColor(base, '#fff3c9', 0.55))
+        .replaceAll('__BASE__', base)
+        .replaceAll('__DARK__', mixHexColor(base, '#2c1907', 0.56))
+        .replaceAll('__HIGHLIGHT__', mixHexColor(base, '#ffffff', 0.86))
+        .replaceAll('__STROKE__', mixHexColor(base, '#170d04', 0.82))
+        .replaceAll('__STROKE_SOFT__', mixHexColor(base, '#55340e', 0.62))
+        .replaceAll('__PEARL_LIGHT__', mixHexColor(base, '#ffffff', 0.88))
+        .replaceAll('__PEARL_MID__', mixHexColor(base, '#fff7e2', 0.62))
+        .replaceAll('__PEARL_DARK__', mixHexColor(base, '#6a4a18', 0.55))
+      const uri = svgDataUri(svg)
+      logoBowUriCache.set(key, uri)
+      return uri
+    }
+
+    function statusFrameDataUri(shape, color) {
+      const normalized = shape === 'square' ? 'square' : 'circle'
+      const base = isHexColor(color) ? color : DEFAULT_SETTINGS.thinking.iconFrameColor
+      const key = `${normalized}:${base.toLowerCase()}`
+      if (statusFrameUriCache.has(key)) return statusFrameUriCache.get(key)
+      const template = normalized === 'square'
+        ? STATUS_BUBBLE_SQUARE_SVG_TEMPLATE
+        : STATUS_BUBBLE_CIRCLE_SVG_TEMPLATE
+      const svg = template
+        .replaceAll('__LIGHTEST__', mixHexColor(base, '#ffffff', 0.72))
+        .replaceAll('__LIGHT__', mixHexColor(base, '#ffffff', 0.45))
+        .replaceAll('__BASE__', base)
+        .replaceAll('__DARK__', mixHexColor(base, '#0a2a42', 0.4))
+      const uri = svgDataUri(svg)
+      statusFrameUriCache.set(key, uri)
+      return uri
     }
 
     function interfaceColorCss(settings) {
@@ -1942,14 +2166,52 @@ body [data-changed-files] {
   -webkit-user-select: none;
   user-select: none;
 }
-[data-dfy-running-custom] > img {
-  display: block;
+.dfy-theme-status-avatar {
+  position: relative;
+  display: inline-flex;
   flex: none;
+  width: var(--dfy-status-icon-height, 40px);
   height: var(--dfy-status-icon-height, 40px);
-  width: auto;
-  max-width: 128px;
+  box-sizing: border-box;
+  border-radius: var(--dfy-status-avatar-radius, 50%);
+  overflow: visible;
+}
+.dfy-theme-status-avatar.is-circle {
+  --dfy-status-avatar-radius: 50%;
+}
+.dfy-theme-status-avatar.is-square {
+  --dfy-status-avatar-radius: 18%;
+}
+.dfy-theme-status-avatar > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: var(--dfy-status-avatar-radius, 50%);
+}
+.dfy-theme-status-avatar.is-square > img {
   object-fit: contain;
-  border-radius: 4px;
+}
+.dfy-theme-status-avatar.has-frame:not(.has-custom-frame)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--dfy-status-frame-image, none) center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(3, 15, 27, 0.4));
+  pointer-events: none;
+}
+.dfy-theme-status-avatar > .dfy-theme-status-avatar-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
 }
 [data-dfy-running-custom] > [data-dfy-running-text] {
   min-width: 0;
@@ -1996,7 +2258,7 @@ body [data-changed-files] {
   height: auto !important;
   min-height: 60px !important;
 }
-/* Brand logo avatar: circular gold frame with a bow at the bottom. */
+/* Brand avatar: optional shape, avatar frame, bow, and custom frame overlay. */
 .dfy-theme-logo-frame {
   position: relative;
   display: inline-flex;
@@ -2005,11 +2267,8 @@ body [data-changed-files] {
   justify-content: center;
   width: var(--dfy-brand-logo-size, 40px);
   height: var(--dfy-brand-logo-size, 40px);
-  padding: calc(var(--dfy-brand-logo-size, 40px) * 0.075);
   box-sizing: border-box;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--dfy-gold-bright, #f0d59a) 0%, var(--dfy-gold, #d9b877) 28%, #8b5e24 55%, var(--dfy-gold, #d9b877) 78%, var(--dfy-gold-bright, #f0d59a) 100%);
-  box-shadow: 0 0 0 1px rgba(65, 42, 13, 0.95), 0 4px 10px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 246, 211, 0.5);
+  border-radius: var(--dfy-logo-radius, 50%);
 }
 .dfy-theme-logo-frame > .dfy-theme-brand-mark {
   display: block;
@@ -2020,8 +2279,39 @@ body [data-changed-files] {
   max-width: none !important;
   max-height: none !important;
   object-fit: cover !important;
-  border-radius: 50%;
-  background: #0b1c2f;
+  border-radius: var(--dfy-logo-radius, 50%);
+}
+.dfy-theme-logo-frame.is-circle > .dfy-theme-brand-mark {
+  object-fit: cover !important;
+}
+.dfy-theme-logo-frame.is-square > .dfy-theme-brand-mark {
+  object-fit: contain !important;
+}
+.dfy-theme-logo-frame.has-frame:not(.has-custom-frame)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: calc(var(--dfy-brand-logo-size, 40px) * 0.075);
+  box-sizing: border-box;
+  border-radius: var(--dfy-logo-radius, 50%);
+  background: linear-gradient(135deg, var(--dfy-logo-frame-lightest, #fff5c8) 0%, var(--dfy-logo-frame-light, #f4d58b) 25%, var(--dfy-logo-frame-base, #d9b877) 50%, var(--dfy-logo-frame-dark, #8b5e24) 78%, var(--dfy-logo-frame-light, #f4d58b) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 1px rgba(49, 30, 8, 0.95)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+.dfy-theme-logo-frame > .dfy-theme-logo-frame-image {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
 }
 .dfy-theme-logo-frame::after {
   content: '';
@@ -2031,16 +2321,22 @@ body [data-changed-files] {
   width: 58%;
   aspect-ratio: 200 / 128;
   transform: translateX(-50%);
-  background: url("${LOGO_BOW_DATA_URI}") center / contain no-repeat;
+  background: var(--dfy-logo-bow-image, none) center / contain no-repeat;
   filter: drop-shadow(0 2px 2px rgba(52, 31, 8, 0.55));
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
+}
+.dfy-theme-logo-frame.no-bow::after {
+  content: none;
 }
 [class*="brand"]:has(.dfy-theme-logo-frame) {
   overflow: visible !important;
 }
 .dfy-studio-logo-preview {
   --dfy-brand-logo-size: 82px;
+}
+.dfy-studio-status-preview {
+  --dfy-status-icon-height: 72px;
 }
 /* Compact plaque: the direct slot wrapper owns the carved frame/fill and the
    inner base badge becomes transparent text. Rails stop at the crescent sides. */
@@ -3462,20 +3758,45 @@ ${selector} > * {
           custom.appendChild(text)
         }
 
+        const cfg = currentStatusAvatarConfig()
         const iconUrl = state.assets.statusIcon && state.assets.statusIcon.url
-        let image = custom.querySelector('[data-dfy-running-icon-img]')
+        let avatar = custom.querySelector('[data-dfy-running-avatar]')
+        let image = avatar
+          ? avatar.querySelector('[data-dfy-running-icon-img]')
+          : custom.querySelector('[data-dfy-running-icon-img]')
         if (iconUrl) {
-          if (!image) {
+          if (!avatar) {
+            avatar = document.createElement('span')
+            avatar.setAttribute('data-dfy-running-avatar', '')
+            custom.insertBefore(avatar, text)
+          }
+          if (!image || image.parentElement !== avatar) {
+            if (image) image.remove()
             image = document.createElement('img')
             image.setAttribute('data-dfy-running-icon-img', '')
             image.alt = ''
             image.draggable = false
-            custom.insertBefore(image, text)
+            avatar.appendChild(image)
           }
           if (image.getAttribute('src') !== iconUrl) image.src = iconUrl
+          avatar.className = statusAvatarClasses(cfg)
+          avatar.style.setProperty('--dfy-status-frame-image', `url("${cfg.frameImage}")`)
+          let frame = avatar.querySelector('[data-dfy-running-frame]')
+          if (cfg.customFrameUrl) {
+            if (!frame) {
+              frame = document.createElement('span')
+              frame.setAttribute('data-dfy-running-frame', '')
+              frame.className = 'dfy-theme-status-avatar-frame'
+              avatar.appendChild(frame)
+            }
+            frame.style.backgroundImage = `url("${cfg.customFrameUrl}")`
+          } else if (frame) {
+            frame.remove()
+          }
           element.setAttribute('data-dfy-running-icon', '')
         } else {
-          if (image) image.remove()
+          if (avatar) avatar.remove()
+          else if (image) image.remove()
           element.removeAttribute('data-dfy-running-icon')
         }
 
@@ -3831,15 +4152,91 @@ ${selector} > * {
     }
 
     function LogoAvatar({ src, className = '' }) {
-      return h('span', {
-        className: ['dfy-theme-logo-frame', className].filter(Boolean).join(' '),
-      },
+      const settings = state.settings || DEFAULT_SETTINGS
+      const shape = settings.brandLogoShape === 'square' ? 'square' : 'circle'
+      const frameOn = settings.brandLogoFrame !== false
+      const bowOn = settings.brandLogoBow !== false
+      const customFrame = state.assets.brandLogoFrameImage
+      const customFrameUrl = customFrame && customFrame.url
+      const frameColor = isHexColor(settings.brandLogoFrameColor)
+        ? settings.brandLogoFrameColor
+        : DEFAULT_SETTINGS.brandLogoFrameColor
+      const bowColor = isHexColor(settings.brandLogoBowColor)
+        ? settings.brandLogoBowColor
+        : DEFAULT_SETTINGS.brandLogoBowColor
+      const style = {
+        '--dfy-logo-radius': shape === 'square' ? '12%' : '50%',
+        '--dfy-logo-frame-lightest': mixHexColor(frameColor, '#ffffff', 0.72),
+        '--dfy-logo-frame-light': mixHexColor(frameColor, '#fff3d4', 0.45),
+        '--dfy-logo-frame-base': frameColor,
+        '--dfy-logo-frame-dark': mixHexColor(frameColor, '#2b1908', 0.55),
+        '--dfy-logo-bow-image': bowOn ? `url("${logoBowDataUri(bowColor)}")` : 'none',
+      }
+      const classes = [
+        'dfy-theme-logo-frame',
+        shape === 'square' ? 'is-square' : 'is-circle',
+        frameOn ? 'has-frame' : 'no-frame',
+        frameOn && customFrameUrl ? 'has-custom-frame' : '',
+        bowOn ? 'has-bow' : 'no-bow',
+        className,
+      ].filter(Boolean)
+      return h('span', { className: classes.join(' '), style },
         h('img', {
           className: 'dfy-theme-brand-mark',
           src,
           alt: '',
           draggable: false,
-        })
+        }),
+        frameOn && customFrameUrl
+          ? h('span', {
+              className: 'dfy-theme-logo-frame-image',
+              style: { backgroundImage: `url("${customFrameUrl}")` },
+            })
+          : null
+      )
+    }
+
+    function currentStatusAvatarConfig() {
+      const settings = state.settings || DEFAULT_SETTINGS
+      const shape = settings.thinking.iconShape === 'circle' ? 'circle' : 'square'
+      const frameOn = settings.thinking.iconFrame === true
+      const frameColor = isHexColor(settings.thinking.iconFrameColor)
+        ? settings.thinking.iconFrameColor
+        : DEFAULT_SETTINGS.thinking.iconFrameColor
+      const customFrame = state.assets.statusFrameImage
+      const customFrameUrl = frameOn && customFrame && customFrame.url ? customFrame.url : ''
+      return {
+        shape,
+        frameOn,
+        frameColor,
+        customFrameUrl,
+        frameImage: statusFrameDataUri(shape, frameColor),
+      }
+    }
+
+    function statusAvatarClasses(cfg) {
+      return [
+        'dfy-theme-status-avatar',
+        cfg.shape === 'circle' ? 'is-circle' : 'is-square',
+        cfg.frameOn ? 'has-frame' : 'no-frame',
+        cfg.customFrameUrl ? 'has-custom-frame' : '',
+      ].filter(Boolean).join(' ')
+    }
+
+    function StatusAvatar({ src, className = '' }) {
+      const cfg = currentStatusAvatarConfig()
+      const classes = statusAvatarClasses(cfg)
+      return h('span', {
+        className: [classes, className].filter(Boolean).join(' '),
+        style: { '--dfy-status-frame-image': `url("${cfg.frameImage}")` },
+      },
+        h('img', { src, alt: '', draggable: false }),
+        cfg.customFrameUrl
+          ? h('span', {
+              className: 'dfy-theme-status-avatar-frame',
+              style: { backgroundImage: `url("${cfg.customFrameUrl}")` },
+            })
+          : null
       )
     }
 
@@ -4607,19 +5004,21 @@ ${selector} > * {
       const composerSendStop = assets.composerSendStop
       const composerSendRetry = assets.composerSendRetry
       const sectionIcon = assets.sectionIcon
+      const brandLogoFrameImage = assets.brandLogoFrameImage
+      const statusFrameImage = assets.statusFrameImage
       const rightGuideFilesIcon = assets.rightGuideFilesIcon
       const rightGuideTerminalIcon = assets.rightGuideTerminalIcon
       const rightGuideMoreIcon = assets.rightGuideMoreIcon
       const brandFont = assets.brandFont
 
-      function assetField(key, asset, label, hint) {
+      function assetField(key, asset, label, hint, previewClass = 'dfy-studio-bg-preview') {
         return h(FieldRow, { label, hint },
           h('div', { className: 'dfy-studio-asset' },
             h(PreviewFrame, null,
               asset
                 ? (key === 'brandLogo'
                     ? h(LogoAvatar, { src: asset.url, className: 'dfy-studio-logo-preview' })
-                    : h('img', { className: 'dfy-studio-bg-preview', src: asset.url, alt: '' }))
+                    : h('img', { className: previewClass, src: asset.url, alt: '' }))
                 : h('span', { className: 'dfy-studio-asset-none' }, t('asset.none'))
             ),
             h('div', { className: 'dfy-studio-asset-body' },
@@ -5034,6 +5433,17 @@ ${selector} > * {
         }),
         h(StudioCard, { title: t('logo.title') },
           assetField('brandLogo', assets.brandLogo, t('theme.brand.logo'), t('theme.brand.logoHint')),
+          h(FieldRow, { label: t('logo.shape'), hint: t('logo.shapeHint') },
+            h(SegmentedControl, {
+              value: settings.brandLogoShape,
+              label: t('logo.shape'),
+              options: [
+                { value: 'circle', label: t('logo.shapeCircle') },
+                { value: 'square', label: t('logo.shapeSquare') },
+              ],
+              onChange: (value) => setTopValue('brandLogoShape', value),
+            })
+          ),
           h(FieldRow, { label: t('logo.size'), hint: t('logo.hint') },
             h(RangeControl, {
               value: settings.brandLogoSize,
@@ -5041,6 +5451,47 @@ ${selector} > * {
               label: t('logo.size'),
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('brandLogoSize', value),
+            })
+          ),
+          h(FieldRow, { label: t('logo.frame'), hint: t('logo.frameToggleHint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.brandLogoFrame,
+                'aria-label': t('logo.frameToggle'),
+                onChange: (event) => setTopValue('brandLogoFrame', event.target.checked),
+              })
+            )
+          ),
+          h(FieldRow, { label: t('logo.frameColor'), hint: t('logo.frameColorHint') },
+            h(ColorField, {
+              t,
+              label: t('logo.frameColor'),
+              value: settings.brandLogoFrameColor,
+              fallback: DEFAULT_SETTINGS.brandLogoFrameColor,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('brandLogoFrameColor', value),
+            })
+          ),
+          assetField('brandLogoFrameImage', brandLogoFrameImage, t('logo.frameImage'), t('logo.frameImageHint'), 'dfy-studio-icon-preview'),
+          h(FieldRow, { label: t('logo.bow'), hint: t('logo.bowToggleHint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.brandLogoBow,
+                'aria-label': t('logo.bowToggle'),
+                onChange: (event) => setTopValue('brandLogoBow', event.target.checked),
+              })
+            )
+          ),
+          h(FieldRow, { label: t('logo.bowColor'), hint: t('logo.bowColorHint') },
+            h(ColorField, {
+              t,
+              label: t('logo.bowColor'),
+              value: settings.brandLogoBowColor,
+              fallback: DEFAULT_SETTINGS.brandLogoBowColor,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('brandLogoBowColor', value),
             })
           )
         ),
@@ -5206,7 +5657,7 @@ ${selector} > * {
             h('div', { className: 'dfy-studio-asset' },
               h(PreviewFrame, null,
                 icon
-                  ? h('img', { className: 'dfy-studio-icon-preview', src: icon.url, alt: '' })
+                  ? h(StatusAvatar, { src: icon.url, className: 'dfy-studio-status-preview' })
                   : h('span', { className: 'dfy-studio-asset-none' }, t('asset.none'))
               ),
               h('div', { className: 'dfy-studio-asset-body' },
@@ -5236,7 +5687,39 @@ ${selector} > * {
               editHint: t('range.editHint'),
               onChange: (value) => setThinkingValue('iconHeight', value),
             })
-          )
+          ),
+          h(FieldRow, { label: t('thinking.iconShape'), hint: t('thinking.iconShapeHint') },
+            h(SegmentedControl, {
+              value: settings.thinking.iconShape,
+              label: t('thinking.iconShape'),
+              options: [
+                { value: 'circle', label: t('thinking.shapeCircle') },
+                { value: 'square', label: t('thinking.shapeSquare') },
+              ],
+              onChange: (value) => setThinkingValue('iconShape', value),
+            })
+          ),
+          h(FieldRow, { label: t('thinking.iconFrame'), hint: t('thinking.iconFrameToggleHint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.thinking.iconFrame,
+                'aria-label': t('thinking.iconFrameToggle'),
+                onChange: (event) => setThinkingValue('iconFrame', event.target.checked),
+              })
+            )
+          ),
+          h(FieldRow, { label: t('thinking.iconFrameColor'), hint: t('thinking.iconFrameColorHint') },
+            h(ColorField, {
+              t,
+              label: t('thinking.iconFrameColor'),
+              value: settings.thinking.iconFrameColor,
+              fallback: DEFAULT_SETTINGS.thinking.iconFrameColor,
+              palette: colorPalette,
+              onChange: (value) => setThinkingValue('iconFrameColor', value),
+            })
+          ),
+          assetField('statusFrameImage', statusFrameImage, t('thinking.iconFrameImage'), t('thinking.iconFrameImageHint'), 'dfy-studio-icon-preview')
         ),
         h(StudioCard, { title: t('right.title') },
           assetField('rightPanelBackground', environmentBackground, t('right.background'), t('right.backgroundHint')),

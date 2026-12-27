@@ -49,7 +49,8 @@
 
 - `decor/sidebar-corner.webp`：来自同一项目 `maid-sidebar-corner-v1.webp`，CC BY-NC-SA 4.0。
 - `decor/bowl-empty.svg`、`decor/bowl-rice.svg`、`decor/icon-*.svg`、`decor/fish-pattern.svg`、`decor/bubble-pattern.svg`：为本次主题自行绘制，作为该主题的装饰组件。
-- `decor/logo-bow.svg`：Logo 金边圆框底部的蝴蝶结，为本次改动自行绘制，并以内嵌 data URI 应用于全局 Logo 圆框。
+- `decor/logo-bow.svg`：Logo 头像框底部的蝴蝶结，为本次改动自行绘制，并以内嵌的运行时 SVG 应用于全局 Logo 头像框。
+- `decor/status-bubble-frame-circle.svg`、`decor/status-bubble-frame-square.svg`：思考状态泡泡头像框的圆形 / 方形图形来源，为本次改动自行绘制，运行时按所选颜色动态生成。
 - `theme-custom.css`：应用到 DSH 的 Custom CSS 文本；其中嵌入了上述素材的 data URI。仅用于当前个人主题，若公开分发请保留署名、许可和相同方式共享要求。
 
 ## 右侧边栏背景
