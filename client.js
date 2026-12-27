@@ -60,7 +60,14 @@ window.__ModuleLoader__.load({
       'brandLogoFrameImage',
       'brandNameplateImage',
       'userAvatarFrameImage',
+      'userNameplateImage',
       'userNameFont',
+      'globalFont',
+      'settingsNavAccountIcon',
+      'settingsNavGeneralIcon',
+      'settingsNavModelsIcon',
+      'settingsNavAgentPresetIcon',
+      'settingsNavRemoteIcon',
       'heroImage',
     ]
     const LOGO_BOW_SVG_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 128">
@@ -183,6 +190,15 @@ window.__ModuleLoader__.load({
       { id: 'workspace-write', nameKey: 'workspaceWrite', labelKey: 'modes.workspaceWrite', assetKey: 'accessWorkspaceWriteIcon', names: ['工作区内修改', 'Workspace Write'] },
       { id: 'danger-full-access', nameKey: 'fullAccess', labelKey: 'modes.fullAccess', assetKey: 'accessFullAccessIcon', names: ['完全权限', 'Full access'] },
       { id: 'auto', nameKey: 'auto', labelKey: 'modes.auto', assetKey: 'accessAutoIcon', names: ['自动审查', 'Auto review'] },
+    ]
+    const SETTINGS_NAV_KEYS = ['account', 'general', 'models', 'agentPresets', 'remoteConnection', 'workshop']
+    const SETTINGS_NAV_DEFS = [
+      { id: 'account', nameKey: 'settingsNav.account', assetKey: 'settingsNavAccountIcon', names: ['账号与余额', 'Account'] },
+      { id: 'general', nameKey: 'settingsNav.general', assetKey: 'settingsNavGeneralIcon', names: ['通用设置', 'General'] },
+      { id: 'models', nameKey: 'settingsNav.models', assetKey: 'settingsNavModelsIcon', names: ['模型', 'Models'] },
+      { id: 'agentPresets', nameKey: 'settingsNav.agentPresets', assetKey: 'settingsNavAgentPresetIcon', names: ['Agent 预设', 'Agent presets'] },
+      { id: 'remoteConnection', nameKey: 'settingsNav.remoteConnection', assetKey: 'settingsNavRemoteIcon', names: ['远程连接', 'Remote connection'] },
+      { id: 'workshop', nameKey: 'settingsNav.workshop', assetKey: 'sectionIcon', names: ['大肥鱼工坊', 'Big Fish workshop'] },
     ]
     const AGENT_PRESET_ICON = 'dsw-icon-agent-preset-outline-regular'
     const AGENT_PRESET_ICON_MASK = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuMyI+PHBhdGggZD0iTTYuNTE4NjcgMTIuMzI4MkM3LjI5ODE2IDEyLjYwMTEgOC4xNjQ3NSAxMi42NTE0IDkuMDIyNjkgMTIuNDIxNkM5LjU3ODc5IDEyLjI3MjYgMTAuMDc4NCAxMi4wMTg1IDEwLjUwODcgMTEuNjg4OEMxMC43ODE5IDEyLjA1NTUgMTEuMTYwNiAxMi4zMzA0IDExLjU5MTMgMTIuNDgwNUMxMC45Njg4IDEzLjAyOSAxMC4yMTQ5IDEzLjQ0NzggOS4zNTkxMSAxMy42NzcxQzguMTM5NDYgMTQuMDAzOCA2LjkwNjMyIDEzLjg5NzEgNS44MjEyNiAxMy40NTMzQzYuMTU4MjEgMTMuMTU2MiA2LjQwMjEgMTIuNzY1MiA2LjUxODY3IDEyLjMyODJaTTkuMTc2MjkgMi44OTQwOUMxMS4xMTAxIDMuMzQ0MzMgMTIuNzM5IDQuODE4NzIgMTMuMjg4OSA2Ljg3MDQzQzEzLjQyMTkgNy4zNjY1IDEzLjQ4MTEgNy44NjQ5IDEzLjQ3NzQgOC4zNTQ2NkMxMy4wOTI0IDguMTMyMTMgMTIuNjQyMiA4LjAxODM3IDEyLjE3NDEgOC4wNTI3NkwxMi4xNzExIDguMDUyNTdDMTIuMTUzOSA3Ljc3MTk5IDEyLjEwOSA3LjQ4ODg5IDEyLjAzMzQgNy4yMDY4NEMxMS42MzYzIDUuNzI1MzMgMTAuNTA0OCA0LjYzNzIgOS4xMzU0OSA0LjIyODQ0QzkuMjU1NTkgMy44NzY2NyA5LjI5MjE0IDMuNDkwODcgOS4yMjMwOSAzLjA5ODkyQzkuMjEwOCAzLjAyOTIyIDkuMTk0NTEgMi45NjEwOCA5LjE3NjI5IDIuODk0MDlaTTQuNzMxMSAzLjg5MTA3TDQuNzgzMDIgNC4xMTg3OUM0Ljg3NjQ4IDQuNDQ4OCA1LjA0MTQ2IDQuNzQyNjMgNS4yNTU3OSA0Ljk4ODk2QzMuOTgwNzggNi4wMTM1NSAzLjM1ODQ4IDcuNzI5MDQgMy44MDg5IDkuNDEwNTlDMy44MTgyOCA5LjQ0NTU5IDMuODI4NjYgOS40ODAyNSAzLjgzODg1IDkuNTE0NzlDMy4zODIxNyA5LjYxMjY4IDIuOTg1NDggOS44NDEzNyAyLjY4MTA3IDEwLjE1NTZDMi42MzQxNCAxMC4wMjIgMi41ODk3IDkuODg2MzIgMi41NTI0NCA5Ljc0NzI2QzEuOTMzMDEgNy40MzQ4OSAyLjg2NzE3IDUuMDcxNzMgNC43MTUwNCAzLjc2Njk3TDQuNzMxMSAzLjg5MTA3WiIgZmlsbD0iIzAwMCI+PC9wYXRoPjxwYXRoIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iTTcuOTkxMzYgNS4yODEwNUM4Ljg3NTAxIDUuMjgxMDUgOS41OTEzNiA0LjU2NDcxIDkuNTkxMzYgMy42ODEwNUM5LjU5MTM2IDIuNzk3NCA4Ljg3NTAxIDIuMDgxMDUgNy45OTEzNiAyLjA4MTA1QzcuMTA3NyAyLjA4MTA1IDYuMzkxMzYgMi43OTc0IDYuMzkxMzYgMy42ODEwNUM2LjM5MTM2IDQuNTY0NzEgNy4xMDc3IDUuMjgxMDUgNy45OTEzNiA1LjI4MTA1WiIgc3Ryb2tlPSIjMDAwIj48L3BhdGg+PHBhdGggdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIiBkPSJNMy45NDAwOSAxMi45NDE3QzQuODIzNzQgMTIuOTQxNyA1LjU0MDA5IDEyLjIyNTQgNS41NDAwOSAxMS4zNDE3QzUuNTQwMDkgMTAuNDU4IDQuODIzNzQgOS43NDE3IDMuOTQwMDkgOS43NDE3QzMuMDU2NDMgOS43NDE3IDIuMzQwMDkgMTAuNDU4IDIuMzQwMDkgMTEuMzQxN0MyLjM0MDA5IDEyLjIyNTQgMy4wNTY0MyAxMi45NDE3IDMuOTQwMDkgMTIuOTQxN1oiIHN0cm9rZT0iIzAwMCI+PC9wYXRoPjxwYXRoIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iTTEyLjA4NTEgMTIuOTQxN0MxMi45Njg4IDEyLjk0MTcgMTMuNjg1MSAxMi4yMjU0IDEzLjY4NTEgMTEuMzQxN0MxMy42ODUxIDEwLjQ1OCAxMi45Njg4IDkuNzQxNyAxMi4wODUxIDkuNzQxN0MxMS4yMDE1IDkuNzQxNyAxMC40ODUxIDEwLjQ1OCAxMC40ODUxIDExLjM0MTdDMTAuNDg1MSAxMi4yMjU0IDExLjIwMTUgMTIuOTQxNyAxMi4wODUxIDEyLjk0MTdaIiBzdHJva2U9IiMwMDAiPjwvcGF0aD48L3N2Zz4='
@@ -337,6 +353,13 @@ window.__ModuleLoader__.load({
         'adjust.hint': '开启后，鼠标悬停在可调整的按钮、图标或面板上，会在合适位置滑出圆形「改」按钮；点击直接跳到对应的设置板块。关闭后恢复为只在设置中修改。',
         'adjust.enable': '启用美化调整模式',
         'adjust.enableHint': '关闭后，悬停不会出现调整按钮。',
+        'globalFont.title': '全局字体',
+        'globalFont.hint': '设置整个界面使用的全局字体。品牌铭牌和用户名如单独上传了专属字体，仍使用专属字体；其他文字默认跟随全局字体。',
+        'globalFont.font': '全局字体文件',
+        'globalFont.fontHint': '上传 .ttf / .otf / .woff / .woff2 字体；留空时跟随 DSH 当前字体。此字体应用到整个界面，但不会覆盖已单独设置的品牌字体和用户名字体。',
+        'globalFont.fontSample': '全局字体示例 Aa 汉字',
+        'globalFont.color': '全局字体颜色',
+        'globalFont.colorHint': '作为整个界面的默认文字颜色；已经单独设置文字颜色的铭牌、设置项等仍保留自己的颜色。',
         'adjust.button': '改',
         'adjust.buttonTitle': '调整此处设置',
         'theme.builtin': '内置',
@@ -585,6 +608,17 @@ window.__ModuleLoader__.load({
         'sendButton.stopHint': '模型正在思考或可以停止时显示；上传会替换整个圆形按钮图标，留空使用 DSH 默认图标。',
         'sendButton.retry': '继续生成 / 重试（三角形）',
         'sendButton.retryHint': '按钮需要继续生成或重试时显示；上传会替换整个圆形按钮图标，留空时保留当前主题的发送按钮样式。',
+        'settingsNav.title': '设置侧栏',
+        'settingsNav.hint': '自定义设置面板左侧导航栏的名称和图标；名称留空显示原名称，图标留空使用原图标。导航项的颜色仍在「颜色中心 → 设置界面」中调整。',
+        'settingsNav.name': '名称',
+        'settingsNav.icon': '图标',
+        'settingsNav.iconHint': '替换设置侧栏该导航项前面的图标；按主题分别保存，留空使用 DSH 原图标。支持静态图片和 GIF / WebP 动画。',
+        'settingsNav.account': '账号与余额',
+        'settingsNav.general': '通用设置',
+        'settingsNav.models': '模型',
+        'settingsNav.agentPresets': 'Agent 预设',
+        'settingsNav.remoteConnection': '远程连接',
+        'settingsNav.workshop': '大肥鱼工坊',
         'sectionIcon.title': '设置入口铁碗图标',
         'sectionIcon.image': '设置按钮前端图标',
         'sectionIcon.imageHint': '上传后替换设置侧栏「大肥鱼工坊」前面的铁碗；图标按主题分别保存。留空使用内置铁碗，GIF / WebP 可保留动画。',
@@ -643,13 +677,15 @@ window.__ModuleLoader__.load({
         'userAvatar.nameplateToggle': '显示用户名铭牌',
         'userAvatar.nameplateToggleHint': '关闭后用户名按 DSH 默认样式显示；开启后可以使用下方背景、边框和字体设置。',
         'userAvatar.font': '用户名字体',
-        'userAvatar.fontHint': '上传 .ttf / .otf / .woff / .woff2 字体用于用户名；留空时沿用已上传的品牌字体，否则使用 DSH 当前字体。',
+        'userAvatar.fontHint': '上传 .ttf / .otf / .woff / .woff2 字体用于用户名；留空时跟随全局字体，全局字体也未设置时使用 DSH 当前字体。',
         'userAvatar.fontSample': '用户名',
         'userAvatar.nameplateBackground': '用户名铭牌背景色',
         'userAvatar.nameplateBackgroundOpacity': '用户名铭牌背景不透明度',
         'userAvatar.nameplateBackgroundOpacityHint': '只调整背景底色；边框和文字保持不透明；默认完全透明。',
         'userAvatar.nameplateText': '用户名铭牌文字色',
         'userAvatar.nameplateBorder': '用户名铭牌边框颜色',
+        'userAvatar.nameplateImage': '用户名铭牌背景图片',
+        'userAvatar.nameplateImageHint': '上传后使用这张图片作为用户名铭牌背景；上下边框和背景色会停用，文字与字体仍保留。用户名始终使用 DSH 账号名称，不能改名。未上传时使用无雕纹的简洁铭牌样式。',
         'todoPanel.title': '任务栏',
         'todoPanel.hint': '输入框上方「任务」面板的背景色、不透明度和背景模糊。',
         'todoPanel.background': '任务栏背景色',
@@ -697,6 +733,13 @@ window.__ModuleLoader__.load({
         'adjust.hint': 'When on, hovering an adjustable button, icon, or panel slides out a round Edit button nearby; click it to jump straight to the matching settings section. Turn off to return to changing everything only from Settings.',
         'adjust.enable': 'Enable Beautify-adjust mode',
         'adjust.enableHint': 'Turn off to hide the hover adjustment buttons.',
+        'globalFont.title': 'Global font',
+        'globalFont.hint': 'Sets the global font used across the interface. The brand nameplate and username keep their own uploaded fonts when present; all other text follows the global font by default.',
+        'globalFont.font': 'Global font file',
+        'globalFont.fontHint': 'Upload a .ttf / .otf / .woff / .woff2 font; leave empty to follow DSH’s current font. Applies across the interface but does not override individually set brand and username fonts.',
+        'globalFont.fontSample': 'Global font sample Aa 汉字',
+        'globalFont.color': 'Global font color',
+        'globalFont.colorHint': 'Used as the interface default text color; nameplates and settings items with their own text color keep that color.',
         'adjust.button': '✎',
         'adjust.buttonTitle': 'Adjust these settings',
         'theme.builtin': 'Built in',
@@ -945,6 +988,17 @@ window.__ModuleLoader__.load({
         'sendButton.stopHint': 'Shown while the model is thinking or can be stopped; uploads replace the whole round button icon, leave empty for the DSH default.',
         'sendButton.retry': 'Continue / retry (triangle)',
         'sendButton.retryHint': 'Shown when the send button offers continue or retry; uploads replace the whole round button icon, leave empty for the theme’s current send-button style.',
+        'settingsNav.title': 'Settings sidebar',
+        'settingsNav.hint': 'Customize the names and icons in the Settings sidebar. Leave a name or icon empty to keep its original value. Settings sidebar colors are still adjusted in Colors → Settings interface.',
+        'settingsNav.name': 'Name',
+        'settingsNav.icon': 'Icon',
+        'settingsNav.iconHint': 'Replaces the icon before this Settings sidebar item; stored per theme. Leave empty for the original DSH icon. Static images and GIF / WebP animations are supported.',
+        'settingsNav.account': 'Account',
+        'settingsNav.general': 'General',
+        'settingsNav.models': 'Models',
+        'settingsNav.agentPresets': 'Agent presets',
+        'settingsNav.remoteConnection': 'Remote connection',
+        'settingsNav.workshop': 'Big Fish workshop',
         'sectionIcon.title': 'Settings entry bowl icon',
         'sectionIcon.image': 'Icon before the settings button',
         'sectionIcon.imageHint': 'Replaces the iron bowl before the “Big Fish workshop” settings row; stored per theme. Leave empty for the built-in bowl. GIF / WebP keeps animating.',
@@ -1003,13 +1057,15 @@ window.__ModuleLoader__.load({
         'userAvatar.nameplateToggle': 'Show username nameplate',
         'userAvatar.nameplateToggleHint': 'Turn off to show the username in the default DSH style; when on, the background, border, and font settings below apply.',
         'userAvatar.font': 'Username font',
-        'userAvatar.fontHint': 'Upload a .ttf / .otf / .woff / .woff2 font for the username. Leave empty to use the uploaded brand font if present, otherwise the current DSH font.',
+        'userAvatar.fontHint': 'Upload a .ttf / .otf / .woff / .woff2 font for the username. Leave empty to follow the global font, or DSH’s current font when no global font is set.',
         'userAvatar.fontSample': 'Username',
         'userAvatar.nameplateBackground': 'Username nameplate background',
         'userAvatar.nameplateBackgroundOpacity': 'Username nameplate background opacity',
         'userAvatar.nameplateBackgroundOpacityHint': 'Only the background fill opacity changes; the border and text stay opaque. Fully transparent by default.',
         'userAvatar.nameplateText': 'Username nameplate text color',
         'userAvatar.nameplateBorder': 'Username nameplate border color',
+        'userAvatar.nameplateImage': 'Username nameplate background image',
+        'userAvatar.nameplateImageHint': 'Uses this image as the username nameplate background; the top/bottom rails and background color are disabled while the text and font stay. The name is always the DSH account name and cannot be edited. Without an image, the default is the plain nameplate without carvings.',
         'todoPanel.title': 'Task bar',
         'todoPanel.hint': 'Background color, opacity, and background blur of the Task panel above the composer.',
         'todoPanel.background': 'Task bar background color',
@@ -1088,12 +1144,21 @@ window.__ModuleLoader__.load({
         fullAccess: '',
         auto: '',
       },
+      settingsNavNames: {
+        account: '',
+        general: '',
+        models: '',
+        agentPresets: '',
+        remoteConnection: '',
+        workshop: '',
+      },
       modeShowSuffix: true,
       accessShowSuffix: true,
       beautifyAdjustMode: true,
       userAvatarShape: 'circle',
       userAvatarFrame: true,
       userAvatarFrameColor: '#d9b877',
+      globalFontColor: '',
       userNameplate: {
         enabled: true,
         background: '',
@@ -1143,6 +1208,7 @@ window.__ModuleLoader__.load({
       const uiColors = input.uiColors && typeof input.uiColors === 'object' ? input.uiColors : {}
       const modeNamesInput = input.modeNames && typeof input.modeNames === 'object' ? input.modeNames : {}
       const accessNamesInput = input.accessNames && typeof input.accessNames === 'object' ? input.accessNames : {}
+      const settingsNavNamesInput = input.settingsNavNames && typeof input.settingsNavNames === 'object' ? input.settingsNavNames : {}
       const normalizedLabels = {}
       for (const key of LABEL_KEYS) {
         normalizedLabels[key] = typeof labels[key] === 'string'
@@ -1163,6 +1229,12 @@ window.__ModuleLoader__.load({
       for (const key of ACCESS_MODE_KEYS) {
         normalizedAccessNames[key] = typeof accessNamesInput[key] === 'string'
           ? accessNamesInput[key].trim().slice(0, 80)
+          : ''
+      }
+      const normalizedSettingsNavNames = {}
+      for (const key of SETTINGS_NAV_KEYS) {
+        normalizedSettingsNavNames[key] = typeof settingsNavNamesInput[key] === 'string'
+          ? settingsNavNamesInput[key].trim().slice(0, 80)
           : ''
       }
       return {
@@ -1212,6 +1284,7 @@ window.__ModuleLoader__.load({
           : DEFAULT_SETTINGS.brandLogoBowColor,
         modeNames: normalizedModeNames,
         accessNames: normalizedAccessNames,
+        settingsNavNames: normalizedSettingsNavNames,
         modeShowSuffix: input.modeShowSuffix !== false,
         accessShowSuffix: input.accessShowSuffix !== false,
         beautifyAdjustMode: input.beautifyAdjustMode !== false,
@@ -1220,6 +1293,7 @@ window.__ModuleLoader__.load({
         userAvatarFrameColor: isHexColor(input.userAvatarFrameColor)
           ? input.userAvatarFrameColor
           : DEFAULT_SETTINGS.userAvatarFrameColor,
+        globalFontColor: isHexColor(input.globalFontColor) ? input.globalFontColor : '',
         userNameplate: {
           enabled: userNameplate.enabled !== false,
           background: isHexColor(userNameplate.background) ? userNameplate.background : '',
@@ -1560,6 +1634,13 @@ window.__ModuleLoader__.load({
         brandNameplateImage: null,
         userAvatarFrameImage: null,
         userNameFont: null,
+        userNameplateImage: null,
+        globalFont: null,
+        settingsNavAccountIcon: null,
+        settingsNavGeneralIcon: null,
+        settingsNavModelsIcon: null,
+        settingsNavAgentPresetIcon: null,
+        settingsNavRemoteIcon: null,
         heroImage: null,
       },
     }
@@ -1644,6 +1725,13 @@ window.__ModuleLoader__.load({
       commitSettings({
         ...state.settings,
         accessNames: { ...state.settings.accessNames, [key]: value },
+      })
+    }
+
+    function setSettingsNavName(key, value) {
+      commitSettings({
+        ...state.settings,
+        settingsNavNames: { ...state.settings.settingsNavNames, [key]: value },
       })
     }
 
@@ -1897,6 +1985,13 @@ window.__ModuleLoader__.load({
         brandNameplateImage: null,
         userAvatarFrameImage: null,
         userNameFont: null,
+        userNameplateImage: null,
+        globalFont: null,
+        settingsNavAccountIcon: null,
+        settingsNavGeneralIcon: null,
+        settingsNavModelsIcon: null,
+        settingsNavAgentPresetIcon: null,
+        settingsNavRemoteIcon: null,
         heroImage: null,
         ...loaded,
       }
@@ -1948,6 +2043,13 @@ window.__ModuleLoader__.load({
         brandNameplateImage: null,
         userAvatarFrameImage: null,
         userNameFont: null,
+        userNameplateImage: null,
+        globalFont: null,
+        settingsNavAccountIcon: null,
+        settingsNavGeneralIcon: null,
+        settingsNavModelsIcon: null,
+        settingsNavAgentPresetIcon: null,
+        settingsNavRemoteIcon: null,
         heroImage: null,
       }
     }
@@ -2755,7 +2857,7 @@ body [data-changed-files] {
   background-size: calc(100% - 36px) 1px, calc(100% - 36px) 1px !important;
   background-position: 18px 0, 18px 100% !important;
   background-repeat: no-repeat !important;
-  color: var(--dfy-badge-text, var(--dsw-alias-label-primary-inverted)) !important;
+  color: var(--dfy-badge-text, var(--dfy-global-font-color, var(--dsw-alias-label-primary-inverted))) !important;
   isolation: isolate;
 }
 [class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge]) > .dfy-theme-brand-name[data-badge] {
@@ -2869,7 +2971,7 @@ body [data-changed-files] {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: "DFY User Name Font", "DFY Brand Font", var(--dsw-font-family, sans-serif) !important;
+  font-family: "DFY User Name Font", var(--dsw-font-family, sans-serif) !important;
 }
 .dfy-user-avatar-name.dfy-user-nameplate {
   display: inline-flex !important;
@@ -2886,8 +2988,15 @@ body [data-changed-files] {
   background-size: calc(100% - 28px) 1px, calc(100% - 28px) 1px !important;
   background-position: 14px 0, 14px 100% !important;
   background-repeat: no-repeat !important;
-  color: var(--dfy-user-nameplate-text, currentColor) !important;
+  color: var(--dfy-user-nameplate-text, var(--dfy-global-font-color, currentColor)) !important;
   line-height: 20px !important;
+}
+.dfy-user-avatar-name.dfy-user-nameplate.has-nameplate-image {
+  background-color: transparent !important;
+  background-image: var(--dfy-user-nameplate-image) !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
 }
 /* Inline suffix switch pinned below the scrollable menu rows. */
 .dfy-menu-suffix-row {
@@ -4002,6 +4111,32 @@ body [data-changed-files] {
         const format = fontFormatForAsset(userNameFont)
         css += `\n@font-face { font-family: "DFY User Name Font"; src: url(${cssString(userNameFont.url)})${format ? ` format(${cssString(format)})` : ''}; font-display: swap; }`
       }
+      const globalFont = state.assets.globalFont
+      if (globalFont && globalFont.url) {
+        const format = fontFormatForAsset(globalFont)
+        css += `\n@font-face { font-family: "DFY Global Font"; src: url(${cssString(globalFont.url)})${format ? ` format(${cssString(format)})` : ''}; font-display: swap; }`
+        css += `\nhtml body, html body[data-ds-dark-theme], html body:not([data-ds-dark-theme]) { --dsw-font-family: "DFY Global Font", var(--dsh-font-family-text-default, sans-serif) !important; --dsw-font-family-brand: "DFY Global Font", var(--dsh-font-family-text-default, sans-serif) !important; }`
+      }
+      const globalFontColor = isHexColor(settings.globalFontColor) ? settings.globalFontColor : ''
+      if (globalFontColor) {
+        css += `
+html body,
+html body[data-ds-dark-theme],
+html body:not([data-ds-dark-theme]) {
+  --dfy-global-font-color: ${globalFontColor};
+  --dsw-alias-label-primary: ${globalFontColor} !important;
+  --dsw-alias-label-primary-dimmed: color-mix(in srgb, ${globalFontColor} 90%, transparent) !important;
+  --dsw-alias-label-secondary: color-mix(in srgb, ${globalFontColor} 82%, transparent) !important;
+  --dsw-alias-label-tertiary: color-mix(in srgb, ${globalFontColor} 68%, transparent) !important;
+  --dsw-alias-label-caption: color-mix(in srgb, ${globalFontColor} 58%, transparent) !important;
+  --dsw-alias-label-primary-foreground: ${globalFontColor} !important;
+  --dsw-alias-label-primary-inverted: ${globalFontColor} !important;
+}
+body .dfy-theme-brand-name:not([data-badge]) {
+  color: var(--dfy-global-font-color) !important;
+}
+`
+      }
       const taskPanelColor = isHexColor(settings.taskPanelBg)
         ? settings.taskPanelBg
         : 'var(--dsw-specific-menu)'
@@ -4106,6 +4241,12 @@ body [class*="brandName"] > :has(> .dfy-theme-brand-name[data-badge][data-namepl
   background: var(--dfy-custom-icon) center / contain no-repeat;
 }
 .dfy-access-icon-host > svg {
+  display: none !important;
+}
+.dfy-settings-nav-custom-icon [class*="navIcon"] {
+  background: var(--dfy-settings-nav-icon) center / contain no-repeat;
+}
+.dfy-settings-nav-custom-icon [class*="navIcon"] > * {
   display: none !important;
 }
 .dfy-custom-name {
@@ -4750,7 +4891,7 @@ ${selector} > * {
       apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [data-sidebar-right-guide-entry]', 'mainRightBar', 'end')
       apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button', 'mainRightBar', 'end')
       apply('[data-chat-running] [class*="runningContent"]', 'thinking', 'right')
-      apply('[data-shortcut-modal="settings"] nav button', 'colors', 'end', 'settingsNav')
+      apply('[data-shortcut-modal="settings"] nav button', 'settingsNav', 'end')
       apply('[data-shortcut-modal="settings"] .dfy-studio-theme-actions', 'colors', 'end', 'settingsButtons')
       apply('[data-shortcut-modal="settings"] .dfy-studio-theme-actions .dfy-studio-button', 'colors', 'right', 'settingsButtons')
       apply('[data-shortcut-modal="settings"] .dfy-studio-actions', 'colors', 'end', 'settingsButtons')
@@ -4918,7 +5059,20 @@ ${selector} > * {
       if (anchorKey) {
         target = modal.querySelector(`[data-dfy-anchor="${anchorKey}"]`) || card
       }
-      target.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      const options = modal.querySelector('[class*="options"]')
+      if (options) {
+        const optionRect = options.getBoundingClientRect()
+        const targetRect = target.getBoundingClientRect()
+        const targetTop = options.scrollTop + targetRect.top - optionRect.top
+        const centeredTop = targetTop - Math.max(0, (options.clientHeight - targetRect.height) / 2)
+        options.scrollTo({ top: Math.max(0, centeredTop), behavior: 'smooth' })
+      } else {
+        target.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      }
+      // `scrollIntoView` can also scroll the overflow-hidden panel itself; reset its
+      // scroll so the "Settings" title row never shifts upward after a jump.
+      modal.scrollTop = 0
+      modal.scrollLeft = 0
       card.classList.add('dfy-studio-jump')
       setTimeout(() => card.classList.remove('dfy-studio-jump'), 1600)
     }
@@ -5045,7 +5199,34 @@ ${selector} > * {
 
       applyMenuSuffixSwitches()
       applyUserAccountCustomization()
+      applySettingsNavCustomization()
       if (adjustOn) applyAdjustTargets()
+    }
+
+    function applySettingsNavCustomization() {
+      const modal = document.querySelector('[data-shortcut-modal="settings"]')
+      if (!modal) return
+      const settings = state.settings || DEFAULT_SETTINGS
+      const names = settings.settingsNavNames || {}
+      for (const button of modal.querySelectorAll('nav button')) {
+        const labelEl = button.querySelector('[class*="navLabel"]')
+        if (!labelEl) continue
+        const original = (labelEl.textContent || '').trim()
+        const def = SETTINGS_NAV_DEFS.find((item) => item.names.includes(original))
+        if (!def) {
+          button.classList.remove('dfy-settings-nav-custom-icon')
+          button.style.removeProperty('--dfy-settings-nav-icon')
+          applyNameHost(labelEl, '', 14, 22)
+          continue
+        }
+        button.setAttribute('data-dfy-settings-nav', def.id)
+        applyNameHost(labelEl, names[def.id] || '', 14, 22)
+        const asset = state.assets[def.assetKey]
+        const iconUrl = asset && asset.url ? asset.url : ''
+        button.classList.toggle('dfy-settings-nav-custom-icon', Boolean(iconUrl))
+        if (iconUrl) button.style.setProperty('--dfy-settings-nav-icon', `url("${iconUrl}")`)
+        else button.style.removeProperty('--dfy-settings-nav-icon')
+      }
     }
 
     function applyUserAccountCustomization() {
@@ -5060,7 +5241,10 @@ ${selector} > * {
           staleAvatar.style.removeProperty('--dfy-user-avatar-frame-image')
         }
         const staleName = trigger.querySelector('.dfy-user-avatar-name')
-        if (staleName) staleName.classList.remove('dfy-user-avatar-name', 'dfy-user-nameplate')
+        if (staleName) {
+          staleName.classList.remove('dfy-user-avatar-name', 'dfy-user-nameplate', 'has-nameplate-image')
+          trigger.style.removeProperty('--dfy-user-nameplate-image')
+        }
         return
       }
       const settings = state.settings || DEFAULT_SETTINGS
@@ -5085,8 +5269,11 @@ ${selector} > * {
       }
       if (name) {
         const plate = settings.userNameplate || DEFAULT_SETTINGS.userNameplate
+        const plateImage = state.assets.userNameplateImage
+        const plateImageUrl = plate.enabled !== false && plateImage && plateImage.url ? plateImage.url : ''
         name.classList.add('dfy-user-avatar-name')
         name.classList.toggle('dfy-user-nameplate', plate.enabled !== false)
+        name.classList.toggle('has-nameplate-image', Boolean(plateImageUrl))
         trigger.style.setProperty('--dfy-user-nameplate-bg', isHexColor(plate.background)
           ? plate.background
           : 'var(--dsw-specific-menu)')
@@ -5096,6 +5283,8 @@ ${selector} > * {
           : DEFAULT_SETTINGS.userNameplate.borderColor)
         if (isHexColor(plate.text)) trigger.style.setProperty('--dfy-user-nameplate-text', plate.text)
         else trigger.style.removeProperty('--dfy-user-nameplate-text')
+        if (plateImageUrl) trigger.style.setProperty('--dfy-user-nameplate-image', `url("${plateImageUrl}")`)
+        else trigger.style.removeProperty('--dfy-user-nameplate-image')
       }
     }
 
@@ -6379,7 +6568,9 @@ ${selector} > * {
       const suffixSwitchIcon = assets.suffixSwitchIcon
       const brandNameplateImage = assets.brandNameplateImage
       const userAvatarFrameImage = assets.userAvatarFrameImage
+      const userNameplateImage = assets.userNameplateImage
       const userNameFont = assets.userNameFont
+      const globalFont = assets.globalFont
 
       function assetField(key, asset, label, hint, previewClass = 'dfy-studio-bg-preview') {
         return h(FieldRow, { label, hint },
@@ -6593,6 +6784,21 @@ ${selector} > * {
               checked: settings.beautifyAdjustMode,
               label: t('adjust.enable'),
               onChange: (value) => setTopValue('beautifyAdjustMode', value),
+            })
+          )
+        ),
+        h(StudioCard, { title: t('globalFont.title'), card: 'globalFont' },
+          h('p', { className: 'dfy-studio-hint' }, t('globalFont.hint')),
+          fontField('globalFont', globalFont, t('globalFont.font'), t('globalFont.fontHint'), t('globalFont.fontSample'), '"DFY Global Font", var(--dsh-font-family-text-default, sans-serif)'),
+          h(FieldRow, { label: t('globalFont.color'), hint: t('globalFont.colorHint') },
+            h(ColorField, {
+              t,
+              label: t('globalFont.color'),
+              value: settings.globalFontColor,
+              previewColor: 'var(--dsw-alias-label-primary)',
+              allowInherit: true,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('globalFontColor', value),
             })
           )
         ),
@@ -7062,7 +7268,8 @@ ${selector} > * {
               onChange: (value) => setUserNameplateValue('enabled', value),
             })
           ),
-          fontField('userNameFont', userNameFont, t('userAvatar.font'), t('userAvatar.fontHint'), t('userAvatar.fontSample'), '"DFY User Name Font", "DFY Brand Font", var(--dsw-font-family, sans-serif)'),
+          fontField('userNameFont', userNameFont, t('userAvatar.font'), t('userAvatar.fontHint'), t('userAvatar.fontSample'), '"DFY User Name Font", var(--dsw-font-family, sans-serif)'),
+          assetField('userNameplateImage', userNameplateImage, t('userAvatar.nameplateImage'), t('userAvatar.nameplateImageHint')),
           h(FieldRow, { label: t('userAvatar.nameplateBackground') },
             h(ColorField, {
               t,
@@ -7310,8 +7517,20 @@ ${selector} > * {
           assetField('composerSendStop', composerSendStop, t('sendButton.stop'), t('sendButton.stopHint')),
           assetField('composerSendRetry', composerSendRetry, t('sendButton.retry'), t('sendButton.retryHint'))
         ),
-        h(StudioCard, { title: t('sectionIcon.title') },
-          assetField('sectionIcon', sectionIcon, t('sectionIcon.image'), t('sectionIcon.imageHint'))
+        h(StudioCard, { title: t('settingsNav.title'), card: 'settingsNav' },
+          h('p', { className: 'dfy-studio-hint' }, t('settingsNav.hint')),
+          SETTINGS_NAV_DEFS.map((def) => h(React.Fragment, { key: def.id },
+            h(FieldRow, { label: `${t(def.nameKey)} · ${t('settingsNav.name')}` },
+              h('input', {
+                type: 'text',
+                value: (settings.settingsNavNames || {})[def.id] || '',
+                placeholder: t(def.nameKey),
+                'aria-label': `${t(def.nameKey)} ${t('settingsNav.name')}`,
+                onChange: (event) => setSettingsNavName(def.id, event.target.value),
+              })
+            ),
+            assetField(def.assetKey, assets[def.assetKey], `${t(def.nameKey)} · ${t('settingsNav.icon')}`, t('settingsNav.iconHint'), 'dfy-studio-icon-preview')
+          ))
         ),
         h(StudioCard, { title: t('mainRightBar.title'), card: 'mainRightBar' },
           assetField('rightSidebarBackground', rightSidebarBackground, t('mainRightBar.background'), t('mainRightBar.backgroundHint')),
