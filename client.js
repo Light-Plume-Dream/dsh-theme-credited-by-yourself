@@ -257,6 +257,10 @@ window.__ModuleLoader__.load({
       'backgroundJobsTitleColor',
       'environmentFileIconColor',
       'environmentFileTimeColor',
+      'inlineCodeBgColor',
+      'codeBlockBgColor',
+      'tooltipBgColor',
+      'tooltipTextColor',
     ]
     const UI_COLOR_DEFAULTS = Object.fromEntries(UI_COLOR_KEYS.map((key) => [key, '']))
     const UI_COLOR_PREVIEWS = {
@@ -293,6 +297,10 @@ window.__ModuleLoader__.load({
       backgroundJobsTitleColor: 'var(--dsw-alias-label-secondary)',
       environmentFileIconColor: 'var(--dsw-alias-label-secondary)',
       environmentFileTimeColor: 'var(--dsw-alias-label-tertiary)',
+      inlineCodeBgColor: 'var(--dsw-alias-markdown-inline-code)',
+      codeBlockBgColor: 'var(--dsw-alias-markdown-code-block)',
+      tooltipBgColor: 'var(--dsw-alias-tooltip-bg)',
+      tooltipTextColor: 'var(--dsw-alias-tooltip-label)',
     }
     const BATCH_STYLE_TARGETS = [
       {
@@ -564,6 +572,11 @@ window.__ModuleLoader__.load({
         'colors.backgroundJobsTitle': '环境面板的「后台任务」标题',
         'colors.environmentFileIcon': '环境面板文件前方的图标',
         'colors.environmentFileTime': '环境面板文件末尾的时间',
+        'colors.messageCodeTips': '消息代码与悬停提示',
+        'colors.inlineCodeBg': '行内代码背景（例如 `theme/CREDITS.md`）',
+        'colors.codeBlockBg': '代码块背景',
+        'colors.tooltipBg': '悬停提示背景',
+        'colors.tooltipText': '悬停提示文字',
         'colors.inherit': '跟随主题',
         'colors.followTheme': '恢复跟随主题',
         'colors.palette': '快速调色盘',
@@ -1021,6 +1034,11 @@ window.__ModuleLoader__.load({
         'colors.backgroundJobsTitle': '“Background jobs” section title',
         'colors.environmentFileIcon': 'Icons before environment-panel files',
         'colors.environmentFileTime': 'Times at the end of environment-panel files',
+        'colors.messageCodeTips': 'Message code and hover tooltips',
+        'colors.inlineCodeBg': 'Inline code background (e.g. `theme/CREDITS.md`)',
+        'colors.codeBlockBg': 'Code block background',
+        'colors.tooltipBg': 'Hover tooltip background',
+        'colors.tooltipText': 'Hover tooltip text',
         'colors.inherit': 'Follow theme',
         'colors.followTheme': 'Restore theme color',
         'colors.palette': 'Quick palette',
@@ -2869,6 +2887,22 @@ body [data-changed-files] {
       const environmentFileTimeColor = color('environmentFileTimeColor')
       if (environmentFileTimeColor) {
         css += `\nbody [data-session-panel-section] [data-activity-time] { color: ${environmentFileTimeColor} !important; }`
+      }
+      const inlineCodeBgColor = color('inlineCodeBgColor')
+      if (inlineCodeBgColor) {
+        css += `\nbody { --dsw-alias-markdown-inline-code: ${inlineCodeBgColor} !important; }`
+      }
+      const codeBlockBgColor = color('codeBlockBgColor')
+      if (codeBlockBgColor) {
+        css += `\nbody { --dsw-alias-markdown-code-block: ${codeBlockBgColor} !important; }`
+      }
+      const tooltipBgColor = color('tooltipBgColor')
+      if (tooltipBgColor) {
+        css += `\nbody { --dsw-alias-tooltip-bg: ${tooltipBgColor} !important; }`
+      }
+      const tooltipTextColor = color('tooltipTextColor')
+      if (tooltipTextColor) {
+        css += `\nbody { --dsw-alias-tooltip-label: ${tooltipTextColor} !important; }`
       }
 
       const composerBorderColor = isHexColor(settings.composerBorderColor)
@@ -8064,7 +8098,12 @@ ${selector} > * {
           uiColorField('environmentTitleColor', t('colors.environmentTitle')),
           uiColorField('backgroundJobsTitleColor', t('colors.backgroundJobsTitle')),
           uiColorField('environmentFileIconColor', t('colors.environmentFileIcon')),
-          uiColorField('environmentFileTimeColor', t('colors.environmentFileTime'))
+          uiColorField('environmentFileTimeColor', t('colors.environmentFileTime')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'messageCodeTips' }, t('colors.messageCodeTips')),
+          uiColorField('inlineCodeBgColor', t('colors.inlineCodeBg')),
+          uiColorField('codeBlockBgColor', t('colors.codeBlockBg')),
+          uiColorField('tooltipBgColor', t('colors.tooltipBg')),
+          uiColorField('tooltipTextColor', t('colors.tooltipText'))
         ),
         h(StudioCard, { title: t('leftSidebar.title'), card: 'leftSidebar' },
           h('p', { className: 'dfy-studio-hint' }, t('leftSidebar.hint')),

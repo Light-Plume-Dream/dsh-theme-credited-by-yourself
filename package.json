@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-dafeiyu-studio",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "private": true,
   "type": "module",
-  "description": "Standalone Big Fish theme plugin with presets, per-element color center and spectrum picker, custom theme creation/deletion, collapsible panels, mode/permission suffix switches, Beautify-adjust hover shortcuts inside and outside Settings, area-based input-box / environment-panel / left-sidebar / right-sidebar / settings-panel / account-menu settings groups, dynamic wallpapers with GIF/APNG/WebP frame pause, video pause and volume, first-frame theme-card previews, separate playback and background-effect controls, top-view, toolbar, footer, sent-message, and environment-panel text colors, global font and font color, global slider thumbs, user avatar/nameplate styling, task bar styling, composer border, send-state icons, and customizable settings-entry art.",
+  "description": "Standalone Big Fish theme plugin with presets, per-element color center and spectrum picker, custom theme creation/deletion, collapsible panels, mode/permission suffix switches, Beautify-adjust hover shortcuts inside and outside Settings, area-based settings groups, dynamic wallpapers with frame-aware pause, video volume, first-frame theme-card previews, and separate background effects, customizable inline-code, code-block, and hover-tooltip colors, top-view/toolbar/footer/sent-message/environment colors, global font, global slider thumbs, avatar/nameplate styling, task bar styling, composer border, send-state icons, and settings-entry art.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
