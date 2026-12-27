@@ -200,6 +200,9 @@ window.__ModuleLoader__.load({
       'settingsTextPrimary',
       'settingsTextSecondary',
       'settingsTextMuted',
+      'settingsButtonBg',
+      'settingsButtonBorder',
+      'settingsButtonText',
       'changedFilesFill',
       'changedFilesBorder',
       'composerPlusBg',
@@ -220,6 +223,9 @@ window.__ModuleLoader__.load({
       settingsTextPrimary: 'var(--dsw-alias-label-primary)',
       settingsTextSecondary: 'var(--dsw-alias-label-secondary)',
       settingsTextMuted: 'var(--dsw-alias-label-tertiary)',
+      settingsButtonBg: 'color-mix(in srgb, var(--dsw-alias-state-business-primary) 20%, transparent)',
+      settingsButtonBorder: 'color-mix(in srgb, var(--dsw-alias-state-business-primary) 38%, transparent)',
+      settingsButtonText: 'var(--dsw-alias-label-primary)',
       changedFilesFill: 'var(--dsw-alias-card-fill)',
       changedFilesBorder: 'var(--dsw-alias-border-l2)',
       composerPlusBg: 'var(--dsw-specific-selector)',
@@ -441,6 +447,11 @@ window.__ModuleLoader__.load({
         'colors.settingsTextPrimary': '设置主文字',
         'colors.settingsTextSecondary': '设置次要文字',
         'colors.settingsTextMuted': '设置辅助文字',
+        'colors.settingsButtons': '设置页按钮',
+        'colors.settingsButtonsHint': '作用于「新建自定义主题」「选择图片」「更换图片」「清除」「全部应用」等工坊操作按钮；危险确认按钮仍保留独立红色样式。',
+        'colors.settingsButtonBg': '设置页按钮背景',
+        'colors.settingsButtonBorder': '设置页按钮边框',
+        'colors.settingsButtonText': '设置页按钮文字 / 图标',
         'colors.changedFilesFill': '已编辑文件卡片背景',
         'colors.changedFilesFillHint': '配合「已编辑文件卡片」里的不透明度和模糊一起生效。',
         'colors.changedFilesBorder': '已编辑文件卡片边框',
@@ -618,6 +629,35 @@ window.__ModuleLoader__.load({
         'badge.length': '铭牌长度',
         'badge.lengthHint': '关闭上方的「自动长度」后生效；数值是整块铭牌的宽度，超过左侧栏可用空间时会受限。',
         'badge.hint': '在「名称样式」选择「铭牌」后生效。自动长度时文字居中；固定长度拉长后，文字会自动拉开字距贴近两侧边框。整块铭牌的位置和长度仍可单独调整。',
+        'userAvatar.title': '用户头像与铭牌',
+        'userAvatar.hint': '调整左下角账户头像的头像框和用户名铭牌外观。用户名由 DSH 账户决定，不能在这里修改文字，只能更换显示字体。',
+        'userAvatar.shape': '用户头像形状',
+        'userAvatar.frame': '用户头像框',
+        'userAvatar.frameToggle': '显示用户头像框',
+        'userAvatar.frameToggleHint': '关闭后隐藏用户头像框；上传自定义头像框后会替换内置金边头像框。',
+        'userAvatar.frameColor': '用户头像框颜色',
+        'userAvatar.frameColorHint': '仅作用于内置用户头像框；自定义头像框使用图片本身的颜色。',
+        'userAvatar.frameImage': '自定义用户头像框',
+        'userAvatar.frameImageHint': '上传透明底 PNG / GIF / WebP 用户头像框；上传后替换内置金边头像框。',
+        'userAvatar.nameplate': '用户名铭牌',
+        'userAvatar.nameplateToggle': '显示用户名铭牌',
+        'userAvatar.nameplateToggleHint': '关闭后用户名按 DSH 默认样式显示；开启后可以使用下方背景、边框和字体设置。',
+        'userAvatar.font': '用户名字体',
+        'userAvatar.fontHint': '上传 .ttf / .otf / .woff / .woff2 字体用于用户名；留空时沿用已上传的品牌字体，否则使用 DSH 当前字体。',
+        'userAvatar.fontSample': '用户名',
+        'userAvatar.nameplateBackground': '用户名铭牌背景色',
+        'userAvatar.nameplateBackgroundOpacity': '用户名铭牌背景不透明度',
+        'userAvatar.nameplateBackgroundOpacityHint': '只调整背景底色；边框和文字保持不透明；默认完全透明。',
+        'userAvatar.nameplateText': '用户名铭牌文字色',
+        'userAvatar.nameplateBorder': '用户名铭牌边框颜色',
+        'todoPanel.title': '任务栏',
+        'todoPanel.hint': '输入框上方「任务」面板的背景色、不透明度和背景模糊。',
+        'todoPanel.background': '任务栏背景色',
+        'todoPanel.backgroundHint': '留空时跟随当前主题的菜单背景。',
+        'todoPanel.opacity': '任务栏背景不透明度',
+        'todoPanel.blur': '任务栏背景模糊',
+        'todoPanel.blurHint': '默认沿用 DSH 的 40px 菜单模糊；设为 0 可关闭背景模糊。',
+        'error.staticImage': '这个图标只支持静态图片（PNG / JPG / WebP）。',
         'asset.none': '尚未选择',
         'asset.choose': '选择图片',
         'asset.replace': '更换图片',
@@ -767,6 +807,11 @@ window.__ModuleLoader__.load({
         'colors.settingsTextPrimary': 'Settings primary text',
         'colors.settingsTextSecondary': 'Settings secondary text',
         'colors.settingsTextMuted': 'Settings muted text',
+        'colors.settingsButtons': 'Settings action buttons',
+        'colors.settingsButtonsHint': 'Applies to workshop action buttons such as New custom theme, Choose image, Replace, Clear, and Apply all; danger confirmation buttons keep their own red style.',
+        'colors.settingsButtonBg': 'Settings button background',
+        'colors.settingsButtonBorder': 'Settings button border',
+        'colors.settingsButtonText': 'Settings button text / icon',
         'colors.changedFilesFill': 'Edited-files card background',
         'colors.changedFilesFillHint': 'Works together with the opacity and blur controls in the Edited-files card.',
         'colors.changedFilesBorder': 'Edited-files card border',
@@ -2239,6 +2284,19 @@ body::before {
       const settingsTextMuted = color('settingsTextMuted')
       if (settingsTextMuted) {
         css += `\n[data-shortcut-modal="settings"] { --dsw-alias-label-tertiary: ${settingsTextMuted} !important; --dsw-alias-label-caption: ${settingsTextMuted} !important; }`
+      }
+
+      const settingsButtonBg = color('settingsButtonBg')
+      if (settingsButtonBg) {
+        css += `\nbody .dfy-studio-button:not(.dfy-studio-button-danger) { background-color: ${settingsButtonBg} !important; }`
+      }
+      const settingsButtonBorder = color('settingsButtonBorder')
+      if (settingsButtonBorder) {
+        css += `\nbody .dfy-studio-button:not(.dfy-studio-button-danger) { border-color: ${settingsButtonBorder} !important; }`
+      }
+      const settingsButtonText = color('settingsButtonText')
+      if (settingsButtonText) {
+        css += `\nbody .dfy-studio-button:not(.dfy-studio-button-danger) { color: ${settingsButtonText} !important; }`
       }
 
       const changedFilesFill = color('changedFilesFill')
@@ -4692,6 +4750,15 @@ ${selector} > * {
       apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [data-sidebar-right-guide-entry]', 'mainRightBar', 'end')
       apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button', 'mainRightBar', 'end')
       apply('[data-chat-running] [class*="runningContent"]', 'thinking', 'right')
+      apply('[data-shortcut-modal="settings"] nav button', 'colors', 'end', 'settingsNav')
+      apply('[data-shortcut-modal="settings"] .dfy-studio-theme-actions', 'colors', 'end', 'settingsButtons')
+      apply('[data-shortcut-modal="settings"] .dfy-studio-theme-actions .dfy-studio-button', 'colors', 'right', 'settingsButtons')
+      apply('[data-shortcut-modal="settings"] .dfy-studio-actions', 'colors', 'end', 'settingsButtons')
+      apply('[data-shortcut-modal="settings"] .dfy-studio-batch-actions', 'colors', 'end', 'settingsButtons')
+      apply('[data-shortcut-modal="settings"] .dfy-crop-actions', 'colors', 'end', 'settingsButtons')
+      apply('[data-shortcut-modal="settings"] .dfy-studio-editor-actions', 'colors', 'end', 'settingsButtons')
+      apply('[data-shortcut-modal="settings"] .dfy-studio-theme', 'colors', 'end', 'selectedOption')
+      apply('[data-shortcut-modal="settings"] .dfy-studio-segment', 'colors', 'end', 'selectedOption')
     }
 
     function clearAdjustHideTimer() {
@@ -4719,10 +4786,6 @@ ${selector} > * {
 
     function showAdjustButtonFor(target) {
       if (!adjustButton || !adjustModeEnabled() || !target || !target.isConnected) {
-        hideAdjustButton()
-        return
-      }
-      if (document.querySelector('[data-shortcut-modal="settings"]')) {
         hideAdjustButton()
         return
       }
@@ -4900,7 +4963,7 @@ ${selector} > * {
       const settings = state.settings || DEFAULT_SETTINGS
       const adjustOn = settings.beautifyAdjustMode !== false
       clearAdjustTargetMarkers()
-      if (!adjustOn || document.querySelector('[data-shortcut-modal="settings"]')) hideAdjustButton()
+      if (!adjustOn) hideAdjustButton()
       const agentIconSelector = `svg[data-icon="${AGENT_PRESET_ICON}"]`
       for (const svg of document.querySelectorAll(agentIconSelector)) {
         const button = svg.closest('button[aria-haspopup="menu"]')
@@ -6620,20 +6683,25 @@ ${selector} > * {
               }, t('batch.applyBlur'))
             )
           ),
-          h('h3', { className: 'dfy-studio-subhead' }, t('colors.settings')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'settingsNav' }, t('colors.settings')),
           uiColorField('settingsNavActiveBg', t('colors.settingsNavActiveBg')),
           uiColorField('settingsNavActiveText', t('colors.settingsNavActiveText')),
           uiColorField('settingsNavIdleText', t('colors.settingsNavIdleText')),
           uiColorField('settingsNavHoverBg', t('colors.settingsNavHoverBg')),
-          uiColorField('selectedOptionBg', t('colors.selectedOptionBg')),
+          uiColorField('selectedOptionBg', t('colors.selectedOptionBg'), undefined, 'selectedOption'),
           uiColorField('selectedOptionBorder', t('colors.selectedOptionBorder')),
-          uiColorField('settingsCardBg', t('colors.settingsCardBg'), t('colors.settingsCardBgHint')),
+          uiColorField('settingsCardBg', t('colors.settingsCardBg'), t('colors.settingsCardBgHint'), 'settingsCard'),
           uiColorField('settingsCardBorder', t('colors.settingsCardBorder')),
           uiColorField('settingsInputBg', t('colors.settingsInputBg')),
           uiColorField('settingsInputBorder', t('colors.settingsInputBorder')),
           uiColorField('settingsTextPrimary', t('colors.settingsTextPrimary')),
           uiColorField('settingsTextSecondary', t('colors.settingsTextSecondary')),
           uiColorField('settingsTextMuted', t('colors.settingsTextMuted')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'settingsButtons' }, t('colors.settingsButtons')),
+          h('p', { className: 'dfy-studio-hint' }, t('colors.settingsButtonsHint')),
+          uiColorField('settingsButtonBg', t('colors.settingsButtonBg')),
+          uiColorField('settingsButtonBorder', t('colors.settingsButtonBorder')),
+          uiColorField('settingsButtonText', t('colors.settingsButtonText')),
           h('h3', { className: 'dfy-studio-subhead' }, t('colors.main')),
           uiColorField('changedFilesFill', t('colors.changedFilesFill'), t('colors.changedFilesFillHint')),
           uiColorField('changedFilesBorder', t('colors.changedFilesBorder')),
