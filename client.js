@@ -262,6 +262,7 @@ window.__ModuleLoader__.load({
       'sidebarSessionTextColor',
       'sidebarSessionHoverBgColor',
       'conversationTextColor',
+      'conversationBlockBgColor',
       'inlineCodeBgColor',
       'inlineCodeTextColor',
       'codeBlockBgColor',
@@ -308,6 +309,7 @@ window.__ModuleLoader__.load({
       sidebarSessionTextColor: 'var(--dsw-alias-label-primary)',
       sidebarSessionHoverBgColor: 'var(--dsw-alias-interactive-bg-hover)',
       conversationTextColor: 'var(--dsw-alias-label-primary)',
+      conversationBlockBgColor: 'var(--dsw-specific-bubble)',
       inlineCodeBgColor: 'var(--dsw-alias-state-business-primary)',
       inlineCodeTextColor: 'var(--dsw-alias-label-primary)',
       codeBlockBgColor: 'var(--dsw-alias-markdown-code-block)',
@@ -440,7 +442,7 @@ window.__ModuleLoader__.load({
         'globalFont.colorHint': '作为整个界面的默认文字颜色；已经单独设置文字颜色的铭牌、设置项、会话、环境面板和对话等仍保留自己的颜色。',
         'globalFont.backgroundGroup': '文字背景块',
         'globalFont.blockBg': '全局文字背景块颜色',
-        'globalFont.blockBgHint': '统一覆盖界面中使用悬停 / 选中背景块的位置（会话列表、环境面板等）；留空时跟随主题。各面板内单独设置后优先。',
+        'globalFont.blockBgHint': '统一覆盖对话消息气泡、会话列表行和环境面板行等文字背景块；留空时跟随主题。各面板内单独设置后优先。',
         'adjust.button': '改',
         'adjust.buttonTitle': '调整此处设置',
         'theme.builtin': '内置',
@@ -585,6 +587,8 @@ window.__ModuleLoader__.load({
         'colors.messageEnv': '已发送消息下方',
         'colors.conversationText': '对话文字颜色',
         'colors.conversationTextHint': '留空时跟随全局字体颜色；单独设置后，全局字体颜色不会再覆盖对话文字。',
+        'colors.conversationBlockBg': '对话消息背景块',
+        'colors.conversationBlockBgHint': '作用于你的消息气泡背景；留空时跟随全局文字背景块；全局也未设置时跟随主题。',
         'colors.followGlobal': '跟随全局',
         'colors.restoreFollowGlobal': '恢复跟随全局',
         'colors.sentMessageTime': '已发送消息下方的时间',
@@ -927,7 +931,7 @@ window.__ModuleLoader__.load({
         'globalFont.colorHint': 'Used as the interface default text color; nameplates, settings items, conversations, the environment panel, and chat text with their own text color keep that color.',
         'globalFont.backgroundGroup': 'Text background blocks',
         'globalFont.blockBg': 'Global text background block color',
-        'globalFont.blockBgHint': 'Covers hover / selected background blocks across the interface by default (conversation rows, environment-panel rows, and similar); leave empty to follow the theme. Per-panel colors override it.',
+        'globalFont.blockBgHint': 'Covers conversation message bubbles, conversation rows, environment-panel rows, and similar text background blocks by default; leave empty to follow the theme. Per-panel colors override it.',
         'adjust.button': '✎',
         'adjust.buttonTitle': 'Adjust these settings',
         'theme.builtin': 'Built in',
@@ -1072,6 +1076,8 @@ window.__ModuleLoader__.load({
         'colors.messageEnv': 'Sent message footer',
         'colors.conversationText': 'Chat text color',
         'colors.conversationTextHint': 'Leave empty to follow the global font color; a custom value overrides the global color for chat text.',
+        'colors.conversationBlockBg': 'Conversation message background block',
+        'colors.conversationBlockBgHint': 'Applies to your message bubble background; leave empty to follow the global text background block; if that is also empty, the theme applies.',
         'colors.followGlobal': 'Follow global',
         'colors.restoreFollowGlobal': 'Restore global',
         'colors.sentMessageTime': 'Time under sent messages',
@@ -2956,14 +2962,11 @@ body [data-changed-files] {
         css += `\nbody [data-session-panel-section] [data-activity-time] { color: ${environmentFileTimeColor} !important; }`
       }
       const globalBlockBgColor = isHexColor(settings.globalBlockBgColor) ? settings.globalBlockBgColor : ''
-      if (globalBlockBgColor) {
-        css += `\nhtml body, html body[data-ds-dark-theme], html body:not([data-ds-dark-theme]) { --dsw-alias-interactive-bg-hover: ${globalBlockBgColor} !important; }`
-      }
       const sidebarSessionTextColor = color('sidebarSessionTextColor')
       if (sidebarSessionTextColor) {
         css += `\nbody [data-row-key^="session:"] [class*="title"] { color: ${sidebarSessionTextColor} !important; }`
       }
-      const sidebarSessionHoverBgColor = color('sidebarSessionHoverBgColor')
+      const sidebarSessionHoverBgColor = color('sidebarSessionHoverBgColor') || globalBlockBgColor
       if (sidebarSessionHoverBgColor) {
         css += `\nbody [data-row-key^="session:"]:hover, body [data-row-key^="session:"][aria-selected="true"] { background-color: ${sidebarSessionHoverBgColor} !important; }`
       }
@@ -2971,7 +2974,7 @@ body [data-changed-files] {
       if (environmentTextColor) {
         css += `\nbody [data-session-panel] [data-row-part="content"], body [data-session-panel] [data-row-part="detail"] { color: ${environmentTextColor} !important; }`
       }
-      const environmentRowHoverBgColor = color('environmentRowHoverBgColor')
+      const environmentRowHoverBgColor = color('environmentRowHoverBgColor') || globalBlockBgColor
       if (environmentRowHoverBgColor) {
         css += `\nbody [data-session-panel] { --dsw-alias-interactive-bg-hover: ${environmentRowHoverBgColor} !important; }`
       }
@@ -2984,6 +2987,10 @@ body [data-changed-files] {
   --dsw-alias-label-tertiary: color-mix(in srgb, ${conversationTextColor} 68%, transparent) !important;
   --dsw-alias-label-caption: color-mix(in srgb, ${conversationTextColor} 58%, transparent) !important;
 }`
+      }
+      const conversationBlockBgColor = color('conversationBlockBgColor') || globalBlockBgColor
+      if (conversationBlockBgColor) {
+        css += `\nbody [data-message-bubble] { background-color: color-mix(in srgb, ${conversationBlockBgColor} var(--dfy-user-bubble-opacity, 100%), transparent) !important; }`
       }
       const inlineCodeBgColor = color('inlineCodeBgColor') || 'var(--dsw-alias-state-business-primary)'
       css += `\nbody { --dfy-inline-code-bg: ${inlineCodeBgColor} !important; --dsw-alias-markdown-inline-code: var(--dfy-inline-code-bg) !important; }`
@@ -8039,6 +8046,10 @@ ${selector} > * {
         h(StudioCard, { title: t('conversation.title'), card: 'conversation' },
           h('p', { className: 'dfy-studio-hint' }, t('conversation.hint')),
           uiColorField('conversationTextColor', t('colors.conversationText'), t('colors.conversationTextHint'), 'conversationText', {
+            inheritLabel: t('colors.followGlobal'),
+            clearLabel: t('colors.restoreFollowGlobal'),
+          }),
+          uiColorField('conversationBlockBgColor', t('colors.conversationBlockBg'), t('colors.conversationBlockBgHint'), undefined, {
             inheritLabel: t('colors.followGlobal'),
             clearLabel: t('colors.restoreFollowGlobal'),
           }),
