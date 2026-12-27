@@ -148,3 +148,18 @@ The round button that appears above the right side of the composer after scrolli
 up must be themed. Set `scrollBottomBgColor` and `scrollBottomIconColor` in
 `uiColors`; scroll the conversation up to verify both the background and the
 chevron icon read clearly against the theme.
+
+## Conversation text contrast
+
+Check the main conversation against the actual wallpaper. If the main backdrop is
+bright or white, set a dark `conversationTextColor` (for the Cyrene theme this is
+the theme's light-mode label-primary colour, `#2a1740`), and keep
+`sentMessageTimeColor` / `sentMessageActionColor` dark enough to read as well.
+Use `conversationTextColor` for this: do not solve it with `globalFontColor`, as
+the left sidebar and environment panel have independent palettes and should stay
+unchanged. If the main backdrop is dark, use a light conversation colour instead.
+
+Verify that file/code/tool cards with dark surfaces remain readable after changing
+the conversation colour; the plugin maps those dark surfaces back to the theme's
+dark label colours for dark-text mode. Also check the user message bubble and the
+copy/action icons.

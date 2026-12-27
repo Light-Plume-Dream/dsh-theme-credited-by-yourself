@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 15,
   "id": "cyrene-hsr",
   "name": "星穹铁道·昔涟",
   "theme": {
@@ -289,8 +289,8 @@
       "statsTextColor": "",
       "contextMeterColor": "",
       "viewTabsColor": "",
-      "sentMessageTimeColor": "#f5c8ff",
-      "sentMessageActionColor": "#ffd4f4",
+      "sentMessageTimeColor": "#6b4a80",
+      "sentMessageActionColor": "#4b2a60",
       "environmentTitleColor": "#ffd6f6",
       "backgroundJobsTitleColor": "#f5c8ff",
       "environmentFileIconColor": "#e7c4ff",
@@ -299,7 +299,7 @@
       "environmentRowHoverBgColor": "",
       "sidebarSessionTextColor": "",
       "sidebarSessionHoverBgColor": "",
-      "conversationTextColor": "",
+      "conversationTextColor": "#2a1740",
       "conversationBlockBgColor": "",
       "inlineCodeBgColor": "",
       "inlineCodeTextColor": "",
