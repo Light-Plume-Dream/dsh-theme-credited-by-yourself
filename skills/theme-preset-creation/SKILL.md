@@ -126,11 +126,14 @@ adjust button below it.
 
 ## Left sidebar corner ornament
 
-The left sidebar has an ornament at its top-right edge. Include a
-`cornerBackground` asset and keep it about 96px, hugging the top and right
-border. It should be a fine-line filigree; avoid large filled motifs, red seals,
-high-contrast blocks, or anything that crowds the sidebar collapse control.
-Recolouring the Big Fish filigree to the theme's border colours is the proven
-fallback and the `_template` package ships it as `assets/corner-ornament.webp`.
-A custom drawing is fine only if it is just as restrained and flush with the
-border.
+Draw a custom filigree for the left sidebar's top-right corner when possible, and
+add it as `cornerBackground`. Keep it about 96px, attached to the top and right
+border. Leave the top-right button area clear: the sidebar collapse control sits
+roughly 8px from the right edge and 22px from the top, so do not let strokes or
+filled motifs cross that area. Avoid large, bright, filled ornaments and red
+seals; the result should read as fine engraved trim. Verify the ornament with the
+sidebar expanded and collapsed.
+
+If a custom ornament cannot be made cleanly, use the Big Fish filigree
+(`_template/assets/corner-ornament.webp`) recoloured to the theme border colours,
+still at the reduced size and with the button area kept clear.
