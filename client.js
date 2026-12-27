@@ -25,6 +25,20 @@ window.__ModuleLoader__.load({
     const ASSET_KEYS = [
       'statusIcon',
       'statusFrameImage',
+      'newSessionIcon',
+      'workspaceFolderIcon',
+      'pluginsIcon',
+      'automationIcon',
+      'moreIcon',
+      'modeStandardIcon',
+      'modeChatIcon',
+      'modePtcIcon',
+      'modeMinimalIcon',
+      'modeCordisIcon',
+      'accessReadOnlyIcon',
+      'accessWorkspaceWriteIcon',
+      'accessFullAccessIcon',
+      'accessAutoIcon',
       'rightPanelBackground',
       'composerBackground',
       'rightSidebarBackground',
@@ -151,6 +165,23 @@ window.__ModuleLoader__.load({
       settingsBackground: { selector: '[data-shortcut-modal="settings"]', fallback: 1 },
     }
     const LABEL_KEYS = ['workspace', 'newSession', 'plugins', 'automation', 'more']
+    const AGENT_MODE_KEYS = ['standard', 'chat', 'ptc', 'minimal', 'cordis']
+    const ACCESS_MODE_KEYS = ['readOnly', 'workspaceWrite', 'fullAccess', 'auto']
+    const AGENT_MODE_DEFS = [
+      { id: 'standard', nameKey: 'modes.standard', descriptionKey: 'modes.standardDescription', assetKey: 'modeStandardIcon', names: ['标准模式', 'Standard mode'] },
+      { id: 'chat', nameKey: 'modes.chat', descriptionKey: 'modes.chatDescription', assetKey: 'modeChatIcon', names: ['聊天模式', 'Chat mode'] },
+      { id: 'ptc', nameKey: 'modes.ptc', descriptionKey: 'modes.ptcDescription', assetKey: 'modePtcIcon', names: ['PTC 模式', 'PTC mode'] },
+      { id: 'minimal', nameKey: 'modes.minimal', descriptionKey: 'modes.minimalDescription', assetKey: 'modeMinimalIcon', names: ['极简模式', 'Minimal mode'] },
+      { id: 'cordis', nameKey: 'modes.cordis', descriptionKey: 'modes.cordisDescription', assetKey: 'modeCordisIcon', names: ['创造模式', 'Creator mode'] },
+    ]
+    const ACCESS_MODE_DEFS = [
+      { id: 'read-only', nameKey: 'readOnly', labelKey: 'modes.readOnly', assetKey: 'accessReadOnlyIcon', names: ['仅可查看', 'Read Only'] },
+      { id: 'workspace-write', nameKey: 'workspaceWrite', labelKey: 'modes.workspaceWrite', assetKey: 'accessWorkspaceWriteIcon', names: ['工作区内修改', 'Workspace Write'] },
+      { id: 'danger-full-access', nameKey: 'fullAccess', labelKey: 'modes.fullAccess', assetKey: 'accessFullAccessIcon', names: ['完全权限', 'Full access'] },
+      { id: 'auto', nameKey: 'auto', labelKey: 'modes.auto', assetKey: 'accessAutoIcon', names: ['自动审查', 'Auto review'] },
+    ]
+    const AGENT_PRESET_ICON = 'dsw-icon-agent-preset-outline-regular'
+    const AGENT_PRESET_ICON_MASK = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuMyI+PHBhdGggZD0iTTYuNTE4NjcgMTIuMzI4MkM3LjI5ODE2IDEyLjYwMTEgOC4xNjQ3NSAxMi42NTE0IDkuMDIyNjkgMTIuNDIxNkM5LjU3ODc5IDEyLjI3MjYgMTAuMDc4NCAxMi4wMTg1IDEwLjUwODcgMTEuNjg4OEMxMC43ODE5IDEyLjA1NTUgMTEuMTYwNiAxMi4zMzA0IDExLjU5MTMgMTIuNDgwNUMxMC45Njg4IDEzLjAyOSAxMC4yMTQ5IDEzLjQ0NzggOS4zNTkxMSAxMy42NzcxQzguMTM5NDYgMTQuMDAzOCA2LjkwNjMyIDEzLjg5NzEgNS44MjEyNiAxMy40NTMzQzYuMTU4MjEgMTMuMTU2MiA2LjQwMjEgMTIuNzY1MiA2LjUxODY3IDEyLjMyODJaTTkuMTc2MjkgMi44OTQwOUMxMS4xMTAxIDMuMzQ0MzMgMTIuNzM5IDQuODE4NzIgMTMuMjg4OSA2Ljg3MDQzQzEzLjQyMTkgNy4zNjY1IDEzLjQ4MTEgNy44NjQ5IDEzLjQ3NzQgOC4zNTQ2NkMxMy4wOTI0IDguMTMyMTMgMTIuNjQyMiA4LjAxODM3IDEyLjE3NDEgOC4wNTI3NkwxMi4xNzExIDguMDUyNTdDMTIuMTUzOSA3Ljc3MTk5IDEyLjEwOSA3LjQ4ODg5IDEyLjAzMzQgNy4yMDY4NEMxMS42MzYzIDUuNzI1MzMgMTAuNTA0OCA0LjYzNzIgOS4xMzU0OSA0LjIyODQ0QzkuMjU1NTkgMy44NzY2NyA5LjI5MjE0IDMuNDkwODcgOS4yMjMwOSAzLjA5ODkyQzkuMjEwOCAzLjAyOTIyIDkuMTk0NTEgMi45NjEwOCA5LjE3NjI5IDIuODk0MDlaTTQuNzMxMSAzLjg5MTA3TDQuNzgzMDIgNC4xMTg3OUM0Ljg3NjQ4IDQuNDQ4OCA1LjA0MTQ2IDQuNzQyNjMgNS4yNTU3OSA0Ljk4ODk2QzMuOTgwNzggNi4wMTM1NSAzLjM1ODQ4IDcuNzI5MDQgMy44MDg5IDkuNDEwNTlDMy44MTgyOCA5LjQ0NTU5IDMuODI4NjYgOS40ODAyNSAzLjgzODg1IDkuNTE0NzlDMy4zODIxNyA5LjYxMjY4IDIuOTg1NDggOS44NDEzNyAyLjY4MTA3IDEwLjE1NTZDMi42MzQxNCAxMC4wMjIgMi41ODk3IDkuODg2MzIgMi41NTI0NCA5Ljc0NzI2QzEuOTMzMDEgNy40MzQ4OSAyLjg2NzE3IDUuMDcxNzMgNC43MTUwNCAzLjc2Njk3TDQuNzMxMSAzLjg5MTA3WiIgZmlsbD0iIzAwMCI+PC9wYXRoPjxwYXRoIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iTTcuOTkxMzYgNS4yODEwNUM4Ljg3NTAxIDUuMjgxMDUgOS41OTEzNiA0LjU2NDcxIDkuNTkxMzYgMy42ODEwNUM5LjU5MTM2IDIuNzk3NCA4Ljg3NTAxIDIuMDgxMDUgNy45OTEzNiAyLjA4MTA1QzcuMTA3NyAyLjA4MTA1IDYuMzkxMzYgMi43OTc0IDYuMzkxMzYgMy42ODEwNUM2LjM5MTM2IDQuNTY0NzEgNy4xMDc3IDUuMjgxMDUgNy45OTEzNiA1LjI4MTA1WiIgc3Ryb2tlPSIjMDAwIj48L3BhdGg+PHBhdGggdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIiBkPSJNMy45NDAwOSAxMi45NDE3QzQuODIzNzQgMTIuOTQxNyA1LjU0MDA5IDEyLjIyNTQgNS41NDAwOSAxMS4zNDE3QzUuNTQwMDkgMTAuNDU4IDQuODIzNzQgOS43NDE3IDMuOTQwMDkgOS43NDE3QzMuMDU2NDMgOS43NDE3IDIuMzQwMDkgMTAuNDU4IDIuMzQwMDkgMTEuMzQxN0MyLjM0MDA5IDEyLjIyNTQgMy4wNTY0MyAxMi45NDE3IDMuOTQwMDkgMTIuOTQxN1oiIHN0cm9rZT0iIzAwMCI+PC9wYXRoPjxwYXRoIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iTTEyLjA4NTEgMTIuOTQxN0MxMi45Njg4IDEyLjk0MTcgMTMuNjg1MSAxMi4yMjU0IDEzLjY4NTEgMTEuMzQxN0MxMy42ODUxIDEwLjQ1OCAxMi45Njg4IDkuNzQxNyAxMi4wODUxIDkuNzQxN0MxMS4yMDE1IDkuNzQxNyAxMC40ODUxIDEwLjQ1OCAxMC40ODUxIDExLjM0MTdDMTAuNDg1MSAxMi4yMjU0IDExLjIwMTUgMTIuOTQxNyAxMi4wODUxIDEyLjk0MTdaIiBzdHJva2U9IiMwMDAiPjwvcGF0aD48L3N2Zz4='
     const UI_COLOR_KEYS = [
       'settingsNavActiveBg',
       'settingsNavActiveText',
@@ -312,6 +343,7 @@ window.__ModuleLoader__.load({
         'theme.hero.title': '欢迎页',
         'theme.hero.image': '欢迎页图片',
         'theme.hero.imageHint': '显示在欢迎页上方；留空时使用 DSH 默认图案。',
+        'theme.hero.imageSynced': '欢迎页 Logo 自动使用「品牌 Logo」，修改品牌 Logo 后两处同步，无需单独上传欢迎页图片。',
         'theme.hero.headline': '欢迎页标题',
         'theme.hero.headlineHint': '留空时使用 DSH 默认标题。',
         'theme.hero.hideCode': '隐藏欢迎页代码图',
@@ -445,6 +477,41 @@ window.__ModuleLoader__.load({
         'labels.plugins': '「插件」按钮',
         'labels.automation': '「自动化任务」按钮',
         'labels.more': '「更多」按钮',
+        'labels.icons': '侧栏图标',
+        'labels.newSessionIcon': '新会话按钮图标',
+        'labels.newSessionIconHint': '替换左侧「再来一碗」按钮的图标；留空使用主题默认图标。',
+        'labels.workspaceIcon': '工作区文件夹图标',
+        'labels.workspaceIconHint': '替换工作区列表里的文件夹图标；留空使用 DSH 默认图标。',
+        'labels.pluginsIcon': '「插件」图标',
+        'labels.pluginsIconHint': '替换左侧侧栏里「插件」按钮的图标；留空使用主题默认图标。',
+        'labels.automationIcon': '「自动化任务」图标',
+        'labels.automationIconHint': '替换左侧侧栏里「自动化任务」按钮的图标；留空使用主题默认图标。',
+        'labels.moreIcon': '「更多」图标',
+        'labels.moreIconHint': '替换左侧侧栏里「更多」按钮的图标；留空使用主题默认图标。',
+        'modes.title': '模式与权限',
+        'modes.hint': '自定义会话模式和访问权限在会话顶部、输入框以及新会话选择里的名称与图标；模式说明文字保持固定，不能修改。',
+        'modes.suffix': '保留原模式名后缀',
+        'modes.suffixHint': '修改模式名称后，默认在名称后追加原模式名（括号形式）用于区分；关闭后只显示自定义名称。',
+        'modes.agentGroup': '会话模式',
+        'modes.accessGroup': '访问权限',
+        'modes.name': '显示名称',
+        'modes.nameHint': '留空使用原名称。',
+        'modes.icon': '图标',
+        'modes.iconHint': '上传 PNG / GIF / WebP 图标；留空使用 DSH 默认图标。',
+        'modes.standard': '标准模式',
+        'modes.standardDescription': '处理代码、文件和资料，适合大多数任务。Agent 会按需使用检索、编辑和终端等工具。',
+        'modes.chat': '聊天模式',
+        'modes.chatDescription': '接近 DeepSeek 网页端的对话体验：按需联网搜索、阅读链接后作答。不读写文件，也不运行命令。',
+        'modes.ptc': 'PTC 模式',
+        'modes.ptcDescription': '包含标准模式的所有能力，更适合批量调用工具，并对结果进行筛选、整理、去重、统计或汇总的任务。',
+        'modes.minimal': '极简模式',
+        'modes.minimalDescription': 'Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比其基础表现。',
+        'modes.cordis': '创造模式',
+        'modes.cordisDescription': '用对话定制 DSH：让 Agent 编写插件，添加新功能或界面；也能组合工具和提示词，创建自己的模式。',
+        'modes.readOnly': '仅可查看',
+        'modes.workspaceWrite': '工作区内修改',
+        'modes.fullAccess': '完全权限',
+        'modes.auto': '自动审查',
         'thinking.title': '思考状态',
         'thinking.phrases': '思考语句',
         'thinking.phrasesHint': '用中文分号「；」或英文分号「;」分隔；每次开始思考时随机选一句。',
@@ -588,6 +655,7 @@ window.__ModuleLoader__.load({
         'theme.hero.title': 'Welcome screen',
         'theme.hero.image': 'Welcome image',
         'theme.hero.imageHint': 'Shown above the welcome content; leave empty to keep the default DSH art.',
+        'theme.hero.imageSynced': 'The welcome-page logo uses the Brand logo automatically. Changing the brand logo updates both places; no separate welcome image is needed.',
         'theme.hero.headline': 'Welcome headline',
         'theme.hero.headlineHint': 'Leave empty to use the default DSH headline.',
         'theme.hero.hideCode': 'Hide welcome code art',
@@ -721,6 +789,41 @@ window.__ModuleLoader__.load({
         'labels.plugins': '“Plugins” button',
         'labels.automation': '“Automation tasks” button',
         'labels.more': '“More” button',
+        'labels.icons': 'Sidebar icons',
+        'labels.newSessionIcon': 'New-session button icon',
+        'labels.newSessionIconHint': 'Replace the icon on the sidebar New session button. Leave empty for the theme default.',
+        'labels.workspaceIcon': 'Workspace folder icon',
+        'labels.workspaceIconHint': 'Replace the workspace-list folder icon. Leave empty for the default DSH icon.',
+        'labels.pluginsIcon': '“Plugins” icon',
+        'labels.pluginsIconHint': 'Replace the Plugins button icon in the sidebar. Leave empty for the theme default.',
+        'labels.automationIcon': '“Automation tasks” icon',
+        'labels.automationIconHint': 'Replace the Automation tasks button icon in the sidebar. Leave empty for the theme default.',
+        'labels.moreIcon': '“More” icon',
+        'labels.moreIconHint': 'Replace the More button icon in the sidebar. Leave empty for the theme default.',
+        'modes.title': 'Modes & permissions',
+        'modes.hint': 'Customize the names and icons shown for session modes and access permissions in the session header, composer, and new-session selector. Mode descriptions stay fixed.',
+        'modes.suffix': 'Keep original mode-name suffix',
+        'modes.suffixHint': 'After renaming a mode, the original name is appended in parentheses to distinguish it. Turn off to show only the custom name.',
+        'modes.agentGroup': 'Session modes',
+        'modes.accessGroup': 'Access permissions',
+        'modes.name': 'Display name',
+        'modes.nameHint': 'Leave empty to keep the original name.',
+        'modes.icon': 'Icon',
+        'modes.iconHint': 'Upload a PNG / GIF / WebP icon, or leave empty for the DSH default.',
+        'modes.standard': 'Standard mode',
+        'modes.standardDescription': 'Work with code, files, and information. Suitable for most tasks, with search, editing, terminal commands, and other tools available as needed.',
+        'modes.chat': 'Chat mode',
+        'modes.chatDescription': 'A conversation close to DeepSeek Chat on the web. It searches the web and reads links as needed, and does not read or change files or run commands.',
+        'modes.ptc': 'PTC mode',
+        'modes.ptcDescription': 'Includes all Standard mode capabilities. Better suited to tasks that call tools in batches and then filter, organize, deduplicate, count, or summarize the results.',
+        'modes.minimal': 'Minimal mode',
+        'modes.minimalDescription': 'The agent uses a terminal and image reading, with context compaction. Useful for testing and comparing its basic performance.',
+        'modes.cordis': 'Creator mode',
+        'modes.cordisDescription': 'Customize DSH through conversation. Let the agent write plugins that add features or UI, or combine tools and prompts to create your own mode.',
+        'modes.readOnly': 'Read Only',
+        'modes.workspaceWrite': 'Workspace Write',
+        'modes.fullAccess': 'Full access',
+        'modes.auto': 'Auto review',
         'thinking.title': 'Thinking status',
         'thinking.phrases': 'Thinking phrases',
         'thinking.phrasesHint': 'Separate phrases with “；” or “;”. One is chosen at random each time thinking starts.',
@@ -865,6 +968,20 @@ window.__ModuleLoader__.load({
       brandLogoBow: true,
       brandLogoFrameColor: '#d9b877',
       brandLogoBowColor: '#e5bb66',
+      modeNames: {
+        standard: '',
+        chat: '',
+        ptc: '',
+        minimal: '',
+        cordis: '',
+      },
+      accessNames: {
+        readOnly: '',
+        workspaceWrite: '',
+        fullAccess: '',
+        auto: '',
+      },
+      modeShowSuffix: true,
       thinking: {
         phrases: '正在吞噬白米饭',
         showTimer: true,
@@ -901,6 +1018,8 @@ window.__ModuleLoader__.load({
       const thinking = input.thinking && typeof input.thinking === 'object' ? input.thinking : {}
       const badge = input.badge && typeof input.badge === 'object' ? input.badge : {}
       const uiColors = input.uiColors && typeof input.uiColors === 'object' ? input.uiColors : {}
+      const modeNamesInput = input.modeNames && typeof input.modeNames === 'object' ? input.modeNames : {}
+      const accessNamesInput = input.accessNames && typeof input.accessNames === 'object' ? input.accessNames : {}
       const normalizedLabels = {}
       for (const key of LABEL_KEYS) {
         normalizedLabels[key] = typeof labels[key] === 'string'
@@ -910,6 +1029,18 @@ window.__ModuleLoader__.load({
       const normalizedUiColors = {}
       for (const key of UI_COLOR_KEYS) {
         normalizedUiColors[key] = isHexColor(uiColors[key]) ? uiColors[key] : ''
+      }
+      const normalizedModeNames = {}
+      for (const key of AGENT_MODE_KEYS) {
+        normalizedModeNames[key] = typeof modeNamesInput[key] === 'string'
+          ? modeNamesInput[key].trim().slice(0, 80)
+          : ''
+      }
+      const normalizedAccessNames = {}
+      for (const key of ACCESS_MODE_KEYS) {
+        normalizedAccessNames[key] = typeof accessNamesInput[key] === 'string'
+          ? accessNamesInput[key].trim().slice(0, 80)
+          : ''
       }
       return {
         labels: normalizedLabels,
@@ -956,6 +1087,9 @@ window.__ModuleLoader__.load({
         brandLogoBowColor: isHexColor(input.brandLogoBowColor)
           ? input.brandLogoBowColor
           : DEFAULT_SETTINGS.brandLogoBowColor,
+        modeNames: normalizedModeNames,
+        accessNames: normalizedAccessNames,
+        modeShowSuffix: input.modeShowSuffix !== false,
         thinking: {
           phrases: typeof thinking.phrases === 'string'
             ? thinking.phrases
@@ -1225,6 +1359,20 @@ window.__ModuleLoader__.load({
       assets: {
         statusIcon: null,
         statusFrameImage: null,
+        newSessionIcon: null,
+        workspaceFolderIcon: null,
+        pluginsIcon: null,
+        automationIcon: null,
+        moreIcon: null,
+        modeStandardIcon: null,
+        modeChatIcon: null,
+        modePtcIcon: null,
+        modeMinimalIcon: null,
+        modeCordisIcon: null,
+        accessReadOnlyIcon: null,
+        accessWorkspaceWriteIcon: null,
+        accessFullAccessIcon: null,
+        accessAutoIcon: null,
         rightPanelBackground: null,
         composerBackground: null,
         rightSidebarBackground: null,
@@ -1313,6 +1461,20 @@ window.__ModuleLoader__.load({
       commitSettings({
         ...state.settings,
         labels: { ...state.settings.labels, [key]: value },
+      })
+    }
+
+    function setModeName(key, value) {
+      commitSettings({
+        ...state.settings,
+        modeNames: { ...state.settings.modeNames, [key]: value },
+      })
+    }
+
+    function setAccessName(key, value) {
+      commitSettings({
+        ...state.settings,
+        accessNames: { ...state.settings.accessNames, [key]: value },
       })
     }
 
@@ -1523,6 +1685,20 @@ window.__ModuleLoader__.load({
       state.assets = {
         statusIcon: null,
         statusFrameImage: null,
+        newSessionIcon: null,
+        workspaceFolderIcon: null,
+        pluginsIcon: null,
+        automationIcon: null,
+        moreIcon: null,
+        modeStandardIcon: null,
+        modeChatIcon: null,
+        modePtcIcon: null,
+        modeMinimalIcon: null,
+        modeCordisIcon: null,
+        accessReadOnlyIcon: null,
+        accessWorkspaceWriteIcon: null,
+        accessFullAccessIcon: null,
+        accessAutoIcon: null,
         rightPanelBackground: null,
         composerBackground: null,
         rightSidebarBackground: null,
@@ -1556,6 +1732,20 @@ window.__ModuleLoader__.load({
       state.assets = {
         statusIcon: null,
         statusFrameImage: null,
+        newSessionIcon: null,
+        workspaceFolderIcon: null,
+        pluginsIcon: null,
+        automationIcon: null,
+        moreIcon: null,
+        modeStandardIcon: null,
+        modeChatIcon: null,
+        modePtcIcon: null,
+        modeMinimalIcon: null,
+        modeCordisIcon: null,
+        accessReadOnlyIcon: null,
+        accessWorkspaceWriteIcon: null,
+        accessFullAccessIcon: null,
+        accessAutoIcon: null,
         rightPanelBackground: null,
         composerBackground: null,
         rightSidebarBackground: null,
@@ -2134,6 +2324,9 @@ body [data-changed-files] {
     let runtimeStyle = null
     let runtimeObserver = null
     let runtimeHeadObserver = null
+    let chromeObserver = null
+    let chromeScanScheduled = false
+    let chromeScanTimer = null
     let scanScheduled = false
     const runningControllers = new Map()
     let lastPhrase = null
@@ -3384,7 +3577,7 @@ body [data-changed-files] {
         more: effectiveLabel(settings.labels.more, defaults.more),
       }
       css += STATUS_CSS + NAMEPLATE_CSS
-      css += `\n:root { --dfy-status-icon-height: ${settings.thinking.iconHeight}px; --dfy-user-bubble-opacity: ${settings.userBubbleOpacity}%; --dfy-brand-logo-size: ${settings.brandLogoSize}px; --dfy-corner-color: ${cssColor(settings.cornerColor, '#deba75')}; }`
+      css += `\n:root { --dfy-agent-preset-icon: url(${cssString(AGENT_PRESET_ICON_MASK)}); --dfy-status-icon-height: ${settings.thinking.iconHeight}px; --dfy-user-bubble-opacity: ${settings.userBubbleOpacity}%; --dfy-brand-logo-size: ${settings.brandLogoSize}px; --dfy-corner-color: ${cssColor(settings.cornerColor, '#deba75')}; }`
       const brandAlign = { center: 'center', left: 'flex-start', right: 'flex-end' }[settings.brandAlign] || 'center'
       css += `\n[class*="brandName"]:has(.dfy-theme-brand-name) { --dfy-brand-align: ${brandAlign}; }`
       const badgeAlign = { center: 'center', left: 'flex-start', right: 'flex-end' }[settings.badge.position] || 'center'
@@ -3427,6 +3620,109 @@ body [data-changed-files] {
           `[class*="panelList"] button[aria-label=${cssString(name)}] [class*="panelTitle"]`)
         css += `\n${selectors.join(',')} { font-size: 0 !important; }`
         css += `\n${selectors.map((selector) => `${selector}::after`).join(',')} { content: ${cssString(spec.value)} !important; font-size: 14px !important; line-height: 22px; white-space: nowrap; }`
+      }
+      css += `
+/* Custom agent-mode and access-mode names/icons (runtime DOM markers). */
+.dfy-mode-icon-host > svg {
+  display: none !important;
+}
+.dfy-mode-icon-host::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--dfy-custom-icon) center / contain no-repeat;
+}
+.dfy-mode-trigger-host > svg[data-icon='dsw-icon-agent-preset-outline-regular'] {
+  display: none !important;
+}
+.dfy-mode-trigger-host::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--dfy-custom-icon) center / contain no-repeat;
+}
+.dfy-mode-menu-host::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--dfy-custom-icon) center / contain no-repeat;
+}
+.dfy-mode-menu-default-icon::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: var(--dfy-agent-preset-icon) center / contain no-repeat;
+  mask: var(--dfy-agent-preset-icon) center / contain no-repeat;
+}
+.dfy-access-trigger-host [class*="triggerIcon"] {
+  width: 16px;
+  height: 16px;
+  background: var(--dfy-custom-icon) center / contain no-repeat;
+}
+.dfy-access-trigger-host [class*="triggerIcon"] > svg {
+  display: none !important;
+}
+.dfy-access-icon-host {
+  background: var(--dfy-custom-icon) center / contain no-repeat;
+}
+.dfy-access-icon-host > svg {
+  display: none !important;
+}
+.dfy-custom-name {
+  font-size: 0 !important;
+}
+.dfy-custom-name::after {
+  content: attr(data-dfy-label);
+  font-size: var(--dfy-name-size, 13px);
+  line-height: var(--dfy-name-line, 20px);
+}
+`
+      const panelIconSpecs = [
+        { key: 'pluginsIcon', names: ['插件', 'Plugins'] },
+        { key: 'automationIcon', names: ['自动化任务', 'Automation tasks'] },
+        { key: 'moreIcon', names: ['更多', 'More'] },
+      ]
+      for (const spec of panelIconSpecs) {
+        const asset = state.assets[spec.key]
+        if (!asset || !asset.url) continue
+        const selectors = spec.names.map((name) =>
+          `[class*="panelList"] button[aria-label=${cssString(name)}] [class*="panelGlyph"]`)
+        css += `\n${selectors.join(',')} { background-image: url(${cssString(asset.url)}) !important; background-position: center; background-repeat: no-repeat; background-size: contain; }`
+        css += `\n${selectors.map((selector) => `${selector} > *`).join(',')} { opacity: 0 !important; }`
+      }
+      const newSessionIcon = state.assets.newSessionIcon
+      if (newSessionIcon && newSessionIcon.url) {
+        css += `
+[class*="newSessionContent"] > svg {
+  display: none !important;
+}
+[class*="newSessionContent"]::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: url(${cssString(newSessionIcon.url)}) center / contain no-repeat;
+}
+`
+      }
+      const workspaceFolderIcon = state.assets.workspaceFolderIcon
+      if (workspaceFolderIcon && workspaceFolderIcon.url) {
+        css += `
+[data-row-key^="workspace:"] [class*="folder"] {
+  background-image: url(${cssString(workspaceFolderIcon.url)}) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+[data-row-key^="workspace:"] [class*="folder"] > svg {
+  display: none !important;
+}
+`
       }
       if (settings.backgroundMotion) {
         css += `
@@ -3884,10 +4180,167 @@ ${selector} > * {
       runningControllers.clear()
     }
 
+    function agentModeIconUrl(mode) {
+      const asset = state.assets[mode.assetKey]
+      return asset && asset.url ? asset.url : ''
+    }
+
+    function accessModeIconUrl(mode) {
+      const asset = state.assets[mode.assetKey]
+      return asset && asset.url ? asset.url : ''
+    }
+
+    function agentModeDisplayLabel(mode, originalName) {
+      const settings = state.settings || DEFAULT_SETTINGS
+      const custom = String((settings.modeNames || {})[mode.id] || '').trim()
+      if (!custom) return ''
+      if (settings.modeShowSuffix !== false && custom !== originalName) {
+        return `${custom}（${originalName}）`
+      }
+      return custom
+    }
+
+    function accessModeDisplayLabel(mode) {
+      const settings = state.settings || DEFAULT_SETTINGS
+      return String((settings.accessNames || {})[mode.nameKey] || '').trim()
+    }
+
+    function applyIconHost(element, className, url) {
+      if (!element) return
+      if (url) {
+        element.classList.add(className)
+        element.style.setProperty('--dfy-custom-icon', `url("${url}")`)
+      } else {
+        element.classList.remove(className)
+        element.style.removeProperty('--dfy-custom-icon')
+      }
+    }
+
+    function applyNameHost(element, label, size, lineHeight) {
+      if (!element) return
+      if (label) {
+        element.classList.add('dfy-custom-name')
+        element.setAttribute('data-dfy-label', label)
+        element.style.setProperty('--dfy-name-size', `${size}px`)
+        element.style.setProperty('--dfy-name-line', `${lineHeight}px`)
+      } else {
+        element.classList.remove('dfy-custom-name')
+        element.removeAttribute('data-dfy-label')
+        element.style.removeProperty('--dfy-name-size')
+        element.style.removeProperty('--dfy-name-line')
+      }
+    }
+
+    function clearIconHost(element, className) {
+      if (!element) return
+      element.classList.remove(className, 'dfy-mode-icon-host', 'dfy-mode-trigger-host', 'dfy-mode-menu-host', 'dfy-mode-menu-default-icon', 'dfy-access-trigger-host', 'dfy-access-icon-host')
+      element.style.removeProperty('--dfy-custom-icon')
+    }
+
+    function findAgentMode(name) {
+      const value = String(name || '').trim()
+      return AGENT_MODE_DEFS.find((mode) => mode.names.includes(value)) || null
+    }
+
+    function findAccessMode(name) {
+      const value = String(name || '').trim()
+      return ACCESS_MODE_DEFS.find((mode) => mode.names.includes(value)) || null
+    }
+
+    function applyChromeCustomization() {
+      if (!runtimeActive) return
+      const agentIconSelector = `svg[data-icon="${AGENT_PRESET_ICON}"]`
+      for (const svg of document.querySelectorAll(agentIconSelector)) {
+        const button = svg.closest('button[aria-haspopup="menu"]')
+        if (button) {
+          const label = button.querySelector('[class*="seatLabel"]') || button.querySelector('[class*="label"]')
+          const original = (label ? label.textContent : button.textContent || '').trim()
+          const mode = findAgentMode(original)
+          if (!mode) {
+            clearIconHost(button, 'dfy-mode-trigger-host')
+            applyNameHost(label, '', 13, 20)
+            continue
+          }
+          applyIconHost(button, 'dfy-mode-trigger-host', agentModeIconUrl(mode))
+          applyNameHost(label, agentModeDisplayLabel(mode, original), 13, 20)
+          continue
+        }
+        const host = svg.parentElement
+        if (!host) continue
+        const original = (host.textContent || '').trim()
+        const mode = findAgentMode(original)
+        if (!mode) {
+          clearIconHost(host, 'dfy-mode-icon-host')
+          applyNameHost(host, '', 12, 22)
+          continue
+        }
+        applyIconHost(host, 'dfy-mode-icon-host', agentModeIconUrl(mode))
+        applyNameHost(host, agentModeDisplayLabel(mode, original), 12, 22)
+      }
+
+      const menuItems = document.querySelectorAll('button[role="menuitem"]')
+      for (const button of menuItems) {
+        const nameEl = button.querySelector('[class*="itemName"]')
+        const descEl = button.querySelector('[class*="itemDesc"]')
+        if (nameEl && descEl) {
+          const original = (nameEl.textContent || '').trim()
+          const mode = findAgentMode(original)
+          if (!mode) {
+            clearIconHost(button, 'dfy-mode-menu-host')
+            applyNameHost(nameEl, '', 13, 20)
+            continue
+          }
+          const iconUrl = agentModeIconUrl(mode)
+          applyIconHost(button, 'dfy-mode-menu-host', iconUrl)
+          button.classList.toggle('dfy-mode-menu-default-icon', !iconUrl)
+          applyNameHost(nameEl, agentModeDisplayLabel(mode, original), 13, 20)
+          continue
+        }
+        const iconEl = button.querySelector('[class*="itemIcon"]')
+        if (!iconEl) continue
+        const labelEl = button.querySelector('[class*="optionLabelText"]') || button.querySelector('[class*="itemLabel"]')
+        if (!labelEl) continue
+        const original = (labelEl.textContent || '').trim()
+        const access = findAccessMode(original)
+        if (!access) {
+          clearIconHost(iconEl, 'dfy-access-icon-host')
+          applyNameHost(labelEl, '', 13, 20)
+          continue
+        }
+        applyIconHost(iconEl, 'dfy-access-icon-host', accessModeIconUrl(access))
+        applyNameHost(labelEl, accessModeDisplayLabel(access), 13, 20)
+      }
+
+      const accessTrigger = document.querySelector('button[aria-label^="访问模式，当前："], button[aria-label^="Access mode, current:"]')
+      if (accessTrigger) {
+        const labelEl = accessTrigger.querySelector('[class*="triggerLabel"]')
+        const original = labelEl ? (labelEl.textContent || '').trim() : ''
+        const access = findAccessMode(original)
+        if (!access) {
+          clearIconHost(accessTrigger, 'dfy-access-trigger-host')
+          applyNameHost(labelEl, '', 13, 20)
+        } else {
+          applyIconHost(accessTrigger, 'dfy-access-trigger-host', accessModeIconUrl(access))
+          applyNameHost(labelEl, accessModeDisplayLabel(access), 13, 20)
+        }
+      }
+    }
+
+    function scheduleChromeScan() {
+      if (chromeScanScheduled || !runtimeActive) return
+      chromeScanScheduled = true
+      chromeScanTimer = setTimeout(() => {
+        chromeScanScheduled = false
+        chromeScanTimer = null
+        applyChromeCustomization()
+      }, 80)
+    }
+
     function refreshRuntime() {
       if (!runtimeActive) return
       renderRuntimeStyle()
       refreshRunning()
+      applyChromeCustomization()
     }
 
     function clearOrphanRuntimeArtifacts() {
@@ -3911,6 +4364,7 @@ ${selector} > * {
       document.head.appendChild(runtimeStyle)
       renderRuntimeStyle()
       scanRunning()
+      applyChromeCustomization()
       runtimeObserver = new MutationObserver((records) => {
         let relevant = false
         for (const record of records) {
@@ -3932,6 +4386,8 @@ ${selector} > * {
         if (relevant) scheduleRunningScan()
       })
       runtimeObserver.observe(document.body, { childList: true, subtree: true })
+      chromeObserver = new MutationObserver(scheduleChromeScan)
+      chromeObserver.observe(document.body, { childList: true, subtree: true, characterData: true })
       runtimeHeadObserver = new MutationObserver((records) => {
         let relevant = false
         for (const record of records) {
@@ -3965,6 +4421,15 @@ ${selector} > * {
       if (runtimeHeadObserver) {
         runtimeHeadObserver.disconnect()
         runtimeHeadObserver = null
+      }
+      if (chromeObserver) {
+        chromeObserver.disconnect()
+        chromeObserver = null
+      }
+      if (chromeScanTimer !== null) {
+        clearTimeout(chromeScanTimer)
+        chromeScanTimer = null
+        chromeScanScheduled = false
       }
       disposeRunningControllers()
       if (runtimeStyle) {
@@ -4151,7 +4616,7 @@ ${selector} > * {
       )
     }
 
-    function LogoAvatar({ src, className = '' }) {
+    function LogoAvatar({ src, className = '', size }) {
       const settings = state.settings || DEFAULT_SETTINGS
       const shape = settings.brandLogoShape === 'square' ? 'square' : 'circle'
       const frameOn = settings.brandLogoFrame !== false
@@ -4172,6 +4637,7 @@ ${selector} > * {
         '--dfy-logo-frame-dark': mixHexColor(frameColor, '#2b1908', 0.55),
         '--dfy-logo-bow-image': bowOn ? `url("${logoBowDataUri(bowColor)}")` : 'none',
       }
+      if (size) style['--dfy-brand-logo-size'] = `${size}px`
       const classes = [
         'dfy-theme-logo-frame',
         shape === 'square' ? 'is-square' : 'is-circle',
@@ -5394,7 +5860,7 @@ ${selector} > * {
           )
         ),
         h(StudioCard, { title: t('theme.hero.title') },
-          assetField('heroImage', assets.heroImage, t('theme.hero.image'), t('theme.hero.imageHint')),
+          h('p', { className: 'dfy-studio-hint' }, t('theme.hero.imageSynced')),
           h(FieldRow, { label: t('theme.hero.headline'), hint: t('theme.hero.headlineHint') },
             h('input', {
               type: 'text',
@@ -5631,7 +6097,57 @@ ${selector} > * {
               'aria-label': t('labels.more'),
               onChange: (event) => setLabelValue('more', event.target.value),
             })
-          )
+          ),
+          h('h3', { className: 'dfy-studio-subhead' }, t('labels.icons')),
+          assetField('newSessionIcon', assets.newSessionIcon, t('labels.newSessionIcon'), t('labels.newSessionIconHint'), 'dfy-studio-icon-preview'),
+          assetField('workspaceFolderIcon', assets.workspaceFolderIcon, t('labels.workspaceIcon'), t('labels.workspaceIconHint'), 'dfy-studio-icon-preview'),
+          assetField('pluginsIcon', assets.pluginsIcon, t('labels.pluginsIcon'), t('labels.pluginsIconHint'), 'dfy-studio-icon-preview'),
+          assetField('automationIcon', assets.automationIcon, t('labels.automationIcon'), t('labels.automationIconHint'), 'dfy-studio-icon-preview'),
+          assetField('moreIcon', assets.moreIcon, t('labels.moreIcon'), t('labels.moreIconHint'), 'dfy-studio-icon-preview')
+        ),
+        h(StudioCard, { title: t('modes.title') },
+          h('p', { className: 'dfy-studio-hint' }, t('modes.hint')),
+          h(FieldRow, { label: t('modes.suffix'), hint: t('modes.suffixHint') },
+            h('label', { className: 'dfy-studio-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: settings.modeShowSuffix !== false,
+                'aria-label': t('modes.suffix'),
+                onChange: (event) => setTopValue('modeShowSuffix', event.target.checked),
+              })
+            )
+          ),
+          h('h3', { className: 'dfy-studio-subhead' }, t('modes.agentGroup')),
+          ...AGENT_MODE_DEFS.map((mode) => h(React.Fragment, { key: mode.id },
+            h(FieldRow, {
+              label: `${t(mode.nameKey)} · ${t('modes.name')}`,
+              hint: t(mode.descriptionKey),
+            },
+              h('input', {
+                type: 'text',
+                value: (settings.modeNames || {})[mode.id] || '',
+                placeholder: t(mode.nameKey),
+                'aria-label': `${t(mode.nameKey)} ${t('modes.name')}`,
+                onChange: (event) => setModeName(mode.id, event.target.value),
+              })
+            ),
+            assetField(mode.assetKey, assets[mode.assetKey], `${t(mode.nameKey)} · ${t('modes.icon')}`, t('modes.iconHint'), 'dfy-studio-icon-preview')
+          )),
+          h('h3', { className: 'dfy-studio-subhead' }, t('modes.accessGroup')),
+          ...ACCESS_MODE_DEFS.map((mode) => h(React.Fragment, { key: mode.id },
+            h(FieldRow, {
+              label: `${t(mode.labelKey)} · ${t('modes.name')}`,
+            },
+              h('input', {
+                type: 'text',
+                value: (settings.accessNames || {})[mode.nameKey] || '',
+                placeholder: t(mode.labelKey),
+                'aria-label': `${t(mode.labelKey)} ${t('modes.name')}`,
+                onChange: (event) => setAccessName(mode.nameKey, event.target.value),
+              })
+            ),
+            assetField(mode.assetKey, assets[mode.assetKey], `${t(mode.labelKey)} · ${t('modes.icon')}`, t('modes.iconHint'), 'dfy-studio-icon-preview')
+          ))
         ),
         h(StudioCard, { title: t('thinking.title') },
           h(FieldRow, { label: t('thinking.phrases'), hint: t('thinking.phrasesHint') },
@@ -5982,16 +6498,10 @@ ${selector} > * {
           'data-badge': brand.nameStyle === 'badge' ? '' : undefined,
         }, brand.name)
       }
-      const asset = part === 'hero' ? state.assets.heroImage : state.assets.brandLogo
+      const asset = state.assets.brandLogo
       if (!asset || !asset.url) return null
-      if (part !== 'hero') return h(LogoAvatar, { src: asset.url })
-      return h('img', {
-        className: 'dfy-theme-brand-mark',
-        src: asset.url,
-        alt: '',
-        draggable: false,
-        style: size ? { height: size } : undefined,
-      })
+      if (part === 'hero') return h(LogoAvatar, { src: asset.url, size })
+      return h(LogoAvatar, { src: asset.url })
     }
 
     return {
@@ -6040,7 +6550,7 @@ ${selector} > * {
             {
               slot: 'conversation.hero.brand.mark',
               part: 'hero',
-              wanted: () => Boolean(state.assets.heroImage && state.assets.heroImage.url),
+              wanted: () => Boolean(state.assets.brandLogo && state.assets.brandLogo.url),
             },
           ]
           const disposers = {}
