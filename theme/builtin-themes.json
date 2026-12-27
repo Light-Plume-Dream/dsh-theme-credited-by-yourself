@@ -501,7 +501,8 @@
         "rightGuideMoreIcon": "right-guide-toolbox.webp",
         "statusIcon": "status-smile.webp",
         "composerSendSending": "composer-sending-choked.webp",
-        "composerSendStop": "composer-stop-rice.webp"
+        "composerSendStop": "composer-stop-rice.webp",
+        "suffixSwitchIcon": "switch-dafeiyu-like.png"
       }
     }
   },
