@@ -258,6 +258,7 @@ window.__ModuleLoader__.load({
       'environmentFileIconColor',
       'environmentFileTimeColor',
       'inlineCodeBgColor',
+      'inlineCodeTextColor',
       'codeBlockBgColor',
       'tooltipBgColor',
       'tooltipTextColor',
@@ -297,7 +298,8 @@ window.__ModuleLoader__.load({
       backgroundJobsTitleColor: 'var(--dsw-alias-label-secondary)',
       environmentFileIconColor: 'var(--dsw-alias-label-secondary)',
       environmentFileTimeColor: 'var(--dsw-alias-label-tertiary)',
-      inlineCodeBgColor: 'var(--dsw-alias-markdown-inline-code)',
+      inlineCodeBgColor: 'var(--dsw-alias-state-business-primary)',
+      inlineCodeTextColor: 'var(--dsw-alias-label-primary)',
       codeBlockBgColor: 'var(--dsw-alias-markdown-code-block)',
       tooltipBgColor: 'var(--dsw-alias-tooltip-bg)',
       tooltipTextColor: 'var(--dsw-alias-tooltip-label)',
@@ -573,7 +575,12 @@ window.__ModuleLoader__.load({
         'colors.environmentFileIcon': '环境面板文件前方的图标',
         'colors.environmentFileTime': '环境面板文件末尾的时间',
         'colors.messageCodeTips': '消息代码与悬停提示',
+        'colors.inlineCodeInvert': '行内代码背景与文字互为反色',
+        'colors.inlineCodeInvertHint': '开启后文字颜色会根据背景自动取反色；关闭后使用下面的文字颜色',
         'colors.inlineCodeBg': '行内代码背景（例如 `theme/CREDITS.md`）',
+        'colors.inlineCodeBgHint': '留空时跟随主题主色（当前为蓝色）',
+        'colors.inlineCodeText': '行内代码文字颜色',
+        'colors.inlineCodeTextHint': '仅在关闭「互为反色」后生效；留空时跟随主题',
         'colors.codeBlockBg': '代码块背景',
         'colors.tooltipBg': '悬停提示背景',
         'colors.tooltipText': '悬停提示文字',
@@ -1035,7 +1042,12 @@ window.__ModuleLoader__.load({
         'colors.environmentFileIcon': 'Icons before environment-panel files',
         'colors.environmentFileTime': 'Times at the end of environment-panel files',
         'colors.messageCodeTips': 'Message code and hover tooltips',
+        'colors.inlineCodeInvert': 'Invert inline-code background and text',
+        'colors.inlineCodeInvertHint': 'When on, the text color is the RGB inverse of the background; when off, the text color below applies',
         'colors.inlineCodeBg': 'Inline code background (e.g. `theme/CREDITS.md`)',
+        'colors.inlineCodeBgHint': 'Leave empty to follow the theme primary color (currently blue)',
+        'colors.inlineCodeText': 'Inline code text color',
+        'colors.inlineCodeTextHint': 'Only applies when inversion is off; leave empty to follow the theme',
         'colors.codeBlockBg': 'Code block background',
         'colors.tooltipBg': 'Hover tooltip background',
         'colors.tooltipText': 'Hover tooltip text',
@@ -1332,6 +1344,7 @@ window.__ModuleLoader__.load({
       dynamicBackdropPaused: false,
       dynamicBackdropVolume: 0,
       backgroundEffect: 'static',
+      inlineCodeInvert: true,
       borderColor: '#deba75',
       cornerColor: '#deba75',
       brandAlign: 'center',
@@ -1501,6 +1514,7 @@ window.__ModuleLoader__.load({
         backgroundMotion: input.backgroundMotion === true,
         dynamicBackdropPaused: input.dynamicBackdropPaused === true,
         dynamicBackdropVolume: clampNumber(input.dynamicBackdropVolume, 0, 100, 0),
+        inlineCodeInvert: input.inlineCodeInvert !== false,
         backgroundEffect: ['none', 'static', 'dynamic'].includes(input.backgroundEffect)
           ? input.backgroundEffect
           : (input.backgroundMotion === true ? 'dynamic' : 'static'),
@@ -2888,9 +2902,15 @@ body [data-changed-files] {
       if (environmentFileTimeColor) {
         css += `\nbody [data-session-panel-section] [data-activity-time] { color: ${environmentFileTimeColor} !important; }`
       }
-      const inlineCodeBgColor = color('inlineCodeBgColor')
-      if (inlineCodeBgColor) {
-        css += `\nbody { --dsw-alias-markdown-inline-code: ${inlineCodeBgColor} !important; }`
+      const inlineCodeBgColor = color('inlineCodeBgColor') || 'var(--dsw-alias-state-business-primary)'
+      css += `\nbody { --dfy-inline-code-bg: ${inlineCodeBgColor} !important; --dsw-alias-markdown-inline-code: var(--dfy-inline-code-bg) !important; }`
+      if (settings.inlineCodeInvert !== false) {
+        css += '\nbody [class*="markdown"] :not(pre) > code { color: rgb(from var(--dfy-inline-code-bg) calc(255 - r) calc(255 - g) calc(255 - b)) !important; }'
+      } else {
+        const inlineCodeTextColor = color('inlineCodeTextColor')
+        if (inlineCodeTextColor) {
+          css += `\nbody [class*="markdown"] :not(pre) > code { color: ${inlineCodeTextColor} !important; }`
+        }
       }
       const codeBlockBgColor = color('codeBlockBgColor')
       if (codeBlockBgColor) {
@@ -4584,6 +4604,7 @@ body [data-changed-files] {
       const settings = state.settings
       let css = PAGE_CSS
       if (customThemeCssResolved) css += `\n${customThemeCssResolved}`
+      css += `\n[class*="markdown"] :not(pre) > code[data-dfy-adjust] { margin-top: 24px !important; }\n[class*="md-code-block"][data-dfy-adjust] { margin-top: 22px !important; }`
       const borderCss = borderOverrideCss()
       if (borderCss) css += `\n${borderCss}`
       const defaults = DEFAULT_SETTINGS.labels
@@ -5460,6 +5481,7 @@ ${selector} > * {
         element.removeAttribute('data-dfy-adjust-position')
         element.removeAttribute('data-dfy-adjust-size')
         element.removeAttribute('data-dfy-adjust-clamp')
+        element.removeAttribute('data-dfy-adjust-gap')
       }
     }
 
@@ -5467,6 +5489,8 @@ ${selector} > * {
       if (!element) return
       element.setAttribute('data-dfy-adjust', card)
       element.setAttribute('data-dfy-adjust-place', place)
+      element.removeAttribute('data-dfy-adjust-size')
+      element.removeAttribute('data-dfy-adjust-gap')
       if (anchor) element.setAttribute('data-dfy-adjust-anchor', anchor)
       else element.removeAttribute('data-dfy-adjust-anchor')
     }
@@ -5512,6 +5536,12 @@ ${selector} > * {
       apply('[data-shortcut-modal="settings"] .dfy-studio-theme', 'colors', 'end', 'selectedOption')
       apply('[data-shortcut-modal="settings"] .dfy-studio-segment', 'colors', 'end', 'selectedOption')
 
+      apply('[class*="markdown"] :not(pre) > code', 'colors', 'above', 'messageCodeTips')
+      apply('[class*="md-code-block"]', 'colors', 'above', 'messageCodeTips')
+      for (const codeTarget of document.querySelectorAll('[data-dfy-adjust-anchor="messageCodeTips"]')) {
+        codeTarget.setAttribute('data-dfy-adjust-size', '16')
+        codeTarget.setAttribute('data-dfy-adjust-gap', '2')
+      }
       apply('[class*="panelRow"][aria-label="更多"], [class*="panelRow"][aria-label="More"]', 'leftSidebar', 'end', 'leftSidebarMore')
       apply('[data-sidebar-toggle], [data-sidebar-opener]', 'colors', 'right', 'utility')
       apply('[data-sidebar-right-toggle]', 'colors', 'right', 'utility')
@@ -5596,7 +5626,8 @@ ${selector} > * {
       const size = Number.isFinite(requestedSize) && requestedSize > 0
         ? Math.min(40, Math.max(16, requestedSize))
         : 30
-      const gap = 8
+      const requestedGap = Number(target.getAttribute('data-dfy-adjust-gap'))
+      const gap = Number.isFinite(requestedGap) && requestedGap >= 0 ? Math.min(24, requestedGap) : 8
       const margin = 6
       let x = rect.right + gap
       let y = rect.top + rect.height / 2 - size / 2
@@ -5611,8 +5642,8 @@ ${selector} > * {
       } else if (placement === 'left') {
         x = rect.left - size - gap
         shiftX = 8
-      } else if (placement === 'top') {
-        x = rect.right - size
+      } else if (placement === 'top' || placement === 'above') {
+        x = placement === 'above' ? rect.left + (rect.width - size) / 2 : rect.right - size
         y = rect.top - size - gap
         shiftX = 0
         shiftY = 8
@@ -8100,7 +8131,15 @@ ${selector} > * {
           uiColorField('environmentFileIconColor', t('colors.environmentFileIcon')),
           uiColorField('environmentFileTimeColor', t('colors.environmentFileTime')),
           h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'messageCodeTips' }, t('colors.messageCodeTips')),
-          uiColorField('inlineCodeBgColor', t('colors.inlineCodeBg')),
+          h(FieldRow, { label: t('colors.inlineCodeInvert'), hint: t('colors.inlineCodeInvertHint') },
+            h(SwitchControl, {
+              checked: settings.inlineCodeInvert !== false,
+              label: t('colors.inlineCodeInvert'),
+              onChange: (value) => setTopValue('inlineCodeInvert', value),
+            })
+          ),
+          uiColorField('inlineCodeBgColor', t('colors.inlineCodeBg'), t('colors.inlineCodeBgHint')),
+          uiColorField('inlineCodeTextColor', t('colors.inlineCodeText'), t('colors.inlineCodeTextHint')),
           uiColorField('codeBlockBgColor', t('colors.codeBlockBg')),
           uiColorField('tooltipBgColor', t('colors.tooltipBg')),
           uiColorField('tooltipTextColor', t('colors.tooltipText'))
