@@ -798,6 +798,8 @@ window.__ModuleLoader__.load({
         'settingsPanel.backgroundHint': '作用于打开「设置」后的整个面板；留空时保持原来的纯色面板。',
         'settingsPanel.blur': '设置面板背景模糊',
         'settingsPanel.blurHint': '拖动调整设置面板背景图的模糊强度；0 表示关闭。',
+        'settingsPanel.backgroundOpacity': '设置面板背景不透明度',
+        'settingsPanel.backgroundOpacityHint': '调整设置面板背景图（含深色蒙层）的可见度；0 表示完全隐藏，100 表示当前原样。',
         'settingsPanel.cardOpacity': '内容块背景不透明度',
         'settingsPanel.cardOpacityHint': '调整设置面板里每一块内容卡片的底色不透明度；文字保持不透明，0 表示完全透明。',
         'changedFiles.title': '已编辑文件卡片',
@@ -844,7 +846,7 @@ window.__ModuleLoader__.load({
         'leftSidebar.sessionHoverBgHint': '留空时跟随全局文字背景块；全局也未设置时跟随主题。',
         'leftSidebar.colorGroup': '按钮颜色',
         'rightSidebar.hint': '右侧大侧栏背景、三个按钮图标与按钮不透明度统一放在这里。',
-        'settingsPanel.hint': '设置面板背景、模糊、卡片不透明度与设置侧栏导航名称 / 图标统一放在这里。',
+        'settingsPanel.hint': '设置面板背景图、背景模糊与不透明度、卡片不透明度，以及设置侧栏导航名称 / 图标统一放在这里。',
         'settingsPanel.backgroundGroup': '设置面板背景',
         'backgrounds.title': '页面与面板背景',
         'backgrounds.hint': '右上角环境侧栏、消息框、右侧大侧栏和设置面板的背景图、模糊及相关控件统一放在这里。',
@@ -1287,6 +1289,8 @@ window.__ModuleLoader__.load({
         'settingsPanel.backgroundHint': 'Applies to the whole panel opened by Settings; leave empty for the original solid panel.',
         'settingsPanel.blur': 'Settings panel background blur',
         'settingsPanel.blurHint': 'Adjust the blur of the selected settings-panel image; 0 turns it off.',
+        'settingsPanel.backgroundOpacity': 'Settings panel background opacity',
+        'settingsPanel.backgroundOpacityHint': 'Adjusts the visibility of the settings-panel background image (including its dark overlay); 0 hides it and 100 keeps it as is.',
         'settingsPanel.cardOpacity': 'Content card background opacity',
         'settingsPanel.cardOpacityHint': 'Adjusts the background opacity of every content card in Settings; text stays opaque, 0 makes cards fully transparent.',
         'changedFiles.title': 'Changed-files card',
@@ -1333,7 +1337,7 @@ window.__ModuleLoader__.load({
         'leftSidebar.sessionHoverBgHint': 'Leave empty to follow the global text background block; if that is also empty, the theme applies.',
         'leftSidebar.colorGroup': 'Button color',
         'rightSidebar.hint': 'Large right sidebar background, three button icons, and button opacity are grouped here.',
-        'settingsPanel.hint': 'Settings panel background, blur, card opacity, and settings-sidebar navigation names / icons are grouped here.',
+        'settingsPanel.hint': 'Settings panel background image, background blur and opacity, card opacity, and settings-sidebar navigation names / icons are grouped here.',
         'settingsPanel.backgroundGroup': 'Settings panel background',
         'backgrounds.title': 'Page and panel backgrounds',
         'backgrounds.hint': 'The top-right environment panel, message box, large right sidebar, and settings panel backgrounds, blur, and related controls are grouped here.',
@@ -1408,6 +1412,7 @@ window.__ModuleLoader__.load({
       composerGlassBlur: 0,
       rightSidebarButtonOpacity: 100,
       settingsBackgroundBlur: 0,
+      settingsBackgroundOpacity: 100,
       settingsCardOpacity: 100,
       settingsCardBlur: 0,
       settingsNavActiveBgOpacity: 100,
@@ -1587,6 +1592,7 @@ window.__ModuleLoader__.load({
           0, 24, 0),
         rightSidebarButtonOpacity: clampNumber(input.rightSidebarButtonOpacity, 0, 100, 100),
         settingsBackgroundBlur: clampNumber(input.settingsBackgroundBlur, 0, 24, 0),
+        settingsBackgroundOpacity: clampNumber(input.settingsBackgroundOpacity, 0, 100, 100),
         settingsCardOpacity: clampNumber(input.settingsCardOpacity, 0, 100, 100),
         settingsCardBlur: clampNumber(input.settingsCardBlur, 0, 24, 0),
         settingsNavActiveBgOpacity: clampNumber(input.settingsNavActiveBgOpacity, 0, 100, 100),
@@ -5252,6 +5258,7 @@ body [data-shortcut-modal="settings"]::before {
   background-position: center bottom;
   background-repeat: no-repeat;
   filter: blur(${settings.settingsBackgroundBlur}px);
+  opacity: ${clampNumber(settings.settingsBackgroundOpacity, 0, 100, 100) / 100};
 }
 `
       }
@@ -8402,6 +8409,15 @@ ${selector} > * {
               label: t('settingsPanel.blur'),
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('settingsBackgroundBlur', value),
+            })
+          ),
+          h(FieldRow, { label: t('settingsPanel.backgroundOpacity'), hint: t('settingsPanel.backgroundOpacityHint') },
+            h(RangeControl, {
+              value: settings.settingsBackgroundOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('settingsPanel.backgroundOpacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('settingsBackgroundOpacity', value),
             })
           ),
           h(FieldRow, { label: t('settingsPanel.cardOpacity'), hint: t('settingsPanel.cardOpacityHint') },
