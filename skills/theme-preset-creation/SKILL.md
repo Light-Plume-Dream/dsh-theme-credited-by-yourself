@@ -127,7 +127,7 @@ adjust button below it.
 ## Left sidebar corner ornament
 
 Default to the Big Fish corner filigree: reuse its shape and tint it to the
-theme border colours. Keep it about 96px, attached to the top and right border;
+theme border colours. Keep it about 128px, attached to the top and right border;
 the sidebar collapse button is part of the composition and its 16px glyph must
 remain legible. Avoid red seals and large bright blocks. The `_template` package
 includes the Big Fish filigree as `assets/corner-ornament.webp`; the same artwork
