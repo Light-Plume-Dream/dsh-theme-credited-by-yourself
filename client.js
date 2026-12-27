@@ -43,6 +43,7 @@ window.__ModuleLoader__.load({
       'brandLogo',
       'heroImage',
     ]
+    const LOGO_BOW_DATA_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmY1YzgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjI4IiBzdG9wLWNvbG9yPSIjZjRkNThiIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42MiIgc3RvcC1jb2xvcj0iI2Q1YTY0ZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjVlMjQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGREYXJrIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U4YmQ2NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5MTY1MmMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhpZ2hsaWdodCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZiZTgiIHN0b3Atb3BhY2l0eT0iMC45NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmZiZTgiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icGVhcmwiIGN4PSIwLjM1IiBjeT0iMC4zIiByPSIwLjciPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZlZjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjZTlkZGI4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5OGE0YyIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHBhdGggZD0iTTg2IDY5Qzc5IDg2IDY0IDEwMSAzNiAxMTNMNTcgMTEwTDY4IDEyNUM4MyAxMDggOTEgODkgOTQgNzJaIiBmaWxsPSJ1cmwoI2dvbGREYXJrKSIgc3Ryb2tlPSIjNjg0NzE5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTE0IDY5QzEyMSA4NiAxMzYgMTAxIDE2NCAxMTNMMTQzIDExMEwxMzIgMTI1QzExNyAxMDggMTA5IDg5IDEwNiA3MloiIGZpbGw9InVybCgjZ29sZERhcmspIiBzdHJva2U9IiM2ODQ3MTkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04OCA1NUM2MiAyMCAxMyAxNiAxMCA1MEM3IDg0IDU1IDg0IDkyIDYzWiIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjNjg0NzE5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTEyIDU1QzEzOCAyMCAxODcgMTYgMTkwIDUwQzE5MyA4NCAxNDUgODQgMTA4IDYzWiIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjNjg0NzE5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzEgMzZDNDQgMjQgNjUgMjUgODAgNDNDNjUgMzggNDYgNDAgMzEgNTBaIiBmaWxsPSJ1cmwoI2hpZ2hsaWdodCkiIG9wYWNpdHk9IjAuOCIvPgogIDxwYXRoIGQ9Ik0xNjkgMzZDMTU2IDI0IDEzNSAyNSAxMjAgNDNDMTM1IDM4IDE1NCA0MCAxNjkgNTBaIiBmaWxsPSJ1cmwoI2hpZ2hsaWdodCkiIG9wYWNpdHk9IjAuOCIvPgogIDxwYXRoIGQ9Ik0zNSA2M0M0OCA1MCA2OSA1MSA4MyA2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGQ2MjI2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC41Ii8+CiAgPHBhdGggZD0iTTE2NSA2M0MxNTIgNTAgMTMxIDUxIDExNyA2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGQ2MjI2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC41Ii8+CiAgPHJlY3QgeD0iODMiIHk9IjQyIiB3aWR0aD0iMzQiIGhlaWdodD0iMzQiIHJ4PSIxMiIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjNjg0NzE5IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8cGF0aCBkPSJNODkgNDhDOTYgNDQgMTA5IDQ0IDExNCA0OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2hpZ2hsaWdodCkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iNTkiIHI9IjkiIGZpbGw9InVybCgjcGVhcmwpIiBzdHJva2U9IiM4YjY0MmEiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGNpcmNsZSBjeD0iOTciIGN5PSI1NiIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjg1Ii8+Cjwvc3ZnPgo='
     const CROP_TARGETS = {
       rightPanelBackground: { selector: '[data-session-panel]', fallback: 0.7 },
       composerBackground: { selector: '[data-composer-card]', fallback: 5.5 },
@@ -201,7 +202,7 @@ window.__ModuleLoader__.load({
         'theme.backdrop.blur': '壁纸模糊',
         'theme.backdrop.opacity': '面板不透明度',
         'theme.brand.logo': 'Logo 图片',
-        'theme.brand.logoHint': '显示在左上角品牌区；支持 GIF / WebP / APNG 动图，上传后保留动画。留空时保留 DSH 默认标志。',
+        'theme.brand.logoHint': '显示在左上角品牌区，自动套上金边圆框和底部蝴蝶结；支持 GIF / WebP / APNG 动图，上传后保留动画。留空时保留 DSH 默认标志。',
         'theme.brand.name': '名称',
         'theme.brand.nameHint': '显示在品牌区；铭牌样式时使用这段文字。',
         'theme.brand.hideName': '隐藏名称',
@@ -223,7 +224,7 @@ window.__ModuleLoader__.load({
         'legacy.active': '检测到旧的「自定义主题」插件仍在运行。它和本插件都会管理主题样式，可能互相覆盖；请到「插件」里停用它，然后刷新页面。',
         'logo.title': '品牌 Logo',
         'logo.size': 'Logo 大小',
-        'logo.hint': '调整左上角品牌 Logo 的显示大小；调大时品牌栏会自动撑开。Logo 图片在下方选择，支持 GIF / WebP 动图。',
+        'logo.hint': '调整左上角品牌 Logo 的显示大小；调大时品牌栏会自动撑开。Logo 图片在下方选择，自动裁成圆形并加金边蝴蝶结；支持 GIF / WebP 动图。',
         'brand.title': '铭牌文字',
         'brand.align': '文字对齐',
         'brand.alignHint': '仅当「名称样式」选择「文字」时生效；铭牌样式中的文字固定居中，位置和长度在下方「铭牌样式」里调整。',
@@ -450,7 +451,7 @@ window.__ModuleLoader__.load({
         'theme.backdrop.blur': 'Wallpaper blur',
         'theme.backdrop.opacity': 'Panel opacity',
         'theme.brand.logo': 'Logo image',
-        'theme.brand.logoHint': 'Shown in the top-left brand row. GIF / WebP / APNG animations are supported and keep animating after upload. Leave empty to keep the default DSH mark.',
+        'theme.brand.logoHint': 'Shown in the top-left brand row, automatically framed with a gold ring and a bow at the bottom. GIF / WebP / APNG animations are supported and keep animating after upload. Leave empty to keep the default DSH mark.',
         'theme.brand.name': 'Name',
         'theme.brand.nameHint': 'Shown in the brand row; badge style uses this text.',
         'theme.brand.hideName': 'Hide name',
@@ -472,7 +473,7 @@ window.__ModuleLoader__.load({
         'legacy.active': 'The old Custom themes plugin is still running. Both plugins manage theme styles and can override each other. Disable it under Plugins, then reload this page.',
         'logo.title': 'Brand logo',
         'logo.size': 'Logo size',
-        'logo.hint': 'Adjusts the top-left brand logo; the brand row grows with larger sizes. Choose the logo image below; GIF / WebP animations are supported.',
+        'logo.hint': 'Adjusts the top-left brand logo; the brand row grows with larger sizes. Choose the logo image below; it is cropped into a circle with a gold ring and bow. GIF / WebP animations are supported.',
         'brand.title': 'Nameplate text',
         'brand.align': 'Text alignment',
         'brand.alignHint': 'Only when Name style is set to “Text”. Nameplate text is always centered; use the position and length controls under Nameplate style.',
@@ -1994,6 +1995,52 @@ body [data-changed-files] {
 [class*="logoRow"]:has(.dfy-theme-brand-mark) {
   height: auto !important;
   min-height: 60px !important;
+}
+/* Brand logo avatar: circular gold frame with a bow at the bottom. */
+.dfy-theme-logo-frame {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--dfy-brand-logo-size, 40px);
+  height: var(--dfy-brand-logo-size, 40px);
+  padding: calc(var(--dfy-brand-logo-size, 40px) * 0.075);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dfy-gold-bright, #f0d59a) 0%, var(--dfy-gold, #d9b877) 28%, #8b5e24 55%, var(--dfy-gold, #d9b877) 78%, var(--dfy-gold-bright, #f0d59a) 100%);
+  box-shadow: 0 0 0 1px rgba(65, 42, 13, 0.95), 0 4px 10px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 246, 211, 0.5);
+}
+.dfy-theme-logo-frame > .dfy-theme-brand-mark {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  border-radius: 50%;
+  background: #0b1c2f;
+}
+.dfy-theme-logo-frame::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -16%;
+  width: 58%;
+  aspect-ratio: 200 / 128;
+  transform: translateX(-50%);
+  background: url("${LOGO_BOW_DATA_URI}") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(52, 31, 8, 0.55));
+  pointer-events: none;
+  z-index: 2;
+}
+[class*="brand"]:has(.dfy-theme-logo-frame) {
+  overflow: visible !important;
+}
+.dfy-studio-logo-preview {
+  --dfy-brand-logo-size: 82px;
 }
 /* Compact plaque: the direct slot wrapper owns the carved frame/fill and the
    inner base badge becomes transparent text. Rails stop at the crescent sides. */
@@ -3783,6 +3830,19 @@ ${selector} > * {
       )
     }
 
+    function LogoAvatar({ src, className = '' }) {
+      return h('span', {
+        className: ['dfy-theme-logo-frame', className].filter(Boolean).join(' '),
+      },
+        h('img', {
+          className: 'dfy-theme-brand-mark',
+          src,
+          alt: '',
+          draggable: false,
+        })
+      )
+    }
+
     function cropTargetAspect(key) {
       const target = CROP_TARGETS[key]
       if (!target) return 1
@@ -4557,7 +4617,9 @@ ${selector} > * {
           h('div', { className: 'dfy-studio-asset' },
             h(PreviewFrame, null,
               asset
-                ? h('img', { className: 'dfy-studio-bg-preview', src: asset.url, alt: '' })
+                ? (key === 'brandLogo'
+                    ? h(LogoAvatar, { src: asset.url, className: 'dfy-studio-logo-preview' })
+                    : h('img', { className: 'dfy-studio-bg-preview', src: asset.url, alt: '' }))
                 : h('span', { className: 'dfy-studio-asset-none' }, t('asset.none'))
             ),
             h('div', { className: 'dfy-studio-asset-body' },
@@ -5439,6 +5501,7 @@ ${selector} > * {
       }
       const asset = part === 'hero' ? state.assets.heroImage : state.assets.brandLogo
       if (!asset || !asset.url) return null
+      if (part !== 'hero') return h(LogoAvatar, { src: asset.url })
       return h('img', {
         className: 'dfy-theme-brand-mark',
         src: asset.url,
