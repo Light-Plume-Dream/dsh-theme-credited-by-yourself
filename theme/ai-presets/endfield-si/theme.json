@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "id": "endfield-si",
   "name": "终末地·祀",
   "theme": {
@@ -305,7 +305,9 @@
       "inlineCodeTextColor": "",
       "codeBlockBgColor": "",
       "tooltipBgColor": "",
-      "tooltipTextColor": ""
+      "tooltipTextColor": "",
+      "scrollBottomBgColor": "#173f42",
+      "scrollBottomIconColor": "#ffe36e"
     },
     "brandLogoSize": 42,
     "brandLogoShape": "circle",

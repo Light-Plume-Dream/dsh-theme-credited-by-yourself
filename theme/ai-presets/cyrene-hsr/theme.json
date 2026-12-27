@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "id": "cyrene-hsr",
   "name": "星穹铁道·昔涟",
   "theme": {
@@ -305,7 +305,9 @@
       "inlineCodeTextColor": "",
       "codeBlockBgColor": "",
       "tooltipBgColor": "",
-      "tooltipTextColor": ""
+      "tooltipTextColor": "",
+      "scrollBottomBgColor": "#3b2347",
+      "scrollBottomIconColor": "#ffd6f6"
     },
     "brandLogoSize": 44,
     "brandLogoShape": "circle",

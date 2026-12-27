@@ -141,3 +141,10 @@ leaving Big Fish's defaults:
 `environmentFileIconColor`, `environmentFileTimeColor`, and
 `environmentTextColor`. Check the environment/background-jobs sections after
 applying the theme.
+
+## Scroll-to-bottom button
+
+The round button that appears above the right side of the composer after scrolling
+up must be themed. Set `scrollBottomBgColor` and `scrollBottomIconColor` in
+`uiColors`; scroll the conversation up to verify both the background and the
+chevron icon read clearly against the theme.
