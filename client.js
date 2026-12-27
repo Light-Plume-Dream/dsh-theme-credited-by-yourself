@@ -244,6 +244,12 @@ window.__ModuleLoader__.load({
       'changedFilesBorder',
       'composerPlusBg',
       'composerPlusIcon',
+      'sidebarToggleColor',
+      'sessionPanelToggleColor',
+      'headerMoreColor',
+      'sidebarMoreColor',
+      'statsTextColor',
+      'contextMeterColor',
     ]
     const UI_COLOR_DEFAULTS = Object.fromEntries(UI_COLOR_KEYS.map((key) => [key, '']))
     const UI_COLOR_PREVIEWS = {
@@ -267,6 +273,12 @@ window.__ModuleLoader__.load({
       changedFilesBorder: 'var(--dsw-alias-border-l2)',
       composerPlusBg: 'var(--dsw-specific-selector)',
       composerPlusIcon: 'var(--dsw-alias-label-primary)',
+      sidebarToggleColor: 'var(--dsw-alias-label-secondary)',
+      sessionPanelToggleColor: 'var(--dsw-alias-label-secondary)',
+      headerMoreColor: 'var(--dsw-alias-label-secondary)',
+      sidebarMoreColor: 'var(--dsw-alias-label-secondary)',
+      statsTextColor: 'var(--dsw-alias-label-tertiary)',
+      contextMeterColor: 'var(--dsw-alias-label-tertiary)',
     }
     const BATCH_STYLE_TARGETS = [
       {
@@ -517,6 +529,14 @@ window.__ModuleLoader__.load({
         'colors.composerBorder': '输入框边框颜色',
         'colors.composerBorderOpacity': '输入框边框不透明度',
         'colors.composerBorderHint': '不透明度为 0 时边框隐藏；调整后会覆盖主题自带的边框颜色。',
+        'colors.utility': '顶部工具与底部状态文字',
+        'colors.utilityHint': '留空时跟随主题颜色；这些颜色只覆盖对应的按钮图标或状态文字。',
+        'colors.sidebarToggle': '侧边栏打开 / 收起按钮',
+        'colors.sessionPanelToggle': '隐藏 / 显示会话面板按钮',
+        'colors.headerMore': '顶部「更多操作」按钮',
+        'colors.sidebarMore': '侧边栏「更多」按钮',
+        'colors.statsText': '底部轮次 / 步数 / 用量文字',
+        'colors.contextMeter': '底部上下文占用文字',
         'colors.inherit': '跟随主题',
         'colors.followTheme': '恢复跟随主题',
         'colors.palette': '快速调色盘',
@@ -938,6 +958,14 @@ window.__ModuleLoader__.load({
         'colors.composerBorder': 'Composer border color',
         'colors.composerBorderOpacity': 'Composer border opacity',
         'colors.composerBorderHint': 'Opacity 0 hides the border; an opacity above 0 overrides the theme border color.',
+        'colors.utility': 'Top controls and footer text',
+        'colors.utilityHint': 'Leave empty to follow the theme; these colors only affect the matching button icons or footer text.',
+        'colors.sidebarToggle': 'Sidebar open / collapse button',
+        'colors.sessionPanelToggle': 'Hide / show session panel button',
+        'colors.headerMore': 'Top “More actions” button',
+        'colors.sidebarMore': 'Sidebar “More” button',
+        'colors.statsText': 'Footer turns / steps / usage text',
+        'colors.contextMeter': 'Footer context occupancy text',
         'colors.inherit': 'Follow theme',
         'colors.followTheme': 'Restore theme color',
         'colors.palette': 'Quick palette',
@@ -2688,6 +2716,38 @@ body [data-changed-files] {
         const iconBase = composerPlusIcon || 'var(--dsw-alias-label-primary, currentColor)'
         const icon = paint(iconBase, composerPlusIconOpacity)
         css += `\n${composerPlusBase}, ${composerPlusHover} { color: ${icon} !important; }`
+      }
+
+      const utilityColors = [
+        {
+          color: color('sidebarToggleColor'),
+          selector: '[data-sidebar-toggle], [data-sidebar-opener], [data-sidebar-right-toggle], [data-sidebar-right-expand]',
+        },
+        {
+          color: color('sessionPanelToggleColor'),
+          selector: '[data-session-panel-toggle]',
+        },
+        {
+          color: color('headerMoreColor'),
+          selector: '[data-context-menu-trigger][aria-label="更多操作"], [data-context-menu-trigger][aria-label="More actions"]',
+        },
+        {
+          color: color('sidebarMoreColor'),
+          selector: '[class*="panelRow"][aria-label="更多"], [class*="panelRow"][aria-label="More"]',
+        },
+      ]
+      for (const item of utilityColors) {
+        if (item.color) {
+          css += `\nbody ${item.selector} { color: ${item.color} !important; }`
+        }
+      }
+      const statsTextColor = color('statsTextColor')
+      if (statsTextColor) {
+        css += `\nbody [data-composer-stat] [class*="label"] { color: ${statsTextColor} !important; }`
+      }
+      const contextMeterColor = color('contextMeterColor')
+      if (contextMeterColor) {
+        css += `\nbody button[aria-label^="上下文已用"] > span, body button[aria-label$="of context used"] > span { color: ${contextMeterColor} !important; }`
       }
 
       const composerBorderColor = isHexColor(settings.composerBorderColor)
@@ -7462,7 +7522,15 @@ ${selector} > * {
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('composerBorderOpacity', value),
             })
-          )
+          ),
+          h('h3', { className: 'dfy-studio-subhead' }, t('colors.utility')),
+          h('p', { className: 'dfy-studio-hint' }, t('colors.utilityHint')),
+          uiColorField('sidebarToggleColor', t('colors.sidebarToggle')),
+          uiColorField('sessionPanelToggleColor', t('colors.sessionPanelToggle')),
+          uiColorField('headerMoreColor', t('colors.headerMore')),
+          uiColorField('sidebarMoreColor', t('colors.sidebarMore')),
+          uiColorField('statsTextColor', t('colors.statsText')),
+          uiColorField('contextMeterColor', t('colors.contextMeter'))
         ),
         h(StudioCard, { title: t('theme.backdrop.title'), card: 'homeBackground' },
           assetField('themeBackdrop', assets.themeBackdrop, t('theme.backdrop.image'), t('theme.backdrop.imageHint')),
