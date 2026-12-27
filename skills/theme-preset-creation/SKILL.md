@@ -123,3 +123,12 @@ image. Do not add custom CSS that moves or restyles the DSH split, fullscreen, o
 collapse controls. The plugin owns their adjust-button placement: split/fullscreen
 share an adjust button to the left of split, and the collapse control has its own
 adjust button below it.
+
+## Left sidebar corner ornament
+
+The left sidebar has a filigree ornament at its top-right. Include a
+`cornerBackground` asset for it (draw one that matches the theme and border
+colours). If no suitable ornament can be drawn, reuse the Big Fish filigree
+instead — the `_template` package already includes it as
+`assets/corner-ornament.webp`. Do not leave the corner empty. The plugin uses
+`cornerBackground` first and falls back to the Big Fish `--dfy-corner` filigree.

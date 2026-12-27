@@ -397,6 +397,7 @@
     "statusIcon": "assets/status-smile.webp",
     "composerSendSending": "assets/composer-sending-choked.webp",
     "composerSendStop": "assets/composer-stop-rice.webp",
-    "suffixSwitchIcon": "assets/switch-dafeiyu-like.png"
+    "suffixSwitchIcon": "assets/switch-dafeiyu-like.png",
+    "cornerBackground": "assets/corner-ornament.webp"
   }
 }
