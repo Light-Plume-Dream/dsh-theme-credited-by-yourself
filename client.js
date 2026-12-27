@@ -251,6 +251,12 @@ window.__ModuleLoader__.load({
       'statsTextColor',
       'contextMeterColor',
       'viewTabsColor',
+      'sentMessageTimeColor',
+      'sentMessageActionColor',
+      'environmentTitleColor',
+      'backgroundJobsTitleColor',
+      'environmentFileIconColor',
+      'environmentFileTimeColor',
     ]
     const UI_COLOR_DEFAULTS = Object.fromEntries(UI_COLOR_KEYS.map((key) => [key, '']))
     const UI_COLOR_PREVIEWS = {
@@ -281,6 +287,12 @@ window.__ModuleLoader__.load({
       statsTextColor: 'var(--dsw-alias-label-tertiary)',
       contextMeterColor: 'var(--dsw-alias-label-tertiary)',
       viewTabsColor: 'var(--dsw-alias-label-secondary)',
+      sentMessageTimeColor: 'var(--dsw-alias-label-tertiary)',
+      sentMessageActionColor: 'var(--dsw-alias-label-tertiary)',
+      environmentTitleColor: 'var(--dsw-alias-label-secondary)',
+      backgroundJobsTitleColor: 'var(--dsw-alias-label-secondary)',
+      environmentFileIconColor: 'var(--dsw-alias-label-secondary)',
+      environmentFileTimeColor: 'var(--dsw-alias-label-tertiary)',
     }
     const BATCH_STYLE_TARGETS = [
       {
@@ -540,6 +552,13 @@ window.__ModuleLoader__.load({
         'colors.statsText': '底部轮次 / 步数 / 用量文字',
         'colors.contextMeter': '底部上下文占用文字',
         'colors.viewTabs': '顶部视图标签（对话 / 轨迹 / 更多视图 …）',
+        'colors.messageEnv': '消息下方与右侧环境面板',
+        'colors.sentMessageTime': '已发送消息下方的时间',
+        'colors.sentMessageAction': '已发送消息下方的复制 / 操作按钮',
+        'colors.environmentTitle': '环境面板的「环境」标题',
+        'colors.backgroundJobsTitle': '环境面板的「后台任务」标题',
+        'colors.environmentFileIcon': '环境面板文件前方的图标',
+        'colors.environmentFileTime': '环境面板文件末尾的时间',
         'colors.inherit': '跟随主题',
         'colors.followTheme': '恢复跟随主题',
         'colors.palette': '快速调色盘',
@@ -970,6 +989,13 @@ window.__ModuleLoader__.load({
         'colors.statsText': 'Footer turns / steps / usage text',
         'colors.contextMeter': 'Footer context occupancy text',
         'colors.viewTabs': 'Top view tabs (Chat / Trajectory / more views …)',
+        'colors.messageEnv': 'Message footer and right environment panel',
+        'colors.sentMessageTime': 'Time under sent messages',
+        'colors.sentMessageAction': 'Copy / action buttons under sent messages',
+        'colors.environmentTitle': '“Environment” section title',
+        'colors.backgroundJobsTitle': '“Background jobs” section title',
+        'colors.environmentFileIcon': 'Icons before environment-panel files',
+        'colors.environmentFileTime': 'Times at the end of environment-panel files',
         'colors.inherit': 'Follow theme',
         'colors.followTheme': 'Restore theme color',
         'colors.palette': 'Quick palette',
@@ -2756,6 +2782,30 @@ body [data-changed-files] {
       const viewTabsColor = color('viewTabsColor')
       if (viewTabsColor) {
         css += `\nbody [data-conversation-tabs] button[role="tab"], body button[aria-label="更多会话视图"], body button[aria-label="More conversation views"] { color: ${viewTabsColor} !important; }`
+      }
+      const sentMessageTimeColor = color('sentMessageTimeColor')
+      if (sentMessageTimeColor) {
+        css += `\nbody [data-clock="start"] [class*="timeStart"], body [data-clock="start"] [class*="timeEnd"] { color: ${sentMessageTimeColor} !important; }`
+      }
+      const sentMessageActionColor = color('sentMessageActionColor')
+      if (sentMessageActionColor) {
+        css += `\nbody [data-clock="start"] button[class*="action"] { color: ${sentMessageActionColor} !important; }`
+      }
+      const environmentTitleColor = color('environmentTitleColor')
+      if (environmentTitleColor) {
+        css += `\nbody [data-session-panel-section="environment"] [data-section-collapse] [class*="title"] { color: ${environmentTitleColor} !important; }`
+      }
+      const backgroundJobsTitleColor = color('backgroundJobsTitleColor')
+      if (backgroundJobsTitleColor) {
+        css += `\nbody [data-session-panel-section="background-jobs"] [data-section-collapse] [class*="title"] { color: ${backgroundJobsTitleColor} !important; }`
+      }
+      const environmentFileIconColor = color('environmentFileIconColor')
+      if (environmentFileIconColor) {
+        css += `\nbody [data-session-panel-section] [data-activity-row] [data-activity-status-slot], body [data-session-panel-section] [data-activity-row] [data-activity-status-slot] *, body [data-session-panel-section] [data-row-part="icon"], body [data-session-panel-section] [data-row-part="icon"] * { color: ${environmentFileIconColor} !important; }`
+      }
+      const environmentFileTimeColor = color('environmentFileTimeColor')
+      if (environmentFileTimeColor) {
+        css += `\nbody [data-session-panel-section] [data-activity-time] { color: ${environmentFileTimeColor} !important; }`
       }
 
       const composerBorderColor = isHexColor(settings.composerBorderColor)
@@ -5298,6 +5348,9 @@ ${selector} > * {
         element.removeAttribute('data-dfy-adjust')
         element.removeAttribute('data-dfy-adjust-place')
         element.removeAttribute('data-dfy-adjust-anchor')
+        element.removeAttribute('data-dfy-adjust-position')
+        element.removeAttribute('data-dfy-adjust-size')
+        element.removeAttribute('data-dfy-adjust-clamp')
       }
     }
 
@@ -5356,13 +5409,15 @@ ${selector} > * {
       const sessionToggle = document.querySelector('[data-session-panel-toggle]')
       const titleRow = sessionToggle ? sessionToggle.closest('[class*="titleRow"]') : null
       if (titleRow) {
-        setAdjustTarget(titleRow, 'colors', 'end', 'utility')
+        setAdjustTarget(titleRow, 'colors', 'left', 'utility')
+        titleRow.setAttribute('data-dfy-adjust-position', '[data-session-panel-toggle]')
       } else if (sessionToggle) {
         setAdjustTarget(sessionToggle, 'colors', 'right', 'utility')
       }
       const tabList = document.querySelector('[data-conversation-tabs]')
       if (tabList && tabList.parentElement) {
-        setAdjustTarget(tabList.parentElement, 'colors', 'end', 'utility')
+        setAdjustTarget(tabList.parentElement, 'colors', 'right', 'utility')
+        tabList.parentElement.setAttribute('data-dfy-adjust-position', 'button[class*="viewsMore"]')
       }
       const stats = [...document.querySelectorAll('[data-composer-stat]')]
       const contextButton = [...document.querySelectorAll('button[aria-haspopup="dialog"]')].find((button) => {
@@ -5374,8 +5429,12 @@ ${selector} > * {
         while (common && !stats.every((stat) => common.contains(stat))) common = common.parentElement
         if (common && common !== document.body) {
           setAdjustTarget(common, 'colors', 'left', 'utility')
+          common.setAttribute('data-dfy-adjust-size', '20')
+          common.setAttribute('data-dfy-adjust-clamp', '[data-composer-card]')
         }
       }
+      apply('[data-clock="start"]', 'colors', 'right', 'messageEnv')
+      apply('[data-session-panel]', 'colors', 'left', 'messageEnv')
     }
 
     function clearAdjustHideTimer() {
@@ -5406,7 +5465,12 @@ ${selector} > * {
         hideAdjustButton()
         return
       }
-      const rect = target.getBoundingClientRect()
+      const positionSelector = target.getAttribute('data-dfy-adjust-position')
+      let rect = target.getBoundingClientRect()
+      if (positionSelector) {
+        const positionTarget = target.querySelector(positionSelector)
+        if (positionTarget) rect = positionTarget.getBoundingClientRect()
+      }
       if (rect.width <= 0 || rect.height <= 0) {
         hideAdjustButton()
         return
@@ -5419,7 +5483,10 @@ ${selector} > * {
       adjustButton.setAttribute('aria-label', title)
       adjustButton.title = title
       const placement = target.getAttribute('data-dfy-adjust-place') || 'right'
-      const size = 30
+      const requestedSize = Number(target.getAttribute('data-dfy-adjust-size'))
+      const size = Number.isFinite(requestedSize) && requestedSize > 0
+        ? Math.min(40, Math.max(16, requestedSize))
+        : 30
       const gap = 8
       const margin = 6
       let x = rect.right + gap
@@ -5449,10 +5516,21 @@ ${selector} > * {
         x = rect.right - size - 6
         shiftX = 8
       }
+      const clampSelector = target.getAttribute('data-dfy-adjust-clamp')
+      if (clampSelector) {
+        const clampTarget = target.closest(clampSelector) || document.querySelector(clampSelector)
+        if (clampTarget) {
+          const clampRect = clampTarget.getBoundingClientRect()
+          y = Math.min(y, clampRect.bottom - size)
+        }
+      }
       x = Math.min(window.innerWidth - size - margin, Math.max(margin, x))
       y = Math.min(window.innerHeight - size - margin, Math.max(margin, y))
       adjustButton.style.left = `${Math.round(x)}px`
       adjustButton.style.top = `${Math.round(y)}px`
+      adjustButton.style.width = `${size}px`
+      adjustButton.style.height = `${size}px`
+      adjustButton.style.fontSize = `${Math.max(10, Math.round(size * 0.42))}px`
       adjustButton.style.setProperty('--dfy-adjust-shift-x', `${shiftX}px`)
       adjustButton.style.setProperty('--dfy-adjust-shift-y', `${shiftY}px`)
       adjustButton.tabIndex = 0
@@ -7568,7 +7646,14 @@ ${selector} > * {
           uiColorField('sidebarMoreColor', t('colors.sidebarMore')),
           uiColorField('statsTextColor', t('colors.statsText')),
           uiColorField('contextMeterColor', t('colors.contextMeter')),
-          uiColorField('viewTabsColor', t('colors.viewTabs'))
+          uiColorField('viewTabsColor', t('colors.viewTabs')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'messageEnv' }, t('colors.messageEnv')),
+          uiColorField('sentMessageTimeColor', t('colors.sentMessageTime')),
+          uiColorField('sentMessageActionColor', t('colors.sentMessageAction')),
+          uiColorField('environmentTitleColor', t('colors.environmentTitle')),
+          uiColorField('backgroundJobsTitleColor', t('colors.backgroundJobsTitle')),
+          uiColorField('environmentFileIconColor', t('colors.environmentFileIcon')),
+          uiColorField('environmentFileTimeColor', t('colors.environmentFileTime'))
         ),
         h(StudioCard, { title: t('theme.backdrop.title'), card: 'homeBackground' },
           assetField('themeBackdrop', assets.themeBackdrop, t('theme.backdrop.image'), t('theme.backdrop.imageHint')),
