@@ -657,6 +657,8 @@ window.__ModuleLoader__.load({
         'accountMenu.backgroundHint': '留空时跟随主题；设置后只作用于账号菜单面板。',
         'accountMenu.opacity': '背景不透明度',
         'accountMenu.opacityHint': '只在设置了菜单背景色后生效；文字和图标保持不透明。',
+        'accountMenu.blur': '背景模糊',
+        'accountMenu.blurHint': '拖动调整账号菜单面板的背景模糊强度；0 表示关闭，默认 40px。',
         'accountMenu.name': '名称',
         'accountMenu.icon': '图标',
         'accountMenu.iconHint': '替换账号菜单该菜单项前面的图标；按主题分别保存，留空使用 DSH 原图标。支持静态图片和 GIF / WebP 动画。',
@@ -1076,6 +1078,8 @@ window.__ModuleLoader__.load({
         'accountMenu.backgroundHint': 'Leave empty to follow the theme; applies only to the account menu panel.',
         'accountMenu.opacity': 'Background opacity',
         'accountMenu.opacityHint': 'Only applies after a menu background color is set; text and icons stay opaque.',
+        'accountMenu.blur': 'Background blur',
+        'accountMenu.blurHint': 'Adjust the account menu panel’s background blur; 0 turns it off (default 40px).',
         'accountMenu.name': 'Name',
         'accountMenu.icon': 'Icon',
         'accountMenu.iconHint': 'Replaces the icon before this account-menu item; stored per theme. Leave empty for the original DSH icon. Static images and GIF / WebP animations are supported.',
@@ -1269,6 +1273,7 @@ window.__ModuleLoader__.load({
       },
       accountMenuBg: '',
       accountMenuBgOpacity: 70,
+      accountMenuBgBlur: 40,
       workspaceHeaderColors: {
         search: '',
         viewOptions: '',
@@ -1427,6 +1432,7 @@ window.__ModuleLoader__.load({
         accountMenuNames: normalizedAccountMenuNames,
         accountMenuBg: isHexColor(input.accountMenuBg) ? input.accountMenuBg : '',
         accountMenuBgOpacity: clampNumber(input.accountMenuBgOpacity, 0, 100, 70),
+        accountMenuBgBlur: clampNumber(input.accountMenuBgBlur, 0, 64, 40),
         workspaceHeaderColors: normalizedWorkspaceHeaderColors,
         modeShowSuffix: input.modeShowSuffix !== false,
         accessShowSuffix: input.accessShowSuffix !== false,
@@ -4408,6 +4414,9 @@ body .dfy-theme-brand-name:not([data-badge]) {
       if (accountMenuBg) {
         css += `\n[data-dfy-account-menu-surface] > [class*="material"] { background: color-mix(in srgb, ${accountMenuBg} ${settings.accountMenuBgOpacity}%, transparent) !important; }`
       }
+      const accountMenuBgBlur = clampNumber(settings.accountMenuBgBlur, 0, 64, 40)
+      const accountMenuFilter = accountMenuBgBlur > 0 ? `blur(${accountMenuBgBlur}px) saturate(150%)` : 'none'
+      css += `\n[data-dfy-account-menu-surface] > [class*="material"] { -webkit-backdrop-filter: ${accountMenuFilter} !important; backdrop-filter: ${accountMenuFilter} !important; }`
       const sliderThumbIcon = state.assets.suffixSwitchIcon
       if (sliderThumbIcon && sliderThumbIcon.url) {
         css += `
@@ -8201,6 +8210,18 @@ ${selector} > * {
               label: t('accountMenu.opacity'),
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('accountMenuBgOpacity', value),
+            })
+          ),
+          h(FieldRow, { label: t('accountMenu.blur'), hint: t('accountMenu.blurHint') },
+            h(RangeControl, {
+              value: settings.accountMenuBgBlur,
+              min: 0,
+              max: 64,
+              step: 1,
+              unit: 'px',
+              label: t('accountMenu.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('accountMenuBgBlur', value),
             })
           ),
           ACCOUNT_MENU_DEFS.map((def) => h(React.Fragment, { key: def.id },
