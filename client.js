@@ -346,7 +346,7 @@ window.__ModuleLoader__.load({
       '#a855f7', '#ec4899', '#14b8a6', '#84cc16',
     ]
     const MAX_IMAGE_BYTES = 20 * 1024 * 1024
-    const MAX_VIDEO_BYTES = 100 * 1024 * 1024
+    const MAX_VIDEO_BYTES = 512 * 1024 * 1024
     const MAX_FONT_BYTES = 20 * 1024 * 1024
     const ALLOWED_IMAGE_TYPES = new Set([
       'image/gif',
@@ -423,7 +423,8 @@ window.__ModuleLoader__.load({
         'theme.backdrop.image': '静态壁纸',
         'theme.backdrop.imageHint': '铺满整个界面的主背景图；优先度低于动态壁纸。',
         'theme.backdrop.dynamicImage': '动态壁纸',
-        'theme.backdrop.dynamicImageHint': '支持 GIF / WebP / APNG 动图与 MP4 / WebM 视频；上传后开启下方滑动开关生效。',
+        'theme.backdrop.dynamicImageHint': '支持 GIF / WebP / APNG 动图与 MP4 / WebM 视频（最大 512MB）；上传后开启下方滑动开关生效。',
+        'theme.backdrop.dynamicCredit': '示例动态壁纸「大肥鱼的日常生活」来自 Wallpaper Engine 创意工坊（Workshop 3830362729），作者：落雨无声（抖音 / B站：落雨无声）。请尊重原作者，仅用于个人主题。',
         'theme.backdrop.fit': '铺放方式',
         'theme.backdrop.fitCover': '铺满',
         'theme.backdrop.fitContain': '适应',
@@ -499,6 +500,10 @@ window.__ModuleLoader__.load({
         'look.title': '动态壁纸',
         'look.motion': '使用动态壁纸',
         'look.motionHint': '开启后播放上传的动态壁纸；关闭后使用静态壁纸。背景小鱼与气泡特效由下方独立控制。',
+        'look.pause': '暂停动态壁纸',
+        'look.pauseHint': '开启后停在当前画面；关闭后从当前画面继续播放，不会从头开始。GIF / APNG / 动态 WebP 也会使用逐帧画布尝试同样的暂停行为。',
+        'look.volume': '动态壁纸音量',
+        'look.volumeHint': '仅对带声音的 MP4 / WebM 动态壁纸生效；0 为静音。浏览器可能要求先在页面上点击一次才能出声。',
         'border.title': '边框颜色',
         'border.color': '边框颜色',
         'border.hint': '只调整边框和分隔线颜色；铭牌文字、图标、鱼群和铁碗仍保留大肥鱼工坊的默认金色装饰。',
@@ -875,7 +880,8 @@ window.__ModuleLoader__.load({
         'theme.backdrop.image': 'Static wallpaper',
         'theme.backdrop.imageHint': 'Main background used when dynamic wallpaper is off; leave empty to use the preset palette alone.',
         'theme.backdrop.dynamicImage': 'Dynamic wallpaper',
-        'theme.backdrop.dynamicImageHint': 'Supports GIF / WebP / APNG images and MP4 / WebM videos; turn on the switch below to use it.',
+        'theme.backdrop.dynamicImageHint': 'Supports GIF / WebP / APNG images and MP4 / WebM videos (up to 512MB); turn on the switch below to use it.',
+        'theme.backdrop.dynamicCredit': 'Example dynamic wallpaper “大肥鱼的日常生活” is from the Wallpaper Engine Workshop (Workshop 3830362729) by 落雨无声 (Douyin / Bilibili). Please respect the original author; personal theme use only.',
         'theme.backdrop.fit': 'Fit',
         'theme.backdrop.fitCover': 'Cover',
         'theme.backdrop.fitContain': 'Contain',
@@ -951,6 +957,10 @@ window.__ModuleLoader__.load({
         'look.title': 'Dynamic wallpaper',
         'look.motion': 'Use dynamic wallpaper',
         'look.motionHint': 'When on, plays the uploaded dynamic wallpaper; when off, uses the static wallpaper. The fish-and-bubble background effect is controlled separately below.',
+        'look.pause': 'Pause dynamic wallpaper',
+        'look.pauseHint': 'When on, freezes at the current frame; when off, continues from that frame instead of starting over. GIF / APNG / animated WebP also attempt the same pause behavior through a frame canvas.',
+        'look.volume': 'Dynamic wallpaper volume',
+        'look.volumeHint': 'Only affects MP4 / WebM wallpapers with sound; 0 is muted. The browser may require one click on the page before sound can play.',
         'border.title': 'Border color',
         'border.color': 'Border color',
         'border.hint': 'Changes only the border and divider color. Nameplate text, icons, fish, and bowl keep the Big Fish workshop’s default gold decoration.',
@@ -1301,6 +1311,8 @@ window.__ModuleLoader__.load({
         more: '更多',
       },
       backgroundMotion: false,
+      dynamicBackdropPaused: false,
+      dynamicBackdropVolume: 0,
       backgroundEffect: 'static',
       borderColor: '#deba75',
       cornerColor: '#deba75',
@@ -1469,6 +1481,8 @@ window.__ModuleLoader__.load({
       return {
         labels: normalizedLabels,
         backgroundMotion: input.backgroundMotion === true,
+        dynamicBackdropPaused: input.dynamicBackdropPaused === true,
+        dynamicBackdropVolume: clampNumber(input.dynamicBackdropVolume, 0, 100, 0),
         backgroundEffect: ['none', 'static', 'dynamic'].includes(input.backgroundEffect)
           ? input.backgroundEffect
           : (input.backgroundMotion === true ? 'dynamic' : 'static'),
@@ -1633,6 +1647,13 @@ window.__ModuleLoader__.load({
       const type = String(asset.type || '')
       const name = String(asset.name || '')
       return /^video\//i.test(type) || /\.(mp4|webm|ogv|ogg|mov)$/i.test(name)
+    }
+
+    function isAnimatedImageAsset(asset) {
+      if (!asset) return false
+      const type = String(asset.type || '')
+      const name = String(asset.name || '')
+      return /^image\/(gif|apng|webp)$/i.test(type) || /\.(gif|apng|webp)$/i.test(name)
     }
 
     async function isStaticImage(file) {
@@ -2417,10 +2438,21 @@ window.__ModuleLoader__.load({
       const dynamicUrl = dynamicBackdrop && dynamicBackdrop.url ? dynamicBackdrop.url : ''
       const dynamicEnabled = settings.backgroundMotion === true && Boolean(dynamicUrl)
       const videoActive = Boolean(dynamicEnabled && isVideoAsset(dynamicBackdrop))
-      const imageUrl = dynamicEnabled && !videoActive
+      const animatedImageActive = Boolean(
+        dynamicEnabled
+        && !videoActive
+        && isAnimatedImageAsset(dynamicBackdrop)
+        && typeof ImageDecoder === 'function'
+      )
+      const imageUrl = dynamicEnabled && !videoActive && !animatedImageActive
         ? dynamicUrl
         : (staticBackdrop && staticBackdrop.url ? staticBackdrop.url : '')
-      return { imageUrl, videoActive, dynamicUrl: dynamicEnabled ? dynamicUrl : '' }
+      return {
+        imageUrl,
+        videoActive,
+        animatedImageActive,
+        dynamicUrl: dynamicEnabled ? dynamicUrl : '',
+      }
     }
 
     function themeBackdropCss(theme, imageUrl, forceTransparent = false) {
@@ -2461,7 +2493,8 @@ body::before {
 }
 `
       const videoFit = backdrop.fit === 'contain' ? 'contain' : 'cover'
-      css += `.dfy-dynamic-backdrop-video {
+      css += `.dfy-dynamic-backdrop-video,
+.dfy-dynamic-backdrop-canvas {
   position: fixed;
   top: ${-2 * blur}px;
   left: ${-2 * blur}px;
@@ -2506,7 +2539,7 @@ body::before {
       const backdrop = activeBackdropSelection()
       const parts = [
         themeVariableCss(theme.appearance.variables),
-        themeBackdropCss(theme, backdrop.imageUrl, backdrop.videoActive),
+        themeBackdropCss(theme, backdrop.imageUrl, backdrop.videoActive || backdrop.animatedImageActive),
         themeHeroCss(theme),
         typeof theme.customCss === 'string' ? theme.customCss : '',
       ]
@@ -3016,6 +3049,8 @@ body [data-changed-files] {
     let adjustHoverTarget = null
     let adjustHideTimer = null
     let dynamicBackdropVideo = null
+    let dynamicBackdropImage = null
+    let dynamicBackdropAudioBlocked = false
     const runningControllers = new Map()
     let lastPhrase = null
 
@@ -3566,6 +3601,16 @@ body [data-changed-files] {
   color: var(--dsw-alias-label-secondary, #a5c0df);
   font-size: 12px;
   line-height: 1.5;
+}
+.dfy-studio-credit {
+  margin: 0;
+  padding: 7px 9px;
+  border-left: 2px solid color-mix(in srgb, var(--dfy-gold-bright, #f0d59a) 74%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--dfy-gold, #d9b877) 10%, transparent);
+  color: var(--dsw-alias-label-tertiary, #7e9cbd);
+  font-size: 11px;
+  line-height: 1.6;
 }
 .dfy-studio-theme-hint {
   margin-bottom: 10px;
@@ -5790,11 +5835,13 @@ ${selector} > * {
       applyAccountMenuCustomization()
       applyWorkspaceHeaderCustomization()
       applyDynamicBackdropVideo()
+      applyDynamicBackdropImage()
       if (adjustOn) applyAdjustTargets()
     }
 
     function applyDynamicBackdropVideo() {
       const selection = activeBackdropSelection()
+      const settings = state.settings || DEFAULT_SETTINGS
       const active = selection.videoActive && selection.dynamicUrl
       if (!dynamicBackdropVideo) {
         if (!active) return
@@ -5802,8 +5849,8 @@ ${selector} > * {
         video.className = 'dfy-dynamic-backdrop-video'
         video.muted = true
         video.loop = true
-        video.autoplay = true
         video.playsInline = true
+        video.preload = 'auto'
         video.setAttribute('aria-hidden', 'true')
         video.setAttribute('data-dfy-dynamic-backdrop', '')
         video.style.display = 'none'
@@ -5819,11 +5866,197 @@ ${selector} > * {
         dynamicBackdropVideo.setAttribute('data-dfy-src', selection.dynamicUrl)
         dynamicBackdropVideo.src = selection.dynamicUrl
         dynamicBackdropVideo.load()
+        dynamicBackdropAudioBlocked = false
       }
+      const volumeSetting = clampNumber(settings.dynamicBackdropVolume, 0, 100, 0)
+      const volume = Math.max(0, Math.min(1, volumeSetting / 100))
+      if (Math.abs(dynamicBackdropVideo.volume - volume) > 0.001) dynamicBackdropVideo.volume = volume
+      const shouldMute = volumeSetting <= 0 || dynamicBackdropAudioBlocked
+      if (dynamicBackdropVideo.muted !== shouldMute) dynamicBackdropVideo.muted = shouldMute
       dynamicBackdropVideo.style.display = 'block'
+      if (settings.dynamicBackdropPaused === true) {
+        dynamicBackdropVideo.pause()
+        return
+      }
       if (dynamicBackdropVideo.paused) {
         const playback = dynamicBackdropVideo.play()
-        if (playback && typeof playback.catch === 'function') playback.catch(() => {})
+        if (playback && typeof playback.catch === 'function') {
+          playback.catch(() => {
+            if (!dynamicBackdropVideo || dynamicBackdropVideo.muted) return
+            dynamicBackdropAudioBlocked = true
+            dynamicBackdropVideo.muted = true
+            const fallback = dynamicBackdropVideo.play()
+            if (fallback && typeof fallback.catch === 'function') fallback.catch(() => {})
+          })
+        }
+      }
+    }
+
+    function resetDynamicBackdropImage() {
+      const image = dynamicBackdropImage
+      if (!image) return
+      image.disposed = true
+      if (image.timer) {
+        clearTimeout(image.timer)
+        image.timer = null
+      }
+      if (image.decoder) {
+        try { image.decoder.close() } catch (error) {}
+        image.decoder = null
+      }
+      if (image.canvas && image.canvas.isConnected) image.canvas.remove()
+      dynamicBackdropImage = null
+    }
+
+    function scheduleDynamicBackdropImageFrame(image) {
+      if (!image || image.disposed || !image.ready || image.timer) return
+      const settings = state.settings || DEFAULT_SETTINGS
+      if (settings.dynamicBackdropPaused === true) return
+      if (image.frameCount <= 1) return
+      image.timer = setTimeout(async () => {
+        if (!image || image.disposed || !image.ready) return
+        image.timer = null
+        const current = state.settings || DEFAULT_SETTINGS
+        if (current.dynamicBackdropPaused === true) return
+        const next = (image.frameIndex + 1) % image.frameCount
+        const drawn = await drawDynamicBackdropImageFrame(image, next)
+        if (drawn) scheduleDynamicBackdropImageFrame(image)
+      }, Math.max(16, image.frameDuration || 80))
+    }
+
+    async function drawDynamicBackdropImageFrame(image, frameIndex) {
+      if (!image || image.disposed || !image.decoder) return false
+      try {
+        const result = await image.decoder.decode({ frameIndex })
+        const frame = result.image
+        if (image.disposed || !image.decoder) {
+          frame.close()
+          return false
+        }
+        const width = frame.displayWidth || frame.codedWidth || 0
+        const height = frame.displayHeight || frame.codedHeight || 0
+        if (width > 0 && height > 0) {
+          if (image.canvas.width !== width) image.canvas.width = width
+          if (image.canvas.height !== height) image.canvas.height = height
+          const context = image.canvas.getContext('2d')
+          context.clearRect(0, 0, width, height)
+          context.drawImage(frame, 0, 0, width, height)
+        }
+        image.frameIndex = frameIndex
+        image.frameDuration = frame.duration ? Math.max(16, frame.duration / 1000) : 80
+        frame.close()
+        return true
+      } catch (error) {
+        return false
+      }
+    }
+
+    async function loadDynamicBackdropImage(image, sourceUrl, asset) {
+      const token = ++image.loadToken
+      image.sourceUrl = sourceUrl
+      image.ready = false
+      if (image.timer) {
+        clearTimeout(image.timer)
+        image.timer = null
+      }
+      if (image.decoder) {
+        try { image.decoder.close() } catch (error) {}
+        image.decoder = null
+      }
+      try {
+        const response = await fetch(sourceUrl)
+        const data = await response.arrayBuffer()
+        if (image.disposed || token !== image.loadToken) return
+        const name = String(asset && asset.name ? asset.name : '').toLowerCase()
+        const type = (asset && asset.type)
+          || (/\.gif$/.test(name) ? 'image/gif' : /\.webp$/.test(name) ? 'image/webp' : 'image/png')
+        const decoder = new ImageDecoder({ data, type })
+        await decoder.tracks.ready
+        if (image.disposed || token !== image.loadToken) {
+          decoder.close()
+          return
+        }
+        const track = decoder.tracks.selectedTrack
+        image.decoder = decoder
+        image.frameCount = track && track.frameCount ? track.frameCount : 1
+        image.frameIndex = 0
+        const drawn = await drawDynamicBackdropImageFrame(image, 0)
+        if (!drawn) throw new Error('animated image frame failed')
+        image.ready = true
+        const settings = state.settings || DEFAULT_SETTINGS
+        if (settings.dynamicBackdropPaused !== true) scheduleDynamicBackdropImageFrame(image)
+      } catch (error) {
+        if (!image.disposed && token === image.loadToken) {
+          image.ready = false
+          image.canvas.style.display = 'none'
+        }
+      }
+    }
+
+    function applyDynamicBackdropImage() {
+      const selection = activeBackdropSelection()
+      const settings = state.settings || DEFAULT_SETTINGS
+      const active = selection.animatedImageActive && selection.dynamicUrl
+      if (!active) {
+        if (dynamicBackdropImage) {
+          if (dynamicBackdropImage.timer) {
+            clearTimeout(dynamicBackdropImage.timer)
+            dynamicBackdropImage.timer = null
+          }
+          dynamicBackdropImage.canvas.style.display = 'none'
+        }
+        return
+      }
+      if (!dynamicBackdropImage) {
+        const canvas = document.createElement('canvas')
+        canvas.className = 'dfy-dynamic-backdrop-canvas'
+        canvas.setAttribute('aria-hidden', 'true')
+        canvas.setAttribute('data-dfy-dynamic-backdrop', '')
+        canvas.style.display = 'none'
+        document.body.appendChild(canvas)
+        dynamicBackdropImage = {
+          canvas,
+          sourceUrl: '',
+          decoder: null,
+          frameCount: 0,
+          frameIndex: 0,
+          frameDuration: 80,
+          timer: null,
+          loadToken: 0,
+          ready: false,
+          disposed: false,
+        }
+      }
+      const image = dynamicBackdropImage
+      image.canvas.style.display = 'block'
+      if (image.sourceUrl !== selection.dynamicUrl) {
+        void loadDynamicBackdropImage(image, selection.dynamicUrl, state.assets.themeBackdropDynamic)
+      }
+      if (image.ready) {
+        if (settings.dynamicBackdropPaused === true) {
+          if (image.timer) {
+            clearTimeout(image.timer)
+            image.timer = null
+          }
+        } else {
+          scheduleDynamicBackdropImageFrame(image)
+        }
+      }
+    }
+
+    function handleDynamicBackdropAudioGesture() {
+      if (!dynamicBackdropAudioBlocked || !dynamicBackdropVideo) return
+      const settings = state.settings || DEFAULT_SETTINGS
+      if (clampNumber(settings.dynamicBackdropVolume, 0, 100, 0) <= 0) return
+      dynamicBackdropAudioBlocked = false
+      dynamicBackdropVideo.muted = false
+      const playback = dynamicBackdropVideo.play()
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(() => {
+          if (!dynamicBackdropVideo) return
+          dynamicBackdropAudioBlocked = true
+          dynamicBackdropVideo.muted = true
+        })
       }
     }
 
@@ -6081,6 +6314,8 @@ ${selector} > * {
     function clearOrphanRuntimeArtifacts() {
       for (const node of document.querySelectorAll('[data-dfy-running-custom], [data-dfy-adjust-button], [data-dfy-menu-suffix], [data-dfy-dynamic-backdrop]')) node.remove()
       dynamicBackdropVideo = null
+      resetDynamicBackdropImage()
+      dynamicBackdropAudioBlocked = false
       for (const node of document.querySelectorAll('[data-dfy-running-ready], [data-dfy-running-icon]')) {
         node.removeAttribute('data-dfy-running-ready')
         node.removeAttribute('data-dfy-running-icon')
@@ -6101,6 +6336,7 @@ ${selector} > * {
       renderRuntimeStyle()
       scanRunning()
       installAdjustOverlay()
+      document.addEventListener('pointerdown', handleDynamicBackdropAudioGesture, true)
       applyChromeCustomization()
       runtimeObserver = new MutationObserver((records) => {
         let relevant = false
@@ -6170,6 +6406,13 @@ ${selector} > * {
       }
       disposeRunningControllers()
       uninstallAdjustOverlay()
+      document.removeEventListener('pointerdown', handleDynamicBackdropAudioGesture, true)
+      if (dynamicBackdropVideo) {
+        dynamicBackdropVideo.pause()
+        dynamicBackdropVideo.remove()
+        dynamicBackdropVideo = null
+      }
+      resetDynamicBackdropImage()
       clearAdjustTargetMarkers()
       if (runtimeStyle) {
         runtimeStyle.remove()
@@ -6798,6 +7041,76 @@ ${selector} > * {
       return rgbToHex(channels[0] / 255, channels[1] / 255, channels[2] / 255)
     }
 
+    function firstFrameTimeout(ms) {
+      return new Promise((_, reject) => setTimeout(() => reject(new Error('first frame timeout')), ms))
+    }
+
+    async function mediaPreviewUrl(sourceUrl, asset) {
+      if (!sourceUrl) return ''
+      const videoLike = isVideoAsset(asset)
+      let canvas
+      if (videoLike) {
+        const video = document.createElement('video')
+        video.muted = true
+        video.playsInline = true
+        video.preload = 'auto'
+        const loaded = new Promise((resolve, reject) => {
+          video.addEventListener('loadeddata', resolve, { once: true })
+          video.addEventListener('error', () => reject(video.error || new Error('video load failed')), { once: true })
+        })
+        try {
+          video.src = sourceUrl
+          video.load()
+          await Promise.race([loaded, firstFrameTimeout(12000)])
+          if (!video.videoWidth || !video.videoHeight) return ''
+          try {
+            video.currentTime = 0.001
+            await Promise.race([
+              new Promise((resolve) => video.addEventListener('seeked', resolve, { once: true })),
+              firstFrameTimeout(1000),
+            ])
+          } catch (error) {
+            // The loaded first frame is still usable when seeking is not supported.
+          }
+          const scale = Math.min(1, 480 / video.videoWidth)
+          canvas = document.createElement('canvas')
+          canvas.width = Math.max(1, Math.round(video.videoWidth * scale))
+          canvas.height = Math.max(1, Math.round(video.videoHeight * scale))
+          canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height)
+        } catch (error) {
+          return ''
+        } finally {
+          video.pause()
+          video.removeAttribute('src')
+          video.load()
+        }
+      } else {
+        const image = new Image()
+        image.decoding = 'async'
+        try {
+          await new Promise((resolve, reject) => {
+            image.onload = resolve
+            image.onerror = () => reject(new Error('image load failed'))
+            image.src = sourceUrl
+          })
+          if (!image.naturalWidth || !image.naturalHeight) return ''
+          const scale = Math.min(1, 480 / image.naturalWidth)
+          canvas = document.createElement('canvas')
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale))
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
+          canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
+        } catch (error) {
+          return ''
+        }
+      }
+      try {
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.86))
+        return blob ? URL.createObjectURL(blob) : ''
+      } catch (error) {
+        return ''
+      }
+    }
+
     function themePreviewFallback(themeKey, theme) {
       if (themeKey === BUILTIN_ORIGINAL_KEY) return '#000000'
       if (themeKey === BUILTIN_PARCHMENT_KEY) return '#8b5a2b'
@@ -7102,6 +7415,9 @@ ${selector} > * {
       })
       const themeSignature = themeKeys.join('|')
       const activeBackdropUrl = assets.themeBackdrop && assets.themeBackdrop.url
+      const activeDynamicAsset = assets.themeBackdropDynamic
+      const activeDynamicUrl = activeDynamicAsset && activeDynamicAsset.url
+      const activeBackdropMotion = settings.backgroundMotion === true
 
       useEffect(() => {
         let cancelled = false
@@ -7111,13 +7427,37 @@ ${selector} > * {
           const next = {}
           for (const key of themeKeys) {
             if (cancelled) break
-            if (key === state.activeThemeKey && activeBackdropUrl) {
-              next[key] = activeBackdropUrl
-              continue
-            }
             try {
+              if (key === state.activeThemeKey) {
+                if (activeBackdropMotion && activeDynamicUrl) {
+                  const preview = await mediaPreviewUrl(activeDynamicUrl, activeDynamicAsset)
+                  if (preview) {
+                    created.push(preview)
+                    next[key] = preview
+                    continue
+                  }
+                }
+                if (activeBackdropUrl) {
+                  next[key] = activeBackdropUrl
+                  continue
+                }
+                continue
+              }
+              const preset = state.presets[key] || {}
+              if (preset.backgroundMotion === true) {
+                const dynamicRecord = await dbGet(assetDbKey(key, 'themeBackdropDynamic'))
+                if (dynamicRecord && dynamicRecord.blob instanceof Blob) {
+                  const sourceUrl = URL.createObjectURL(dynamicRecord.blob)
+                  created.push(sourceUrl)
+                  const preview = await mediaPreviewUrl(sourceUrl, dynamicRecord)
+                  if (preview) {
+                    created.push(preview)
+                    next[key] = preview
+                    continue
+                  }
+                }
+              }
               const record = await dbGet(assetDbKey(key, 'themeBackdrop'))
-              if (cancelled) break
               if (record && record.blob instanceof Blob) {
                 const url = URL.createObjectURL(record.blob)
                 created.push(url)
@@ -7133,7 +7473,7 @@ ${selector} > * {
           cancelled = true
           for (const url of created) URL.revokeObjectURL(url)
         }
-      }, [themeSignature, state.activeThemeKey, activeBackdropUrl])
+      }, [themeSignature, state.activeThemeKey, activeBackdropUrl, activeDynamicUrl, activeBackdropMotion])
 
       function toggleBatchTarget(key, checked) {
         setBatchTargets((current) => {
@@ -7943,6 +8283,23 @@ ${selector} > * {
               onChange: (value) => setTopValue('backgroundMotion', value),
             })
           ),
+          h(FieldRow, { label: t('look.pause'), hint: t('look.pauseHint') },
+            h(SwitchControl, {
+              checked: settings.dynamicBackdropPaused,
+              label: t('look.pause'),
+              onChange: (value) => setTopValue('dynamicBackdropPaused', value),
+            })
+          ),
+          h(FieldRow, { label: t('look.volume'), hint: t('look.volumeHint') },
+            h(RangeControl, {
+              value: settings.dynamicBackdropVolume,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('look.volume'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('dynamicBackdropVolume', value),
+            })
+          ),
+          h('p', { className: 'dfy-studio-credit' }, t('theme.backdrop.dynamicCredit')),
           h('h3', { className: 'dfy-studio-subhead' }, t('effect.title')),
           h(FieldRow, { label: t('effect.label'), hint: t('effect.hint') },
             h(TriStateControl, {
