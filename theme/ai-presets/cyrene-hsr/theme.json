@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "id": "cyrene-hsr",
   "name": "星穹铁道·昔涟",
   "theme": {
@@ -243,6 +243,8 @@
     "environmentGlassBlur": 3,
     "composerGlassBlur": 7,
     "rightSidebarButtonOpacity": 22,
+    "rightSidebarBackgroundBlur": 0,
+    "rightSidebarBackgroundOpacity": -1,
     "settingsBackgroundBlur": 2,
     "settingsBackgroundOpacity": 100,
     "settingsCardOpacity": 8,
@@ -283,6 +285,7 @@
       "composerPlusBg": "#8b5fdf",
       "composerPlusIcon": "#fff3fd",
       "sidebarToggleColor": "",
+      "rightPaneModeColor": "",
       "sessionPanelToggleColor": "",
       "headerMoreColor": "",
       "sidebarMoreColor": "",
@@ -291,6 +294,8 @@
       "viewTabsColor": "",
       "sentMessageTimeColor": "#ffc4f7",
       "sentMessageActionColor": "#ffb0f0",
+      "scrollBottomBgColor": "#3b2347",
+      "scrollBottomIconColor": "#ffd6f6",
       "environmentTitleColor": "#ffd6f6",
       "backgroundJobsTitleColor": "#f5c8ff",
       "environmentFileIconColor": "#e7c4ff",
@@ -305,9 +310,7 @@
       "inlineCodeTextColor": "",
       "codeBlockBgColor": "",
       "tooltipBgColor": "",
-      "tooltipTextColor": "",
-      "scrollBottomBgColor": "#3b2347",
-      "scrollBottomIconColor": "#ffd6f6"
+      "tooltipTextColor": ""
     },
     "brandLogoSize": 44,
     "brandLogoShape": "circle",
@@ -359,6 +362,8 @@
     "userAvatarFrameColor": "#ffc7f0",
     "globalFontColor": "",
     "globalBlockBgColor": "",
+    "textOutlineEnabled": true,
+    "textOutlineColor": "#1c0624",
     "userNameplate": {
       "enabled": false,
       "background": "",
@@ -372,22 +377,21 @@
     "thinking": {
       "phrases": "正在翻动记忆的书页；星光落在玫瑰上；往昔的花朵正在绽放…",
       "showTimer": true,
-      "iconHeight": 40
+      "iconHeight": 40,
+      "iconShape": "square",
+      "iconFrame": false,
+      "iconFrameColor": "#8bd8ff"
     },
     "badge": {
       "enabled": true,
       "background": "#ffd1f1",
-      "text": "#3a1d5c",
+      "text": "#ffb9ef",
       "backgroundOpacity": 60,
       "borderColor": "#ffb4e9",
       "position": "center",
       "autoLength": false,
       "length": 157
-    },
-    "textOutlineEnabled": true,
-    "textOutlineColor": "#1c0624",
-    "rightSidebarBackgroundBlur": 0,
-    "rightSidebarBackgroundOpacity": -1
+    }
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 3,
   "name": "新主题（请修改名称）",
   "theme": {
     "appearance": {
@@ -211,12 +211,12 @@
         "opacity": 10
       },
       "brand": {
-        "name": "大肥鱼",
+        "name": "新主题",
         "hideName": false,
         "nameStyle": "badge"
       },
       "hero": {
-        "headline": "大肥鱼 · 深海工坊",
+        "headline": "新主题 · 请修改标题",
         "hideCode": true
       }
     },
@@ -225,8 +225,8 @@
   },
   "preset": {
     "labels": {
-      "workspace": "餐桌",
-      "newSession": "再来一碗",
+      "workspace": "工作区",
+      "newSession": "新对话",
       "plugins": "插件",
       "automation": "自动化任务",
       "more": "更多"

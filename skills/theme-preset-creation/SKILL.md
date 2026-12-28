@@ -47,7 +47,13 @@ assets and mappings that the new theme does not need.
 
 Use the template preset as the base, but set `backgroundMotion` to `false` unless the user
 provides a dynamic wallpaper/video, and remove/unset the Big Fish dynamic video settings so
-a new theme does not silently point at the previous theme's dynamic asset.
+a new theme does not silently point at the previous theme's dynamic asset. The current Big
+Fish default includes a dynamic wallpaper (`themeBackdropDynamic`, `dafeiyu-daily.mp4`),
+Big Fish-specific labels such as `餐桌 / 再来一碗`, and the headline
+`大肥鱼最最～最喜欢主人了～`. Do not copy the default Big Fish preset wholesale into a new
+AI theme: use `_template`, remove/omit the inherited dynamic video unless the user
+explicitly asks for it, and replace the theme name, labels, hero headline, brand text and
+other Big Fish-specific copy.
 
 ## Workflow
 

@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "id": "endfield-si",
   "name": "终末地·祀",
   "theme": {
@@ -243,6 +243,8 @@
     "environmentGlassBlur": 4,
     "composerGlassBlur": 8,
     "rightSidebarButtonOpacity": 22,
+    "rightSidebarBackgroundBlur": 0,
+    "rightSidebarBackgroundOpacity": -1,
     "settingsBackgroundBlur": 4,
     "settingsBackgroundOpacity": 78,
     "settingsCardOpacity": 18,
@@ -283,6 +285,7 @@
       "composerPlusBg": "#2b7f84",
       "composerPlusIcon": "#ffe36e",
       "sidebarToggleColor": "",
+      "rightPaneModeColor": "",
       "sessionPanelToggleColor": "",
       "headerMoreColor": "",
       "sidebarMoreColor": "",
@@ -291,6 +294,8 @@
       "viewTabsColor": "",
       "sentMessageTimeColor": "#ffd84a",
       "sentMessageActionColor": "#7ce0d0",
+      "scrollBottomBgColor": "#173f42",
+      "scrollBottomIconColor": "#ffe36e",
       "environmentTitleColor": "#ffe36e",
       "backgroundJobsTitleColor": "#ffd84a",
       "environmentFileIconColor": "#ffd84a",
@@ -305,9 +310,7 @@
       "inlineCodeTextColor": "",
       "codeBlockBgColor": "",
       "tooltipBgColor": "",
-      "tooltipTextColor": "",
-      "scrollBottomBgColor": "#173f42",
-      "scrollBottomIconColor": "#ffe36e"
+      "tooltipTextColor": ""
     },
     "brandLogoSize": 42,
     "brandLogoShape": "circle",
@@ -359,6 +362,8 @@
     "userAvatarFrameColor": "#73ded2",
     "globalFontColor": "",
     "globalBlockBgColor": "",
+    "textOutlineEnabled": false,
+    "textOutlineColor": "#1c0624",
     "userNameplate": {
       "enabled": false,
       "background": "",
@@ -372,7 +377,10 @@
     "thinking": {
       "phrases": "正在研墨，别催…；墨龙还在打盹；这一笔，落向哪里呢？",
       "showTimer": true,
-      "iconHeight": 40
+      "iconHeight": 40,
+      "iconShape": "square",
+      "iconFrame": false,
+      "iconFrameColor": "#8bd8ff"
     },
     "badge": {
       "enabled": false,
@@ -383,11 +391,7 @@
       "position": "center",
       "autoLength": false,
       "length": 157
-    },
-    "textOutlineEnabled": false,
-    "textOutlineColor": "#1c0624",
-    "rightSidebarBackgroundBlur": 0,
-    "rightSidebarBackgroundOpacity": -1
+    }
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",
