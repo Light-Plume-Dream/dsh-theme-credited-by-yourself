@@ -24,3 +24,6 @@ coverage/
 .DS_Store
 .vscode/
 .idea/
+
+# Local state snapshots (not part of the distributed plugin)
+state/

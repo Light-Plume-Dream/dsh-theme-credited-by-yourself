@@ -1,6 +1,6 @@
 # 大肥鱼工坊 / Big Fish workshop
 
-独立的 DSH 主题插件，不再依赖 `@dsh-awesome/dsh-custom-themes`。当前主题预设拥有整套界面外观：主页壁纸、Logo、品牌名称与铭牌、基础配色、Custom CSS、花字字体、各面板背景、透明效果、角饰、文案与运行状态。设置里只保留本插件的「大肥鱼工坊」入口。
+[GitHub 仓库](https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself) · 独立的 DSH 主题插件，不再依赖 `@dsh-awesome/dsh-custom-themes`。当前主题预设拥有整套界面外观：主页壁纸、Logo、品牌名称与铭牌、基础配色、Custom CSS、花字字体、各面板背景、透明效果、角饰、文案与运行状态。设置里只保留本插件的「大肥鱼工坊」入口。
 
 ## 内置主题
 
@@ -10,9 +10,19 @@
 
 三套预设各自保存主页壁纸、Logo、品牌名、配色、Custom CSS 和整套工坊配置。切换预设会整套替换；切到「原版黑色」或「暖纸」时不会残留大肥鱼的壁纸、铭牌、字体和装饰。
 
-## 安装
+## 下载与安装
 
-在 DSH 的「插件」页面把本目录作为本地插件添加并启用。安装后默认激活「大肥鱼·深海工坊」，并在「设置」中出现唯一的「大肥鱼工坊」入口。
+1. 打开 [GitHub 仓库](https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself)，点击 **Code → Download ZIP**，或者克隆仓库：
+
+   ```bash
+   git clone https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself.git
+   ```
+
+2. 如果下载的是 ZIP，请先解压。确认目录中包含 `package.json`、`cordis.patch.yml` 和 `client.js`（即仓库根目录）。
+3. 在 DSH 的「插件」页面选择「添加插件 / Add plugin」，指向这个目录并启用。无需运行 `npm install` 或构建步骤。
+4. 安装后默认激活「大肥鱼·深海工坊」，并在「设置」中出现唯一的「大肥鱼工坊」入口。
+
+> 仓库不包含 API key、Cookie 或本地会话数据；主题设置和上传素材只保存在浏览器本地。AI 创建主题使用当前 DSH 会话的模型服务，不会把密钥写入插件仓库。
 
 不需要安装自定义主题插件。如果机器上已经启用了旧的 `@dsh-awesome/dsh-custom-themes`，请到「插件」里停用它，否则两个插件会同时修改主题变量、背景和品牌插槽。本插件检测到旧插件仍启用时，会在工坊页面显示提示。
 
@@ -95,7 +105,6 @@
 - `theme/builtin-themes.json`：三套内置主题的完整外观与工坊预设。
 - `theme/theme-custom.css`：大肥鱼主题的 Custom CSS 层。
 - `theme/asset-urls.json`、`lib/assets/`：带内容哈希的运行时图片和字体。
-- `state/`：某一时刻的 DSH 主题配置、工坊预设和浏览器资产快照，用于备份和迁移。
 - `scripts/sync-theme.mjs`：把主题源文件同步到运行时资产和 `client.js` 内置数据块。
 
 ## 开发主题
@@ -128,8 +137,12 @@ node scripts/sync-theme.mjs
 
 ## 与旧自定义主题插件的兼容
 
-本插件完全独立运行，不读取旧插件的数据。旧的 `@dsh-awesome/dsh-custom-themes` 已经从当前 profile 移除，它的设置入口不会出现在设置页。旧插件及其运行数据在移除前已备份到 `state/`，需要对照或恢复时仍可使用。若其他用户同时启用两个插件，建议只保留本插件；工坊页面会检测旧插件仍激活并提示停用。
+本插件完全独立运行，不读取旧插件的数据。如果同时启用了旧的 `@dsh-awesome/dsh-custom-themes`，建议只保留本插件；工坊页面会检测旧插件仍激活并提示停用。
 
 ## GitHub
 
-仓库尚未创建远程地址，本机提交等待推送。源码、`theme/` 主题素材、`lib/assets/` 发布资产和 `state/` 运行快照都在同一个项目目录中，可直接作为一个完整仓库上传。运行中的 DSH 配置和浏览器本地资产仍按上面的位置保存。仓库不包含访问令牌、Cookie 或 API key。代码许可证尚未指定；第三方主题素材和字体分别遵循 `theme/CREDITS.md` 与其中附带的许可文件。
+- 仓库：<https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself>
+- 问题反馈：<https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself/issues>
+- 下载与安装步骤见上方「下载与安装」。
+
+仓库只包含插件代码、主题源文件、构建后的运行资产和文档；不包含本地 `state/` 运行快照、API key、Cookie 或浏览器会话数据。代码许可证尚未指定；第三方主题素材和字体分别遵循 `theme/CREDITS.md` 与其中附带的许可文件。公开分发或再使用主题图片前，请先确认各素材的授权范围。

@@ -35,5 +35,13 @@
         "@deepseek-ai/dsh-client-ui-settings-general"
       ]
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself.git"
+  },
+  "homepage": "https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself#readme",
+  "bugs": {
+    "url": "https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself/issues"
   }
 }
