@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "id": "cyrene-hsr",
   "name": "星穹铁道·昔涟",
   "theme": {
@@ -385,7 +385,9 @@
       "length": 157
     },
     "textOutlineEnabled": true,
-    "textOutlineColor": "#1c0624"
+    "textOutlineColor": "#1c0624",
+    "rightSidebarBackgroundBlur": 0,
+    "rightSidebarBackgroundOpacity": -1
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",

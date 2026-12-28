@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "id": "endfield-si",
   "name": "终末地·祀",
   "theme": {
@@ -385,7 +385,9 @@
       "length": 157
     },
     "textOutlineEnabled": false,
-    "textOutlineColor": "#1c0624"
+    "textOutlineColor": "#1c0624",
+    "rightSidebarBackgroundBlur": 0,
+    "rightSidebarBackgroundOpacity": -1
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",

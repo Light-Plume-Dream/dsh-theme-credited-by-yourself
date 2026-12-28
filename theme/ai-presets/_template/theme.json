@@ -385,7 +385,9 @@
       "length": 157
     },
     "textOutlineEnabled": false,
-    "textOutlineColor": "#1c0624"
+    "textOutlineColor": "#1c0624",
+    "rightSidebarBackgroundBlur": 0,
+    "rightSidebarBackgroundOpacity": -1
   },
   "assets": {
     "themeBackdrop": "assets/theme-backdrop.webp",

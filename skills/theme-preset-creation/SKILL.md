@@ -107,19 +107,21 @@ a new theme does not silently point at the previous theme's dynamic asset.
 ## Right sidebar consistency
 
 Do not add a `rightSidebarBackground` image by default. The large right sidebar
-should continue to show the shared main backdrop and use the same panel opacity as
-the main conversation surface.
+should normally show the shared main backdrop and match the main conversation
+surface. The preset can now opt into independent `rightSidebarBackgroundBlur` and
+`rightSidebarBackgroundOpacity` values: blur defaults to 0, and opacity -1 means
+"follow the main backdrop" (with a dedicated image, -1 resolves to 100). Leave -1
+unless there is a deliberate reason to diverge.
 
 When checking a theme, expand the right large sidebar and compare left and right:
-- brightness / dimming should match the main conversation panel;
-- background blur should match the main wallpaper blur;
+- brightness / dimming should usually match the main conversation panel;
+- background blur should usually match the main wallpaper blur;
 - do not set `rightSidebarBackground` unless the user explicitly asks for a dedicated
-  right-sidebar image. Do not add separate right-sidebar blur/opacity fields; use the
-  shared `appearance.backdrop.blur` and `appearance.backdrop.opacity` instead.
+  right-sidebar image;
+- if you intentionally set a separate blur/opacity, inspect the expanded panel and
+  confirm the text, tabs, and floating panels stay readable and layered correctly.
 
-If the two sides differ, adjust the theme's shared `appearance.backdrop.opacity`
-and `appearance.backdrop.blur` rather than introducing a separate right-sidebar
-image. Do not add custom CSS that moves or restyles the DSH split, fullscreen, or
+Do not add custom CSS that moves or restyles the DSH split, fullscreen, or
 collapse controls. The plugin owns their adjust-button placement: split/fullscreen
 share an adjust button to the left of split, and the collapse control has its own
 adjust button below it.
