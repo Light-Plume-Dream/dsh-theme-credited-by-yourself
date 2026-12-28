@@ -6136,6 +6136,18 @@ ${settings.sessionHoverMetaColor ? `body div:has(> [class*="_hoverContent"]):has
       apply('[data-testid="todo-panel"]', 'todoPanel', 'right')
       apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [data-sidebar-right-guide-entry]', 'rightSidebar', 'end')
       apply('body [data-sidebar-right-panel][data-sidebar-right-open] [data-sidebar-right-guide] [class*="moreAnchor"] > button', 'rightSidebar', 'end')
+      apply('[data-plugin-panel]', 'leftFeaturePages', 'end', 'pluginsPage')
+      apply('[data-plugin-bar]', 'leftFeaturePages', 'bottom', 'pluginsHeader')
+      apply('[data-plugin-toolbar]', 'leftFeaturePages', 'bottom', 'pluginsHeader')
+      apply('[data-plugin-toolbar] button', 'leftFeaturePages', 'right', 'pluginsHeader')
+      apply('[data-testid="task-manager-page"]', 'leftFeaturePages', 'end', 'automationPage')
+      apply('[data-testid="task-manager-page"] [class*="creationActions"]', 'leftFeaturePages', 'right', 'automationControls')
+      apply('[data-testid="task-manager-page"] [class*="filterTabs"]', 'leftFeaturePages', 'right', 'automationControls')
+      apply('[data-testid="task-manager-page"] [class*="searchTools"]', 'leftFeaturePages', 'right', 'automationControls')
+      apply('[data-testid="task-manager-page"] button[class*="emptyAction"]', 'leftFeaturePages', 'right', 'automationControls')
+      apply('[data-testid="task-manager-page"] ul[class*="listRows"] > li > button', 'leftFeaturePages', 'end', 'automationControls')
+      apply('[data-menu-material][class*="moreMenu"]', 'leftFeaturePages', 'right', 'moreMenu')
+      apply('div:has(> [class*="_hoverContent"]):has([class*="_hoverStatus"])', 'leftSidebar', 'end', 'leftSidebarHoverInfo')
       apply('[data-chat-running] [class*="runningContent"]', 'thinking', 'right')
       apply('[data-shortcut-modal="settings"] nav button', 'settingsPanel', 'end', 'settingsNavNames')
       apply('[data-shortcut-modal="settings"] .dfy-studio-theme-actions', 'colors', 'end', 'settingsButtons')
@@ -9110,7 +9122,7 @@ ${settings.sessionHoverMetaColor ? `body div:has(> [class*="_hoverContent"]):has
         ),
         h(StudioCard, { title: t('leftFeaturePages.title'), card: 'leftFeaturePages' },
           h('p', { className: 'dfy-studio-hint' }, t('leftFeaturePages.hint')),
-          h('h3', { className: 'dfy-studio-subhead' }, t('leftFeaturePages.plugins')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'pluginsPage' }, t('leftFeaturePages.plugins')),
           h(FieldRow, { label: t('leftFeaturePages.background'), hint: t('leftFeaturePages.backgroundHint') },
             h(ColorField, {
               t,
@@ -9142,7 +9154,7 @@ ${settings.sessionHoverMetaColor ? `body div:has(> [class*="_hoverContent"]):has
               onChange: (value) => setTopValue('pluginsPageBgBlur', value),
             })
           ),
-          h('h3', { className: 'dfy-studio-subhead' }, t('leftFeaturePages.pluginsHeader')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'pluginsHeader' }, t('leftFeaturePages.pluginsHeader')),
           h('p', { className: 'dfy-studio-hint' }, t('leftFeaturePages.pluginsHeaderHint')),
           h(FieldRow, { label: t('leftFeaturePages.background'), hint: t('leftFeaturePages.backgroundHint') },
             h(ColorField, {
@@ -9186,7 +9198,7 @@ ${settings.sessionHoverMetaColor ? `body div:has(> [class*="_hoverContent"]):has
               onChange: (value) => setTopValue('pluginsToolbarTextColor', value),
             })
           ),
-          h('h3', { className: 'dfy-studio-subhead' }, t('leftFeaturePages.automation')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'automationPage' }, t('leftFeaturePages.automation')),
           h(FieldRow, { label: t('leftFeaturePages.background'), hint: t('leftFeaturePages.backgroundHint') },
             h(ColorField, {
               t,
@@ -9216,7 +9228,7 @@ ${settings.sessionHoverMetaColor ? `body div:has(> [class*="_hoverContent"]):has
               onChange: (value) => setTopValue('automationPageBgBlur', value),
             })
           ),
-          h('h3', { className: 'dfy-studio-subhead' }, t('leftFeaturePages.automationControls')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'automationControls' }, t('leftFeaturePages.automationControls')),
           h('p', { className: 'dfy-studio-hint' }, t('leftFeaturePages.automationControlsHint')),
           h(FieldRow, { label: t('leftFeaturePages.controlBackground'), hint: t('leftFeaturePages.controlBackgroundHint') },
             h(ColorField, {
@@ -9272,7 +9284,7 @@ ${settings.sessionHoverMetaColor ? `body div:has(> [class*="_hoverContent"]):has
           assetField('automationSearchClearIcon', assets.automationSearchClearIcon, t('leftFeaturePages.searchClearIcon'), t('leftFeaturePages.controlIconsHint'), 'dfy-studio-icon-preview'),
           assetField('automationMoreIcon', assets.automationMoreIcon, t('leftFeaturePages.moreIcon'), t('leftFeaturePages.controlIconsHint'), 'dfy-studio-icon-preview'),
           assetField('automationRowIcon', assets.automationRowIcon, t('leftFeaturePages.rowIcon'), t('leftFeaturePages.controlIconsHint'), 'dfy-studio-icon-preview'),
-          h('h3', { className: 'dfy-studio-subhead' }, t('leftFeaturePages.more')),
+          h('h3', { className: 'dfy-studio-subhead', 'data-dfy-anchor': 'moreMenu' }, t('leftFeaturePages.more')),
           h(FieldRow, { label: t('leftFeaturePages.background'), hint: t('leftFeaturePages.moreBackgroundHint') },
             h(ColorField, {
               t,
