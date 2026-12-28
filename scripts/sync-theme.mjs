@@ -79,8 +79,15 @@ const assetUrls = {}
 for (const source of sources) {
   const sourcePath = resolve(themeDir, source)
   const bytes = await readFile(sourcePath)
-  const revision = createHash('sha1').update(bytes).digest('hex').slice(0, 12)
   const extension = extname(source)
+  const inlineMime = aiInlineMediaMime.get(extension.toLowerCase())
+  if (inlineMime) {
+    // The package-asset route serves images and fonts only. Inline built-in
+    // video/audio so fresh installs can seed it into IndexedDB as a Blob.
+    assetUrls[source] = `data:${inlineMime};base64,${bytes.toString('base64')}`
+    continue
+  }
+  const revision = createHash('sha1').update(bytes).digest('hex').slice(0, 12)
   const outputName = `${basename(source, extension)}-${revision}${extension}`
   await writeFile(join(assetsDir, outputName), bytes)
   assetUrls[source] = `plugins/${packageName}/assets/${outputName}`
@@ -102,7 +109,12 @@ for (const dirName of aiDirs) {
     await writeFile(join(assetsDir, `ai-${id}-${stem}-${revision}${extension}`), bytes)
   }
 }
-await writeFile(join(themeDir, 'asset-urls.json'), `${JSON.stringify(assetUrls, null, 2)}\n`)
+// Media delivered inline remains available to the client through the embedded
+// BUILTIN_ASSET_URLS map, but is not repeated in the source index file.
+const assetUrlsForFile = Object.fromEntries(Object.entries(assetUrls).filter(
+  ([source]) => !aiInlineMediaMime.has(extname(source).toLowerCase()),
+))
+await writeFile(join(themeDir, 'asset-urls.json'), `${JSON.stringify(assetUrlsForFile, null, 2)}\n`)
 const aiPack = { themes: aiThemes, presets: aiPresets }
 
 const client = await readFile(clientPath, 'utf8')
