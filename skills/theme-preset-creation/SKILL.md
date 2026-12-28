@@ -180,6 +180,19 @@ highlight colours, and verify that the global outline reaches them. Dark
 conversation text is risky because it can disappear against dark cards; if the
 backdrop is inherently dark, use a light conversation colour instead.
 
+
+## Left feature pages and More menu
+
+The preset exposes separate background controls for the surfaces opened from the
+left sidebar: `pluginsPageBg`, `pluginsPageBgOpacity`, and `pluginsPageBgBlur`;
+`automationPageBg`, `automationPageBgOpacity`, and `automationPageBgBlur`; and
+`moreMenuBg`, `moreMenuBgOpacity`, and `moreMenuBgBlur`. Leave the page background
+colors empty to follow the theme main background; `pluginsPageBgOpacity: -1`
+follows the main-area panel opacity, while the automation page defaults to 100%.
+The More menu defaults to `#303136` at 64% with a 40px blur. Only diverge from
+these defaults when it improves readability; check the Plugins page, Automation
+page, and the More menu after changing them.
+
 ## Character logos
 
 When the theme is centered on a character, make `brandLogo` a Q版/chibi of that

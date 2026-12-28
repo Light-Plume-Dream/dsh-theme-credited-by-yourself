@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "id": "endfield-si",
   "name": "终末地·祀",
   "theme": {
@@ -391,7 +391,16 @@
       "position": "center",
       "autoLength": false,
       "length": 157
-    }
+    },
+    "pluginsPageBg": "",
+    "pluginsPageBgOpacity": -1,
+    "pluginsPageBgBlur": 0,
+    "automationPageBg": "",
+    "automationPageBgOpacity": 100,
+    "automationPageBgBlur": 0,
+    "moreMenuBg": "#303136",
+    "moreMenuBgOpacity": 64,
+    "moreMenuBgBlur": 40
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",

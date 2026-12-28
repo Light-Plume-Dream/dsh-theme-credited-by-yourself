@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "name": "新主题（请修改名称）",
   "theme": {
     "appearance": {
@@ -387,7 +387,16 @@
     "textOutlineEnabled": false,
     "textOutlineColor": "#1c0624",
     "rightSidebarBackgroundBlur": 0,
-    "rightSidebarBackgroundOpacity": -1
+    "rightSidebarBackgroundOpacity": -1,
+    "pluginsPageBg": "",
+    "pluginsPageBgOpacity": -1,
+    "pluginsPageBgBlur": 0,
+    "automationPageBg": "",
+    "automationPageBgOpacity": 100,
+    "automationPageBgBlur": 0,
+    "moreMenuBg": "#303136",
+    "moreMenuBgOpacity": 64,
+    "moreMenuBgBlur": 40
   },
   "assets": {
     "themeBackdrop": "assets/theme-backdrop.webp",

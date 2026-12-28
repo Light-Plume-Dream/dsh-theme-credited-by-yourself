@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 22,
   "id": "cyrene-hsr",
   "name": "星穹铁道·昔涟",
   "theme": {
@@ -391,7 +391,16 @@
       "position": "center",
       "autoLength": false,
       "length": 157
-    }
+    },
+    "pluginsPageBg": "",
+    "pluginsPageBgOpacity": -1,
+    "pluginsPageBgBlur": 0,
+    "automationPageBg": "",
+    "automationPageBgOpacity": 100,
+    "automationPageBgBlur": 0,
+    "moreMenuBg": "#303136",
+    "moreMenuBgOpacity": 64,
+    "moreMenuBgBlur": 40
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",
