@@ -20,9 +20,23 @@ const aiInlineMediaMime = new Map([
   ['.mov', 'video/quicktime'],
   ['.m4v', 'video/mp4'],
 ])
+// Text assets are hashed and copied verbatim. Git on Windows may check them out
+// with CRLF, so normalize their line endings before hashing to keep asset names
+// and the generated client.js identical on every platform.
+const textAssetExtensions = new Set(['.svg', '.css', '.js', '.mjs', '.json', '.txt', '.md', '.html', '.xml'])
 
-const pack = JSON.parse(await readFile(join(themeDir, 'builtin-themes.json'), 'utf8'))
-const customCss = await readFile(join(themeDir, 'theme-custom.css'), 'utf8')
+async function readText(filePath) {
+  return (await readFile(filePath, 'utf8')).replace(/^\uFEFF/u, '').replace(/\r\n?/gu, '\n')
+}
+
+async function readAssetBytes(filePath) {
+  const bytes = await readFile(filePath)
+  if (!textAssetExtensions.has(extname(filePath).toLowerCase())) return bytes
+  return Buffer.from(bytes.toString('utf8').replace(/\r\n?/gu, '\n'), 'utf8')
+}
+
+const pack = JSON.parse(await readText(join(themeDir, 'builtin-themes.json')))
+const customCss = await readText(join(themeDir, 'theme-custom.css'))
 const sources = [...new Set(Object.values(pack.themes || {}).flatMap((theme) => Object.values(theme.assets || {})))].sort()
 
 const aiRoot = join(themeDir, 'ai-presets')
@@ -41,7 +55,7 @@ try {
 for (const dirName of aiDirs) {
   const directory = join(aiRoot, dirName)
   const manifestPath = join(directory, 'theme.json')
-  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
+  const manifest = JSON.parse(await readText(manifestPath))
   const id = typeof manifest.id === 'string' && manifest.id ? manifest.id : dirName
   if (!/^[a-z0-9][a-z0-9-]*$/u.test(id)) throw new Error(`Invalid AI theme id: ${id}`)
   const key = `ai:${id}`
@@ -50,7 +64,7 @@ for (const dirName of aiDirs) {
     if (typeof source !== 'string' || source === '') continue
     const sourcePath = resolve(directory, source)
     if (!sourcePath.startsWith(directory + sep)) throw new Error(`AI theme asset escapes its folder: ${directory}/${source}`)
-    const bytes = await readFile(sourcePath)
+    const bytes = await readAssetBytes(sourcePath)
     const revision = createHash('sha1').update(bytes).digest('hex').slice(0, 12)
     const extension = extname(source)
     const stem = basename(source, extension).replace(/[^A-Za-z0-9._-]+/gu, '-')
@@ -78,7 +92,7 @@ for (const name of await readdir(assetsDir)) await unlink(join(assetsDir, name))
 const assetUrls = {}
 for (const source of sources) {
   const sourcePath = resolve(themeDir, source)
-  const bytes = await readFile(sourcePath)
+  const bytes = await readAssetBytes(sourcePath)
   const extension = extname(source)
   const inlineMime = aiInlineMediaMime.get(extension.toLowerCase())
   if (inlineMime) {
@@ -95,13 +109,13 @@ for (const source of sources) {
 // AI package assets are written after the built-in cleanup so they are not removed.
 for (const dirName of aiDirs) {
   const directory = join(aiRoot, dirName)
-  const manifest = JSON.parse(await readFile(join(directory, 'theme.json'), 'utf8'))
+  const manifest = JSON.parse(await readText(join(directory, 'theme.json')))
   const id = typeof manifest.id === 'string' && manifest.id ? manifest.id : dirName
   for (const source of Object.values(manifest.assets || {})) {
     if (typeof source !== 'string' || source === '') continue
     const sourcePath = resolve(directory, source)
     if (!sourcePath.startsWith(directory + sep)) throw new Error(`AI theme asset escapes its folder: ${directory}/${source}`)
-    const bytes = await readFile(sourcePath)
+    const bytes = await readAssetBytes(sourcePath)
     const extension = extname(source)
     if (aiInlineMediaMime.has(extension.toLowerCase())) continue
     const stem = basename(source, extension).replace(/[^A-Za-z0-9._-]+/gu, '-')
@@ -117,7 +131,7 @@ const assetUrlsForFile = Object.fromEntries(Object.entries(assetUrls).filter(
 await writeFile(join(themeDir, 'asset-urls.json'), `${JSON.stringify(assetUrlsForFile, null, 2)}\n`)
 const aiPack = { themes: aiThemes, presets: aiPresets }
 
-const client = await readFile(clientPath, 'utf8')
+const client = await readText(clientPath)
 const start = client.indexOf('    // Generated from theme/builtin-themes.json')
 const end = client.indexOf('    const DICT = {', start)
 if (start < 0 || end < 0) throw new Error('client.js embedded theme block markers were not found')

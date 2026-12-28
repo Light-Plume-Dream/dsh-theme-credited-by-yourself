@@ -10,6 +10,60 @@ window.__ModuleLoader__.load({
     const STORAGE_KEY = 'dafeiyu-studio:settings:v1'
     const PRESET_STORAGE_KEY = 'dafeiyu-studio:presets:v1'
     const THEME_STORAGE_KEY = 'dafeiyu-studio:themes:v1'
+    // Keep this in sync with BUILTIN_THEME_PACK.version whenever bundled defaults change.
+    const BUILTIN_DEFAULTS_VERSION = 7
+    // Each entry is [field path, previous bundled default, new bundled default].
+    // A stored value is migrated only while it still equals the previous
+    // default; explicit user customizations are preserved.
+    const BUILTIN_PRESET_DEFAULT_MIGRATIONS = {
+      // Versions 4 and 5 only added new fields, which fillMissingFields seeds.
+      3: {
+        '大肥鱼·深海工坊': [
+          ['accountMenuBg', '', '#3381bb'],
+          ['accountMenuBgBlur', 40, 4],
+          ['accountMenuBgOpacity', 70, 7],
+          ['backgroundMotion', false, true],
+          ['beautifyAdjustMode', true, false],
+          ['dynamicBackdropVolume', 0, 40],
+          ['settingsCardOpacity', 5, 9],
+          ['taskPanelBg', '', '#3a86c2'],
+          ['taskPanelBgBlur', 40, 12],
+          ['taskPanelBgOpacity', 100, 21],
+          ['thinking.iconFrame', false, true],
+          ['thinking.iconShape', 'square', 'circle'],
+          ['uiColors.backgroundJobsTitleColor', '', '#f8e45c'],
+          ['uiColors.composerPlusBg', '', '#3a86c2'],
+          ['uiColors.composerPlusIcon', '', '#f8e45c'],
+          ['uiColors.environmentFileIconColor', '', '#f8e45c'],
+          ['uiColors.environmentFileTimeColor', '', '#f8e45c'],
+          ['uiColors.environmentTitleColor', '', '#f8e45c'],
+          ['uiColors.sentMessageActionColor', '', '#f8e45c'],
+          ['uiColors.sentMessageTimeColor', '', '#f6d32d'],
+          ['userNameplate.enabled', true, false],
+          ['workspaceHeaderColors.add', '', '#e8f1fc'],
+          ['workspaceHeaderColors.search', '', '#f6faff'],
+          ['workspaceHeaderColors.title', '', '#e5bb66'],
+          ['workspaceHeaderColors.viewOptions', '', '#f6faff'],
+        ],
+      },
+      6: {
+        '大肥鱼·深海工坊': [
+          ['automationPageBgOpacity', 100, 9],
+        ],
+      },
+      7: {
+        '大肥鱼·深海工坊': [
+          ['beautifyAdjustMode', false, true],
+        ],
+      },
+    }
+    const BUILTIN_THEME_DEFAULT_MIGRATIONS = {
+      3: {
+        '大肥鱼·深海工坊': [
+          ['appearance.hero.headline', '大肥鱼 · 深海工坊', '大肥鱼最最～最喜欢主人了～'],
+        ],
+      },
+    }
     const DEFAULT_THEME_KEY = '大肥鱼·深海工坊'
     const BUILTIN_ORIGINAL_KEY = '原版黑色'
     const BUILTIN_PARCHMENT_KEY = '暖纸'
@@ -70,6 +124,7 @@ window.__ModuleLoader__.load({
       'userNameplateImage',
       'userNameFont',
       'globalFont',
+      'deliverableCardFont',
       'settingsNavAccountIcon',
       'settingsNavGeneralIcon',
       'settingsNavModelsIcon',
@@ -842,6 +897,19 @@ window.__ModuleLoader__.load({
         'changedFiles.opacityHint': '调整主对话里「已编辑 N 个文件」卡片的底色；文字保持不透明。',
         'changedFiles.blur': '卡片背景模糊',
         'changedFiles.blurHint': '拖动调整卡片背景模糊强度；0 表示关闭。',
+        'deliverableCards.title': '交付文件卡片',
+        'deliverableCards.hint': '自定义「已编辑文件卡片」下方展示的交付文件预览卡，包括文件名、说明与操作按钮。',
+        'deliverableCards.background': '卡片背景颜色',
+        'deliverableCards.backgroundHint': '留空时跟随当前主题卡片底色。',
+        'deliverableCards.opacity': '卡片背景不透明度',
+        'deliverableCards.opacityHint': '调整卡片底色透明度；文字保持不透明，0 表示完全透明。',
+        'deliverableCards.blur': '卡片背景模糊',
+        'deliverableCards.blurHint': '调整卡片背景模糊强度；0 表示关闭。',
+        'deliverableCards.text': '卡片文字颜色',
+        'deliverableCards.textHint': '留空时跟随主题或全局文字颜色。',
+        'deliverableCards.font': '卡片字体文件',
+        'deliverableCards.fontHint': '上传 .ttf / .otf / .woff / .woff2 字体并应用到交付文件卡片；留空时跟随 DSH 或全局字体。',
+        'deliverableCards.fontSample': '交付文件字体 Aa 汉字',
         'badge.title': '铭牌样式',
         'badge.image': '铭牌背景图片',
         'badge.imageHint': '上传后使用这张图片作为铭牌背景；现有的铭牌框、铭牌背景色和月牙雕纹会停用，文字与字体仍保留。清除后恢复原有样式。',
@@ -1410,6 +1478,19 @@ window.__ModuleLoader__.load({
         'changedFiles.opacityHint': 'Changes the background of the “Edited N files” card in the conversation; text stays opaque.',
         'changedFiles.blur': 'Card background blur',
         'changedFiles.blurHint': 'Adjust the card’s background blur; 0 turns it off.',
+        'deliverableCards.title': 'Delivered-file cards',
+        'deliverableCards.hint': 'Customize the delivered-file preview cards shown below the changed-files card, including file names, descriptions, and action buttons.',
+        'deliverableCards.background': 'Card background color',
+        'deliverableCards.backgroundHint': 'Leave empty to follow the current theme card fill.',
+        'deliverableCards.opacity': 'Card background opacity',
+        'deliverableCards.opacityHint': 'Adjusts the card background transparency; text stays opaque, 0 makes it fully transparent.',
+        'deliverableCards.blur': 'Card background blur',
+        'deliverableCards.blurHint': 'Adjust the card background blur; 0 turns it off.',
+        'deliverableCards.text': 'Card text color',
+        'deliverableCards.textHint': 'Leave empty to follow the theme or global text color.',
+        'deliverableCards.font': 'Card font file',
+        'deliverableCards.fontHint': 'Upload a .ttf / .otf / .woff / .woff2 font for delivered-file cards; leave empty to follow DSH or the global font.',
+        'deliverableCards.fontSample': 'Delivered-file font Aa 汉字',
         'badge.title': 'Nameplate style',
         'badge.image': 'Nameplate background image',
         'badge.imageHint': 'When uploaded, this image becomes the nameplate background; the existing nameplate frame, background color, and crescent carving are disabled, while the text and font remain. Clear it to restore the old style.',
@@ -1624,6 +1705,10 @@ window.__ModuleLoader__.load({
       settingsInputBgBlur: 0,
       changedFilesOpacity: 100,
       changedFilesBlur: 0,
+      deliverableCardBg: '',
+      deliverableCardBgOpacity: 100,
+      deliverableCardBgBlur: 0,
+      deliverableCardTextColor: '',
       userBubbleOpacity: 100,
       composerBorderColor: '#deba75',
       composerBorderOpacity: 0,
@@ -1836,6 +1921,10 @@ window.__ModuleLoader__.load({
         settingsInputBgBlur: clampNumber(input.settingsInputBgBlur, 0, 24, 0),
         changedFilesOpacity: clampNumber(input.changedFilesOpacity, 0, 100, 100),
         changedFilesBlur: clampNumber(input.changedFilesBlur, 0, 24, 0),
+        deliverableCardBg: isHexColor(input.deliverableCardBg) ? input.deliverableCardBg : '',
+        deliverableCardBgOpacity: clampNumber(input.deliverableCardBgOpacity, 0, 100, 100),
+        deliverableCardBgBlur: clampNumber(input.deliverableCardBgBlur, 0, 24, 0),
+        deliverableCardTextColor: isHexColor(input.deliverableCardTextColor) ? input.deliverableCardTextColor : '',
         userBubbleOpacity: clampNumber(input.userBubbleOpacity, 0, 100, 100),
         composerBorderColor: isHexColor(input.composerBorderColor)
           ? input.composerBorderColor
@@ -2113,6 +2202,40 @@ window.__ModuleLoader__.load({
       return output
     }
 
+    function nestedFieldValue(target, path) {
+      return path.split('.').reduce((value, part) => (
+        value && typeof value === 'object' && !Array.isArray(value) ? value[part] : undefined
+      ), target)
+    }
+
+    function withNestedFieldValue(input, path, value) {
+      const parts = path.split('.')
+      const root = input && typeof input === 'object' && !Array.isArray(input) ? { ...input } : {}
+      let cursor = root
+      for (const part of parts.slice(0, -1)) {
+        const current = cursor[part]
+        cursor[part] = current && typeof current === 'object' && !Array.isArray(current) ? { ...current } : {}
+        cursor = cursor[part]
+      }
+      cursor[parts[parts.length - 1]] = value
+      return root
+    }
+
+    function migrateBuiltinDefaults(input, table, themeKey, storedVersion) {
+      if (storedVersion >= BUILTIN_DEFAULTS_VERSION) return input
+      let next = input
+      for (let version = storedVersion + 1; version <= BUILTIN_DEFAULTS_VERSION; version += 1) {
+        const changes = table[version] && table[version][themeKey]
+        if (!Array.isArray(changes)) continue
+        for (const [path, previousDefault, nextDefault] of changes) {
+          const current = nestedFieldValue(next, path)
+          if (current === undefined || JSON.stringify(current) !== JSON.stringify(previousDefault)) continue
+          next = withNestedFieldValue(next, path, cloneJson(nextDefault))
+        }
+      }
+      return next
+    }
+
     function loadThemeStore() {
       let stored = null
       try {
@@ -2120,6 +2243,9 @@ window.__ModuleLoader__.load({
       } catch (error) {
         console.warn('[dafeiyu-studio] could not read theme presets', error)
       }
+      const storedDefaultsVersion = stored && Number.isInteger(stored.builtinDefaultsVersion)
+        ? stored.builtinDefaultsVersion
+        : 0
       const themes = {}
       if (stored && stored.themes && typeof stored.themes === 'object') {
         for (const [key, value] of Object.entries(stored.themes)) {
@@ -2132,7 +2258,9 @@ window.__ModuleLoader__.load({
         if (!themes[themeKey]) {
           themes[themeKey] = builtIn
         } else if (themes[themeKey].builtIn) {
-          themes[themeKey] = normalizeThemeRecord(themeKey, fillMissingFields(themes[themeKey], builtIn))
+          let merged = fillMissingFields(themes[themeKey], builtIn)
+          merged = migrateBuiltinDefaults(merged, BUILTIN_THEME_DEFAULT_MIGRATIONS, themeKey, storedDefaultsVersion)
+          themes[themeKey] = normalizeThemeRecord(themeKey, merged)
           if (!themes[themeKey].customCss && builtIn.customCss) {
             themes[themeKey].customCss = builtIn.customCss
           }
@@ -2183,6 +2311,9 @@ window.__ModuleLoader__.load({
       }
       const presets = {}
       const storedVersion = parsed && Number.isInteger(parsed.version) ? parsed.version : 0
+      const storedDefaultsVersion = parsed && Number.isInteger(parsed.builtinDefaultsVersion)
+        ? parsed.builtinDefaultsVersion
+        : 0
       if (parsed && parsed.presets && typeof parsed.presets === 'object') {
         for (const [rawKey, value] of Object.entries(parsed.presets)) {
           const key = canonicalThemeKey(rawKey)
@@ -2193,6 +2324,9 @@ window.__ModuleLoader__.load({
           if (!presets[key]) {
             const builtIn = BUILTIN_THEME_PACK.workshopPresets && BUILTIN_THEME_PACK.workshopPresets[key]
             let candidate = builtIn ? fillMissingFields(value, builtIn) : value
+            if (builtIn) {
+              candidate = migrateBuiltinDefaults(candidate, BUILTIN_PRESET_DEFAULT_MIGRATIONS, key, storedDefaultsVersion)
+            }
             if (builtIn && storedVersion < PRESET_STORE_VERSION) {
               candidate = {
                 ...candidate,
@@ -2289,6 +2423,7 @@ window.__ModuleLoader__.load({
         userNameFont: null,
         userNameplateImage: null,
         globalFont: null,
+        deliverableCardFont: null,
         settingsNavAccountIcon: null,
         settingsNavGeneralIcon: null,
         settingsNavModelsIcon: null,
@@ -2310,6 +2445,7 @@ window.__ModuleLoader__.load({
       try {
         localStorage.setItem(PRESET_STORAGE_KEY, JSON.stringify({
           version: PRESET_STORE_VERSION,
+          builtinDefaultsVersion: BUILTIN_DEFAULTS_VERSION,
           activeThemeKey: state.activeThemeKey,
           presets: state.presets,
         }))
@@ -2322,6 +2458,7 @@ window.__ModuleLoader__.load({
       try {
         localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify({
           version: 1,
+          builtinDefaultsVersion: BUILTIN_DEFAULTS_VERSION,
           activeThemeKey: state.activeThemeKey,
           assetSeedVersion: state.assetSeedVersion,
           hiddenAiThemes: [...(state.hiddenAiThemes || [])],
@@ -2676,6 +2813,7 @@ window.__ModuleLoader__.load({
         userNameFont: null,
         userNameplateImage: null,
         globalFont: null,
+        deliverableCardFont: null,
         settingsNavAccountIcon: null,
         settingsNavGeneralIcon: null,
         settingsNavModelsIcon: null,
@@ -2748,6 +2886,7 @@ window.__ModuleLoader__.load({
         userNameFont: null,
         userNameplateImage: null,
         globalFont: null,
+        deliverableCardFont: null,
         settingsNavAccountIcon: null,
         settingsNavGeneralIcon: null,
         settingsNavModelsIcon: null,
@@ -2806,10 +2945,11 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function themeVariableCss(variables) {
+    function themeVariableCss(variables, forceDarkPalette = false) {
       const shared = []
       const light = []
       const dark = []
+      const forced = []
       const safe = (value) => typeof value === 'string' && !/[;{}]|<\/style/i.test(value)
       for (const [name, value] of Object.entries(variables || {})) {
         if (!/^--[A-Za-z0-9_-]+$/.test(name)) continue
@@ -2818,12 +2958,22 @@ window.__ModuleLoader__.load({
         } else if (value && typeof value === 'object') {
           if (safe(value.light)) light.push(`${name}: ${value.light} !important`)
           if (safe(value.dark)) dark.push(`${name}: ${value.dark} !important`)
+          if (forceDarkPalette) {
+            const preferred = safe(value.dark) ? value.dark : (safe(value.light) ? value.light : '')
+            if (preferred) forced.push(`${name}: ${preferred} !important`)
+          }
         }
       }
       let css = ''
       if (shared.length) css += `body {\n${shared.map((line) => `  ${line};`).join('\n')}\n}\n`
-      if (light.length) css += `body:not([data-ds-dark-theme]) {\n${light.map((line) => `  ${line};`).join('\n')}\n}\n`
-      if (dark.length) css += `body[data-ds-dark-theme] {\n${dark.map((line) => `  ${line};`).join('\n')}\n}\n`
+      if (forceDarkPalette) {
+        // Artwork-backed themes stay on their dark palette even when the host
+        // prefers light mode; otherwise light label tokens vanish on the art.
+        if (forced.length) css += `body:not([data-ds-dark-theme]), body[data-ds-dark-theme] {\n${forced.map((line) => `  ${line};`).join('\n')}\n}\n`
+      } else {
+        if (light.length) css += `body:not([data-ds-dark-theme]) {\n${light.map((line) => `  ${line};`).join('\n')}\n}\n`
+        if (dark.length) css += `body[data-ds-dark-theme] {\n${dark.map((line) => `  ${line};`).join('\n')}\n}\n`
+      }
       if (variables && variables['--dsw-alias-bg-base']) css += 'body { background-color: var(--dsw-alias-bg-base); }\n'
       return css
     }
@@ -2934,11 +3084,29 @@ body::before {
       const theme = activeThemeRecord()
       if (!theme) return ''
       const backdrop = activeBackdropSelection()
+      const hasImageBackdrop = Boolean(
+        (theme.assets && (theme.assets.themeBackdrop || theme.assets.themeBackdropDynamic))
+        || (state.assets.themeBackdrop && state.assets.themeBackdrop.url)
+        || (state.assets.themeBackdropDynamic && state.assets.themeBackdropDynamic.url),
+      )
+      // Plugin Manager is a stock DSH page rather than part of this workshop's
+      // own markup. Give it a translucent themed sheet so long descriptions stay
+      // legible over the artwork.
+      const pluginPanelSurfaceCss = hasImageBackdrop
+        ? `
+body [data-plugin-panel] {
+  background-color: color-mix(in srgb, var(--dsw-alias-bg-base) 86%, transparent) !important;
+  -webkit-backdrop-filter: blur(2px) saturate(1.05);
+  backdrop-filter: blur(2px) saturate(1.05);
+}
+`
+        : ''
       const parts = [
-        themeVariableCss(theme.appearance.variables),
+        themeVariableCss(theme.appearance.variables, hasImageBackdrop),
         themeBackdropCss(theme, backdrop.imageUrl, backdrop.videoActive || backdrop.animatedImageActive),
         themeHeroCss(theme),
         typeof theme.customCss === 'string' ? theme.customCss : '',
+        pluginPanelSurfaceCss,
       ]
       return parts.filter((part) => part && part.trim()).join('\n')
     }
@@ -3174,6 +3342,38 @@ body [data-changed-files] {
       if (changedFilesBorder) {
         css += `\nbody [data-changed-files] { border-color: ${changedFilesBorder} !important; }`
       }
+      const deliverableCardBg = isHexColor(settings.deliverableCardBg) ? settings.deliverableCardBg : ''
+      const deliverableCardOpacity = settings.deliverableCardBgOpacity
+      if (deliverableCardBg || deliverableCardOpacity < 100) {
+        const fill = deliverableCardBg || 'var(--dsw-alias-card-fill)'
+        const hover = deliverableCardBg || 'var(--dsw-alias-card-fill-hover)'
+        css += `
+body [data-presented-file] {
+  --deliverable-fill: color-mix(in srgb, ${fill} ${deliverableCardOpacity}%, transparent) !important;
+  --deliverable-hover: color-mix(in srgb, ${hover} ${deliverableCardOpacity}%, transparent) !important;
+  background-color: color-mix(in srgb, ${fill} ${deliverableCardOpacity}%, transparent) !important;
+}
+body [data-presented-file]:hover {
+  background-color: color-mix(in srgb, ${hover} ${deliverableCardOpacity}%, transparent) !important;
+}
+`
+      }
+      const deliverableCardBlur = settings.deliverableCardBgBlur
+      if (deliverableCardBlur > 0) {
+        css += `\nbody [data-presented-file] { -webkit-backdrop-filter: blur(${deliverableCardBlur}px) saturate(1.15); backdrop-filter: blur(${deliverableCardBlur}px) saturate(1.15); }`
+      }
+      const deliverableCardTextColor = isHexColor(settings.deliverableCardTextColor) ? settings.deliverableCardTextColor : ''
+      if (deliverableCardTextColor) {
+        css += `
+body [data-presented-file],
+body [data-presented-file] [class*="fileName"],
+body [data-presented-file] [class*="secondaryText"],
+body [data-presented-file] [class*="previewHint"],
+body [data-presented-file] [data-presented-description]:not([data-error="true"]) {
+  color: ${deliverableCardTextColor} !important;
+}
+`
+      }
 
       const composerPlusBase = "body [data-composer-card] button[class*='add'], body [data-composer-card] button:has(> svg[data-icon='dsw-icon-plus-outline-medium'])"
       const composerPlusHover = "body [data-composer-card] button[class*='add']:hover:not(:disabled), body [data-composer-card] button[class*='add']:active:not(:disabled)"
@@ -3374,13 +3574,17 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
       return css
     }
 
-    const BUILTIN_ASSET_SEED_VERSION = 8
+    const BUILTIN_ASSET_SEED_VERSION = 9
     const BUILTIN_ASSET_REFRESH_SIZES = {
       'settings-background.webp': 338144,
       'theme-logo.webp': 195696,
       'status-smile-dynamic.webp': 298940,
       'composer-sending-dizzy.webp': 260292,
       'composer-stop-thinking.webp': 180416,
+    }
+    const BUILTIN_ASSET_REPLACED_SOURCES = {
+      // Intermediate locally generated logo must yield to the official upstream asset.
+      'theme-logo.webp': { name: 'theme-logo-animated.webp', size: 377058 },
     }
 
     async function seedBuiltinThemeAssets() {
@@ -3395,8 +3599,11 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
           try {
             const existing = await dbGet(dbKey)
             const refreshSize = BUILTIN_ASSET_REFRESH_SIZES[sourceName]
-            const refreshExisting = existing && existing.blob instanceof Blob && refreshSize !== undefined
-              && (existing.name === sourceName || existing.blob.size === refreshSize)
+            const replaced = BUILTIN_ASSET_REPLACED_SOURCES[sourceName]
+            const refreshExisting = existing && existing.blob instanceof Blob && (
+              (refreshSize !== undefined && (existing.name === sourceName || existing.blob.size === refreshSize))
+              || (replaced && existing.name === replaced.name && existing.blob.size === replaced.size)
+            )
             if (existing && existing.blob instanceof Blob && !refreshExisting) continue
             const reference = BUILTIN_ASSET_URLS[sourceName]
             if (!reference) continue
@@ -3622,6 +3829,8 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   position: relative;
   display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
   width: var(--dfy-status-icon-height, 40px);
   height: var(--dfy-status-icon-height, 40px);
   box-sizing: border-box;
@@ -3630,6 +3839,9 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
 }
 .dfy-theme-status-avatar.is-circle {
   --dfy-status-avatar-radius: 50%;
+  border-radius: 50% !important;
+  corner-shape: round;
+  corner-shape: round !important;
 }
 .dfy-theme-status-avatar.is-square {
   --dfy-status-avatar-radius: 18%;
@@ -3643,8 +3855,31 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   object-fit: cover;
   border-radius: var(--dfy-status-avatar-radius, 50%);
 }
+.dfy-theme-status-avatar.is-circle > img {
+  border-radius: 50% !important;
+  corner-shape: round;
+  corner-shape: round !important;
+  clip-path: circle(50% at 50% 50%);
+}
+.dfy-theme-status-avatar.is-square > img {
+  border-radius: 18% !important;
+  clip-path: inset(0 round 18%);
+}
 .dfy-theme-status-avatar.is-square > img {
   object-fit: contain;
+}
+.dfy-theme-status-avatar.has-frame:not(.has-custom-frame) > img {
+  object-fit: contain !important;
+}
+.dfy-theme-status-avatar.is-circle.has-frame:not(.has-custom-frame) > img {
+  width: 84% !important;
+  height: 84% !important;
+}
+.dfy-theme-status-avatar.is-square.has-frame:not(.has-custom-frame) > img {
+  width: 76% !important;
+  height: 76% !important;
+  border-radius: 20% !important;
+  clip-path: inset(0 round 20%);
 }
 .dfy-theme-status-avatar.has-frame:not(.has-custom-frame)::after {
   content: '';
@@ -3735,6 +3970,21 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
 }
 .dfy-theme-logo-frame.is-circle > .dfy-theme-brand-mark {
   object-fit: cover !important;
+  border-radius: 50% !important;
+  corner-shape: round;
+  corner-shape: round !important;
+  clip-path: circle(50% at 50% 50%);
+  overflow: hidden !important;
+}
+.dfy-theme-logo-frame.is-circle {
+  border-radius: 50% !important;
+  corner-shape: round;
+  corner-shape: round !important;
+}
+.dfy-theme-logo-frame.is-circle::before {
+  border-radius: 50% !important;
+  corner-shape: round;
+  corner-shape: round !important;
 }
 .dfy-theme-logo-frame.is-square > .dfy-theme-brand-mark {
   object-fit: contain !important;
@@ -3889,6 +4139,24 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   border-radius: var(--dfy-user-avatar-radius, 50%);
   object-fit: cover;
 }
+.dfy-user-avatar-img.is-circle {
+  --dfy-user-avatar-radius: 50%;
+  border-radius: 50% !important;
+  corner-shape: round;
+  corner-shape: round !important;
+}
+.dfy-user-avatar-img.is-circle > img {
+  border-radius: 50% !important;
+  corner-shape: round;
+  corner-shape: round !important;
+  clip-path: circle(50% at 50% 50%);
+  overflow: hidden !important;
+}
+.dfy-user-avatar-img.is-circle::before {
+  border-radius: 50% !important;
+  corner-shape: round;
+  corner-shape: round !important;
+}
 .dfy-user-avatar-img.is-square {
   --dfy-user-avatar-radius: 18%;
 }
@@ -3992,6 +4260,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   padding: 0;
   border: 1px solid color-mix(in srgb, var(--dfy-gold-bright, #f0d59a) 78%, white);
   border-radius: 50%;
+  corner-shape: round;
   background: color-mix(in srgb, var(--dfy-gold, #d9b877) 86%, #0b1c2d 14%);
   color: #fffaf0;
   font: 600 13px/1 var(--dsw-font-family, sans-serif);
@@ -4221,6 +4490,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   padding: 0;
   border: 0.5px solid var(--dsw-alias-border-l2, rgba(158, 196, 232, 0.16));
   border-radius: 50%;
+  corner-shape: round;
   background: var(--dsw-alias-bg-layer-1, #0a1a2b);
   color: var(--dsw-alias-label-secondary, #a5c0df);
   font: inherit;
@@ -4307,6 +4577,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   padding: 2px;
   border: 0;
   border-radius: 999px;
+  corner-shape: round;
   background: transparent;
   cursor: pointer;
 }
@@ -4324,6 +4595,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   width: 40px;
   height: 18px;
   border-radius: 999px;
+  corner-shape: round;
   background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #7e9cbd) 42%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dsw-alias-border-l3, #39546e) 70%, transparent);
   transition: background-color 120ms ease;
@@ -4339,6 +4611,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   height: 14px;
   transform: translate(0, -50%);
   border-radius: 50%;
+  corner-shape: round;
   background: #f7fbff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   transition: transform 120ms ease;
@@ -4515,6 +4788,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   padding: 0 11px 0 7px;
   border: 0.5px solid var(--dsw-alias-border-l3, rgba(158, 196, 232, 0.24));
   border-radius: 999px;
+  corner-shape: round;
   background: var(--dsw-specific-input-major, var(--dsw-alias-bg-layer-1, #0a1a2b));
   color: var(--dsw-alias-label-primary, #eaf3ff);
   font: inherit;
@@ -4528,6 +4802,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   height: 16px;
   border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: 50%;
+  corner-shape: round;
 }
 .dfy-studio-spectrum-trigger:hover {
   border-color: var(--dsw-alias-state-business-primary, #7fc5ff);
@@ -4565,6 +4840,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   box-sizing: border-box;
   border: 2px solid #fff;
   border-radius: 50%;
+  corner-shape: round;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.35);
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -4575,6 +4851,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   margin: 0;
   border: 0;
   border-radius: 999px;
+  corner-shape: round;
   background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
   cursor: pointer;
   appearance: none;
@@ -4583,11 +4860,13 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
 .dfy-studio-hue::-webkit-slider-runnable-track {
   height: 12px;
   border-radius: 999px;
+  corner-shape: round;
   background: transparent;
 }
 .dfy-studio-hue::-moz-range-track {
   height: 12px;
   border-radius: 999px;
+  corner-shape: round;
   background: transparent;
 }
 .dfy-studio-hue::-webkit-slider-thumb {
@@ -4596,6 +4875,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   margin-top: -1px;
   border: 1px solid rgba(0, 0, 0, 0.65);
   border-radius: 50%;
+  corner-shape: round;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   appearance: none;
@@ -4606,6 +4886,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   height: 14px;
   border: 1px solid rgba(0, 0, 0, 0.65);
   border-radius: 50%;
+  corner-shape: round;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
@@ -4620,6 +4901,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   height: 28px;
   border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: 50%;
+  corner-shape: round;
   box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.4);
 }
 .dfy-studio-color-preview output {
@@ -4697,6 +4979,7 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
   height: 14px;
   border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: 50%;
+  corner-shape: round;
   box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.35);
 }
 .dfy-studio-palette-chevron {
@@ -5131,6 +5414,12 @@ body [data-chat-flow] [data-disclosure-row] pre[class*="_body"] {
         css += `\n@font-face { font-family: "DFY Global Font"; src: url(${cssString(globalFont.url)})${format ? ` format(${cssString(format)})` : ''}; font-display: swap; }`
         css += `\nhtml body, html body[data-ds-dark-theme], html body:not([data-ds-dark-theme]) { --dsw-font-family: "DFY Global Font", var(--dsh-font-family-text-default, sans-serif) !important; --dsw-font-family-brand: "DFY Global Font", var(--dsh-font-family-text-default, sans-serif) !important; }`
       }
+      const deliverableFont = state.assets.deliverableCardFont
+      if (deliverableFont && deliverableFont.url) {
+        const format = fontFormatForAsset(deliverableFont)
+        css += `\n@font-face { font-family: "DFY Deliverable Card Font"; src: url(${cssString(deliverableFont.url)})${format ? ` format(${cssString(format)})` : ''}; font-display: swap; }`
+        css += `\nbody [data-presented-file], body [data-presented-file] * { font-family: "DFY Deliverable Card Font", var(--dsw-font-family, var(--dsh-font-family-text-default, sans-serif)) !important; }`
+      }
       const globalFontColor = isHexColor(settings.globalFontColor) ? settings.globalFontColor : ''
       if (globalFontColor) {
         css += `
@@ -5196,11 +5485,13 @@ html body input[type="range"]:not(.dfy-studio-hue) {
 html body input[type="range"]:not(.dfy-studio-hue)::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 999px;
+  corner-shape: round;
   background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #7e9cbd) 42%, transparent);
 }
 html body input[type="range"]:not(.dfy-studio-hue)::-moz-range-track {
   height: 6px;
   border-radius: 999px;
+  corner-shape: round;
   background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #7e9cbd) 42%, transparent);
 }
 html body input[type="range"]:not(.dfy-studio-hue)::-webkit-slider-thumb {
@@ -5211,6 +5502,7 @@ html body input[type="range"]:not(.dfy-studio-hue)::-webkit-slider-thumb {
   margin-top: -7px;
   border: 0 !important;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
   box-shadow: none !important;
 }
@@ -5219,6 +5511,7 @@ html body input[type="range"]:not(.dfy-studio-hue)::-moz-range-thumb {
   height: 20px;
   border: 0 !important;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
   box-shadow: none !important;
 }
@@ -5228,6 +5521,7 @@ html body input[type="range"].dfy-studio-hue::-webkit-slider-thumb {
   margin-top: -4px;
   border: 0 !important;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
   box-shadow: none !important;
 }
@@ -5236,6 +5530,7 @@ html body input[type="range"].dfy-studio-hue::-moz-range-thumb {
   height: 20px;
   border: 0 !important;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--dfy-global-slider-icon) center / contain no-repeat !important;
   box-shadow: none !important;
 }
@@ -5487,6 +5782,7 @@ body [data-composer-card] {
   background-size: cover !important;
   background-repeat: no-repeat !important;
   border-radius: 50% !important;
+  corner-shape: round;
   overflow: hidden !important;
   color: transparent !important;
   opacity: 1 !important;
@@ -5506,6 +5802,7 @@ body [data-composer-card] {
   background-size: cover !important;
   background-repeat: no-repeat !important;
   border-radius: 50% !important;
+  corner-shape: round;
   overflow: hidden !important;
   color: transparent !important;
 }
@@ -8392,6 +8689,7 @@ ${settings.sessionHoverMetaColor ? `body div:has(> [class*="_hoverContent"]):has
       const userNameplateImage = assets.userNameplateImage
       const userNameFont = assets.userNameFont
       const globalFont = assets.globalFont
+      const deliverableCardFont = assets.deliverableCardFont
       const dynamicBackdrop = assets.themeBackdropDynamic
 
       function assetField(key, asset, label, hint, previewClass = 'dfy-studio-bg-preview') {
@@ -10057,6 +10355,57 @@ ${settings.sessionHoverMetaColor ? `body div:has(> [class*="_hoverContent"]):has
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('changedFilesBlur', value),
             })
+          )
+        ),
+        h(StudioCard, { title: t('deliverableCards.title') },
+          h('p', { className: 'dfy-studio-hint' }, t('deliverableCards.hint')),
+          h(FieldRow, { label: t('deliverableCards.background'), hint: t('deliverableCards.backgroundHint') },
+            h(ColorField, {
+              t,
+              label: t('deliverableCards.background'),
+              value: settings.deliverableCardBg,
+              previewColor: 'var(--dsw-alias-card-fill)',
+              allowInherit: true,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('deliverableCardBg', value),
+            })
+          ),
+          h(FieldRow, { label: t('deliverableCards.opacity'), hint: t('deliverableCards.opacityHint') },
+            h(RangeControl, {
+              value: settings.deliverableCardBgOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('deliverableCards.opacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('deliverableCardBgOpacity', value),
+            })
+          ),
+          h(FieldRow, { label: t('deliverableCards.blur'), hint: t('deliverableCards.blurHint') },
+            h(RangeControl, {
+              value: settings.deliverableCardBgBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('deliverableCards.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('deliverableCardBgBlur', value),
+            })
+          ),
+          h(FieldRow, { label: t('deliverableCards.text'), hint: t('deliverableCards.textHint') },
+            h(ColorField, {
+              t,
+              label: t('deliverableCards.text'),
+              value: settings.deliverableCardTextColor,
+              previewColor: 'var(--dsw-alias-label-primary)',
+              allowInherit: true,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('deliverableCardTextColor', value),
+            })
+          ),
+          fontField(
+            'deliverableCardFont',
+            deliverableCardFont,
+            t('deliverableCards.font'),
+            t('deliverableCards.fontHint'),
+            t('deliverableCards.fontSample'),
+            '"DFY Deliverable Card Font", var(--dsw-font-family, var(--dsh-font-family-text-default, sans-serif))',
           )
         ),
         cropTarget ? h(CropDialog, {

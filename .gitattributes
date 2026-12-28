@@ -1,0 +1,19 @@
+# Keep text sources and generated runtime files byte-stable across Windows and
+# Unix checkouts. The sync script hashes theme assets by content.
+* text=auto eol=lf
+
+# Binary media must never be normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.mp4 binary
+*.webm binary
+*.mov binary
+*.m4v binary
