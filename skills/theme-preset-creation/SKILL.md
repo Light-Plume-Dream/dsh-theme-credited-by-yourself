@@ -160,9 +160,14 @@ of the illustration. Do not solve this with `globalFontColor`: the left sidebar
 and environment panel have independent palettes and must stay unchanged.
 
 Check the edited-file status blocks, file cards, code blocks, top conversation
-labels, user message bubble, and copy/action icons after making the change. Dark
-conversation text is risky because it can disappear against those dark cards. If
-the main backdrop is inherently dark, use a light conversation colour instead.
+labels, user message bubble, and copy/action icons after making the change. Also
+check the small metadata rows: image-read filenames, “Completed, duration” turn
+status, written-file names, and the per-turn token usage. These use the secondary
+/ tertiary label tiers, so do not derive those tiers at low alpha (68% or less);
+keep them near full opacity when using a bright highlight colour, and rely on the
+outline for background separation. Dark conversation text is risky because it can
+disappear against dark cards. If the main backdrop is inherently dark, use a light
+conversation colour instead.
 
 ## Character logos
 

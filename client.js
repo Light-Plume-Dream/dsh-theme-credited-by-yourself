@@ -3081,10 +3081,10 @@ body [data-changed-files] {
       if (conversationTextColor) {
         css += `\nbody [data-chat-flow] {
   --dsw-alias-label-primary: ${conversationTextColor} !important;
-  --dsw-alias-label-primary-dimmed: color-mix(in srgb, ${conversationTextColor} 90%, transparent) !important;
-  --dsw-alias-label-secondary: color-mix(in srgb, ${conversationTextColor} 82%, transparent) !important;
-  --dsw-alias-label-tertiary: color-mix(in srgb, ${conversationTextColor} 68%, transparent) !important;
-  --dsw-alias-label-caption: color-mix(in srgb, ${conversationTextColor} 58%, transparent) !important;
+  --dsw-alias-label-primary-dimmed: color-mix(in srgb, ${conversationTextColor} 96%, transparent) !important;
+  --dsw-alias-label-secondary: color-mix(in srgb, ${conversationTextColor} 94%, transparent) !important;
+  --dsw-alias-label-tertiary: color-mix(in srgb, ${conversationTextColor} 90%, transparent) !important;
+  --dsw-alias-label-caption: color-mix(in srgb, ${conversationTextColor} 88%, transparent) !important;
 }`
       }
       if (conversationTextColor && isDarkHexColor(conversationTextColor)) {
