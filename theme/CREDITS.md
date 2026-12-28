@@ -94,6 +94,11 @@
 - 文件：用户提供的 `壁纸-大肥鱼的日常/大肥鱼的日常生活.mp4`（动态壁纸主体，3840×2160，约 20 秒，带声音）及 `preview.gif`（预览）
 - 许可：未随素材附带额外许可文件；本项目仅在用户个人主题中使用该素材，公开再分发前请向原作者确认授权并保留署名。请尊重原作者。
 
+## AI 主题 Logo（Q版角色）
+
+- 「星穹铁道·昔涟」`brandLogo.webp`：Q版昔涟取自社区桌宠项目 [zhang1133546/xilian-codex-pet](https://github.com/zhang1133546/xilian-codex-pet) 的图集，裁取头部/上半身并重新合成圆形主题底牌。该项目说明为个人非商业分享，未随附明确许可文件；角色与原限制归原权利人。仅用于个人主题。
+- 「终末地·祀」`brandLogo.webp`：Q版祀取自社区桌宠项目 [shitianyaa/Si-Avatar](https://github.com/shitianyaa/Si-Avatar)（NOTICE 标注个人、非商业使用；角色权利归鹰角网络）。裁取头部/上半身并合成圆形主题底牌，仅用于个人主题。
+
 ## AI 主题「星穹铁道·昔涟」
 
 - 角色主视觉与壁纸：米哈游《崩坏：星穹铁道》官方角色视觉图（Cyrene splash art），版权归 miHoYo / HoYoverse 所有；经 Pixground 公开页面获取并处理为 WebP：<https://www.pixground.com/wallpapers/p8cEKwjuju/cyrene-honkai-star-rail-4k-wallpaper>。仅作个人界面美化。

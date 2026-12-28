@@ -6,3 +6,5 @@
 - 其他图标、印章、墨迹/金粉装饰、发送/停止按钮和 CSS 叠加为针对本主题绘制；未使用 AI 生图。印章中的「祀」字是对角色视觉母题的 CSS/SVG 手工排版。
 - 字体沿用 Big Fish 母版的 ZCOOL KuaiLe（SIL Open Font License）；母版及字体来源见仓库 `theme/CREDITS.md`。
 - 主题基于「大肥鱼·深海工坊」完整母版改造；使用 `themeBackdropDynamic`，因此启用了动态壁纸，并提供静态回退。
+
+- 品牌 Logo 的 Q 版角色：取自社区桌宠项目 https://github.com/shitianyaa/Si-Avatar（作者 shitianyaa），裁取头部/上半身并合成圆形主题底牌；项目标注个人非商业使用，角色权利归原权利人。

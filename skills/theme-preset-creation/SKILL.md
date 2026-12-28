@@ -163,3 +163,17 @@ Check the edited-file status blocks, file cards, code blocks, top conversation
 labels, user message bubble, and copy/action icons after making the change. Dark
 conversation text is risky because it can disappear against those dark cards. If
 the main backdrop is inherently dark, use a light conversation colour instead.
+
+## Character logos
+
+When the theme is centered on a character, make `brandLogo` a Q版/chibi of that
+character rather than a straight crop of an official close-up portrait. Use a head
+or head-and-shoulders crop so it remains readable at the usual 40–44 px brand size,
+place it on a themed circular badge background, and let the plugin's own logo frame
+and bow overlay finish the badge. The hero image / wallpaper can still use the
+official illustration.
+
+Use an official Q版 asset, the user's own chibi image, or a credited community chibi;
+record the author and source/licence in the theme's `CREDITS.md`. If no usable chibi
+of the character can be sourced, prefer a simple themed emblem over using the wrong
+character. The Big Fish mother template already ships a Q版 logo as an example.
