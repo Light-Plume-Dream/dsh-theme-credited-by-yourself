@@ -151,15 +151,15 @@ chevron icon read clearly against the theme.
 
 ## Conversation text contrast
 
-Check the main conversation against the actual wallpaper. If the main backdrop is
-bright or white, set a dark `conversationTextColor` (for the Cyrene theme this is
-the theme's light-mode label-primary colour, `#2a1740`), and keep
-`sentMessageTimeColor` / `sentMessageActionColor` dark enough to read as well.
-Use `conversationTextColor` for this: do not solve it with `globalFontColor`, as
-the left sidebar and environment panel have independent palettes and should stay
-unchanged. If the main backdrop is dark, use a light conversation colour instead.
+Check the main conversation against the actual wallpaper. For a bright or white
+backdrop, keep a highlight theme colour (for example the Cyrene theme's bright
+pink `#ff9fe8`) instead of switching the whole conversation to dark text. Add a
+fine dark text outline/shadow to the conversation text and a drop-shadow to its
+SVG icons, so the letters and icons stand out over both the bright and dark parts
+of the illustration. Do not solve this with `globalFontColor`: the left sidebar
+and environment panel have independent palettes and must stay unchanged.
 
-Verify that file/code/tool cards with dark surfaces remain readable after changing
-the conversation colour; the plugin maps those dark surfaces back to the theme's
-dark label colours for dark-text mode. Also check the user message bubble and the
-copy/action icons.
+Check the edited-file status blocks, file cards, code blocks, top conversation
+labels, user message bubble, and copy/action icons after making the change. Dark
+conversation text is risky because it can disappear against those dark cards. If
+the main backdrop is inherently dark, use a light conversation colour instead.
