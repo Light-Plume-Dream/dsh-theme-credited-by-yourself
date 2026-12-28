@@ -383,7 +383,9 @@
       "position": "center",
       "autoLength": false,
       "length": 157
-    }
+    },
+    "textOutlineEnabled": false,
+    "textOutlineColor": "#1c0624"
   },
   "assets": {
     "themeBackdrop": "assets/theme-backdrop.webp",

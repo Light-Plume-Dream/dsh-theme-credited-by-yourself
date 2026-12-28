@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-dafeiyu-studio",
-  "version": "1.39.0",
+  "version": "1.40.0",
   "private": true,
   "type": "module",
   "description": "Standalone Big Fish theme plugin with presets, per-element color center and spectrum picker, custom theme creation/deletion, AI-assisted theme preset creation via the theme-preset-creation skill and an in-settings beginner entry, file-based AI theme packages with per-theme assets, collapsible panels, mode/permission suffix switches, Beautify-adjust hover shortcuts inside and outside Settings, area-based settings groups, dynamic wallpapers with frame-aware pause, video volume, first-frame theme-card previews, separate background effects, customizable inline-code colors with RGB inversion, code-block and hover-tooltip colors, adjust buttons above code snippets, workspace-header title color, global text background blocks, per-panel conversation, environment-panel, and session-label colors, settings-panel background opacity, top-view/toolbar/footer/environment colors, global font, global slider thumbs, avatar/nameplate styling, task bar styling, composer border, send-state icons, and settings-entry art.",

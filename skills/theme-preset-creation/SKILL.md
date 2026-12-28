@@ -151,25 +151,26 @@ chevron icon read clearly against the theme.
 
 ## Conversation text contrast
 
-Check the main conversation against the actual wallpaper. For a bright or white
-backdrop, keep a highlight theme colour (for example the Cyrene theme's bright
-pink `#ff9fe8`) instead of switching the whole conversation to dark text. Add a
-fine dark text outline/shadow to the conversation text and a drop-shadow to its
-SVG icons, so the letters and icons stand out over both the bright and dark parts
-of the illustration. Do not solve this with `globalFontColor`: the left sidebar
-and environment panel have independent palettes and must stay unchanged.
+The plugin exposes a global text-outline setting in each preset:
+`textOutlineEnabled` (default false) and `textOutlineColor`. It applies to all
+interface text, not just the main conversation. Enable it when the wallpaper makes
+text hard to separate from the background, and choose an outline colour that
+contrasts with both the text and the wallpaper. When it is disabled, do not add a
+theme-specific text shadow for the main conversation; the switch must remain
+authoritative. Use `conversationTextColor` for the main conversation colour and do
+not use `globalFontColor` to fix it: the left sidebar and environment panel have
+independent palettes and should stay unchanged.
 
-Check the edited-file status blocks, file cards, code blocks, top conversation
-labels, user message bubble, and copy/action icons after making the change. Also
-check the small metadata rows: image-read filenames, “Completed, duration” turn
-status, written-file names, and the per-turn token usage. These use the secondary
-/ tertiary label tiers, so do not derive those tiers at low alpha (68% or less);
-keep them near full opacity when using a bright highlight colour, and rely on the
-outline for background separation. Some DSH descendants (for example buttons and
-spans in the turn-status / usage rows) reset `text-shadow`, so apply the outline to
-`[data-chat-flow] *` with `!important`, not only to the outer conversation container. Dark conversation text is risky because it can
-disappear against dark cards. If the main backdrop is inherently dark, use a light
-conversation colour instead.
+For a bright or white main backdrop, keep a highlight theme colour (for example the
+Cyrene theme's bright pink `#ff9fe8`) instead of switching the whole conversation
+to dark text. Verify the edited-file status blocks, file cards, code blocks, top
+conversation labels, user message bubble, and copy/action icons. Also verify the
+small metadata rows: image-read filenames, “Completed, duration” turn status,
+written-file names, and per-turn token usage. These use the secondary/tertiary
+label tiers; keep them near full opacity (for example 94/90/88 percent) for bright
+highlight colours, and verify that the global outline reaches them. Dark
+conversation text is risky because it can disappear against dark cards; if the
+backdrop is inherently dark, use a light conversation colour instead.
 
 ## Character logos
 
