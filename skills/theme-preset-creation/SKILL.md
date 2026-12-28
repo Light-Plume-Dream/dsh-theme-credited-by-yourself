@@ -165,7 +165,9 @@ check the small metadata rows: image-read filenames, “Completed, duration” t
 status, written-file names, and the per-turn token usage. These use the secondary
 / tertiary label tiers, so do not derive those tiers at low alpha (68% or less);
 keep them near full opacity when using a bright highlight colour, and rely on the
-outline for background separation. Dark conversation text is risky because it can
+outline for background separation. Some DSH descendants (for example buttons and
+spans in the turn-status / usage rows) reset `text-shadow`, so apply the outline to
+`[data-chat-flow] *` with `!important`, not only to the outer conversation container. Dark conversation text is risky because it can
 disappear against dark cards. If the main backdrop is inherently dark, use a light
 conversation colour instead.
 
