@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "activeThemeKey": "大肥鱼·深海工坊",
   "themes": {
     "原版黑色": {
@@ -640,7 +640,7 @@
       },
       "modeShowSuffix": true,
       "accessShowSuffix": true,
-      "beautifyAdjustMode": false,
+      "beautifyAdjustMode": true,
       "userAvatarShape": "circle",
       "userAvatarFrame": true,
       "userAvatarFrameColor": "#d9b877",
