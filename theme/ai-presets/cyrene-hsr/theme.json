@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "id": "cyrene-hsr",
   "name": "星穹铁道·昔涟",
   "theme": {
@@ -400,7 +400,29 @@
     "automationPageBgBlur": 0,
     "moreMenuBg": "#303136",
     "moreMenuBgOpacity": 64,
-    "moreMenuBgBlur": 40
+    "moreMenuBgBlur": 40,
+    "pluginsHeaderBg": "",
+    "pluginsHeaderBgOpacity": 20,
+    "pluginsHeaderBgBlur": 0,
+    "pluginsRefreshLabel": "",
+    "pluginsAddLabel": "",
+    "pluginsToolbarTextColor": "",
+    "automationControlsBg": "",
+    "automationControlsBgOpacity": 20,
+    "automationControlsBgBlur": 0,
+    "automationControlsTextColor": "",
+    "automationNewLabel": "",
+    "automationActiveLabel": "",
+    "automationPausedLabel": "",
+    "automationEndedLabel": "",
+    "automationAllLabel": "",
+    "automationEmptyActionLabel": "",
+    "sessionHoverBg": "",
+    "sessionHoverBgOpacity": 100,
+    "sessionHoverBgBlur": 0,
+    "sessionHoverTitleColor": "",
+    "sessionHoverTextColor": "",
+    "sessionHoverMetaColor": ""
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",

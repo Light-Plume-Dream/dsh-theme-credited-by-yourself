@@ -32,7 +32,7 @@ a lowercase kebab-case `id` and a unique display name. Copy the template, do not
 
 `theme.json` contains:
 
-- `version`: package format version (currently `1`)
+- `version`: package revision number; increment it whenever the package changes so browsers refresh it (the template currently starts at `5`)
 - `name`: user-visible theme name
 - `theme.appearance`: appearance settings (variables, backdrop, brand, hero)
 - `theme.customCss`: the theme's Custom CSS layer
@@ -109,6 +109,11 @@ other Big Fish-specific copy.
   wallpaper; `node scripts/sync-theme.mjs` embeds it into the generated client data because
   the static package-asset route serves images and fonts only. Keep dynamic files reasonably
   small (prefer a 1080p, short loop).
+- The built-in Big Fish default also ships a dynamic brand logo and animated WebP icons
+  for the thinking state and composer send/stop buttons. A new theme must replace those
+  with its own character assets, or leave a deliberate static alternative; do not rely on
+  the Big Fish GIF/WebP files. Package-asset route filenames for images should use PNG,
+  WebP, JPG, or SVG; user uploads may still be GIF, but cannot be shipped as `.gif` defaults.
 
 ## Right sidebar consistency
 
@@ -192,6 +197,28 @@ follows the main-area panel opacity, while the automation page defaults to 100%.
 The More menu defaults to `#303136` at 64% with a 40px blur. Only diverge from
 these defaults when it improves readability; check the Plugins page, Automation
 page, and the More menu after changing them.
+
+The same card now exposes the inner surfaces:
+- `pluginsHeaderBg` / `pluginsHeaderBgOpacity` (20 by default) / `pluginsHeaderBgBlur`
+  control the Plugins page top bar behind the Refresh button;
+- `pluginsRefreshLabel`, `pluginsAddLabel`, and `pluginsToolbarTextColor` customize
+  the Refresh and Add plugin buttons (empty labels keep DSH copy; button fonts follow
+  the global font);
+- `automationControlsBg` / `automationControlsBgOpacity` (20 by default) /
+  `automationControlsBgBlur`, `automationControlsTextColor`, and the
+  `automationNewLabel` / `automationActiveLabel` / `automationPausedLabel` /
+  `automationEndedLabel` / `automationAllLabel` / `automationEmptyActionLabel`
+  fields customize the Automation page control buttons;
+- `automationNewIcon`, `automationNewMoreIcon`, `automationSearchIcon`,
+  `automationSearchClearIcon`, `automationMoreIcon`, and `automationRowIcon` replace
+  the matching button icons;
+- `sessionHoverBg` / `sessionHoverBgOpacity` / `sessionHoverBgBlur` and
+  `sessionHoverTitleColor` / `sessionHoverTextColor` / `sessionHoverMetaColor`
+  control the info card shown while hovering a conversation under a workspace.
+
+These defaults are neutral: leave colors empty and labels empty unless the theme
+needs a specific treatment. The current Big Fish preset uses 9% for
+`automationPageBgOpacity`; other themes keep 100%.
 
 ## Character logos
 

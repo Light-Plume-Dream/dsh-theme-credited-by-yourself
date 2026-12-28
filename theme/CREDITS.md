@@ -39,7 +39,7 @@
 ## 主题合成素材（已应用到 DSH 主题「大肥鱼·深海工坊」）
 
 - `theme-backdrop.webp`：由 [Small-tailqwq/dsh-deep-whale](https://github.com/Small-tailqwq/dsh-deep-whale) 的 `maid-atelier` 素材合成：`maid-atelier-maid-left-v5.webp`、`maid-atelier-maid-right-v7.webp`、`maid-atelier-palace-night-v4.webp`。图片许可 **CC BY-NC-SA 4.0**，署名链：上善无形 → ZipZipPipe → Small-tailqwq；本文件对素材做了合成、缩放和排版修改。
-- `theme-logo.png`：由 `codex-deepseek-pet` 的 Q 版角色图裁切、缩放并加圆环徽章；来源 YunYueSama，遵循「大肥鱼项目署名许可 1.0」。
+- `theme-logo.png`：历史静态 Logo，由 `codex-deepseek-pet` 的 Q 版角色图裁切、缩放并加圆环徽章；来源 YunYueSama，遵循「大肥鱼项目署名许可 1.0」。当前默认 Logo 已改为下方列出的动态版本。
 - `theme-chibi.png`：YunYueSama/codex-deepseek-pet 的 Q 版角色图（透明底）。
 
 这些文件仅用于个人非商业主题；如要公开分发主题或截图中的合成背景，请保留完整署名、许可文本，并遵守 CC BY-NC-SA 的相同方式共享条款。
@@ -77,9 +77,16 @@
 
 - `right-guide-explorer.webp`、`right-guide-terminal.webp`、`right-guide-toolbox.webp`：由用户提供的 `大肥鱼资源管理器.jpg`、`大肥鱼终端.jpg`、`大肥鱼工具箱.jpg` 去除白底、裁切并转换为透明 WebP；图片来源于用户微信保存，原始作者与许可未注明，仅用于当前个人主题，公开分发前请确认原图授权。
 
-## 思考状态与发送按钮动画
+## 当前动态 Logo 与动画图标（公开默认）
 
-- `status-smile.webp`、`composer-stop-rice.webp`、`composer-sending-choked.webp`：由用户提供的 `大肥鱼微笑.gif`、`大肥鱼干饭.gif`、`大肥鱼噎住了.gif` 裁切、缩放、去除水印并转换为动态 WebP。原 GIF 带有 AI 生成标记，来源于用户微信保存；原始作者与许可未注明，仅用于当前个人主题，公开分发前请确认原图授权。
+- `theme-logo.webp`：由用户提供的 `大肥鱼微笑.gif` 转换为动态 WebP，作为当前「大肥鱼·深海工坊」的默认品牌 Logo；保留原 GIF 的 AI 生成标记与来源信息。
+- `status-smile-dynamic.webp`：由用户提供的 `大肥鱼干饭-去背景.webp` 作为思考状态头像；保留动画。
+- `composer-sending-dizzy.webp`：由用户提供的 `大肥鱼dizzy.gif` 转换为动态 WebP，作为发送中状态图标。
+- `composer-stop-thinking.webp`：由用户提供的 `大肥鱼thinking.gif` 转换为动态 WebP，作为停止 / 思考中状态图标。
+
+上述 GIF / 动态 WebP 来源于用户微信保存的生成素材，原文件带有 AI 生成标记；原始作者与许可未注明，仅用于当前个人主题，公开分发前请确认原图授权。DSH 的静态包资源路由不提供 `.gif`，所以公开默认使用动态 WebP；用户自行上传 GIF 时仍保留原始 GIF。
+
+历史版本保留在 `theme/` 目录中的静态 Logo `theme-logo.png`，以及旧版 128px 动画图标 `status-smile.webp`、`composer-sending-choked.webp`、`composer-stop-rice.webp` 不再被当前默认预设引用；它们分别来自用户提供的 `大肥鱼微笑.gif`、`大肥鱼噎住了.gif`、`大肥鱼干饭.gif` 等素材，原许可说明同上。
 
 
 ## 全局滑动条圆钮
