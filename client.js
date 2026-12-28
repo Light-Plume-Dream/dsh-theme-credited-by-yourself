@@ -946,6 +946,18 @@ window.__ModuleLoader__.load({
         'leftSidebar.hint': '左侧栏文案、图标、工作区标题栏与「更多」按钮颜色统一放在这里。',
         'leftFeaturePages.title': '左侧功能页面',
         'leftFeaturePages.hint': '分别调整左侧栏「插件」「自动化任务」页面，以及「更多」菜单的背景颜色、不透明度和背景模糊。',
+        'titlebar.title': '桌面标题栏',
+        'titlebar.hint': '仅 Windows / Linux 桌面端生效：调整桌面应用最顶部一行（「应用」「编辑」菜单和窗口控制按钮所在区域）的背景与按钮颜色，修改后立即生效。Windows 的最小化 / 全屏 / 关闭按钮由系统绘制，统一使用「窗口按钮颜色」；Linux 的自绘窗口按钮同样受控。',
+        'titlebar.background': '标题栏背景颜色',
+        'titlebar.backgroundHint': '留空时跟随当前主题的侧栏背景色。',
+        'titlebar.opacity': '标题栏背景不透明度',
+        'titlebar.opacityHint': '默认 100%；降低后标题栏下方的内容或主题背景会透出。',
+        'titlebar.blur': '标题栏背景模糊',
+        'titlebar.blurHint': '模糊标题栏后面的内容；通常需要配合低于 100% 的不透明度才能看到效果。',
+        'titlebar.menuTextColor': '「应用 / 编辑」文字颜色',
+        'titlebar.menuTextColorHint': '留空时跟随主题文字颜色；悬停时也使用该颜色。',
+        'titlebar.windowButtonColor': '窗口按钮颜色',
+        'titlebar.windowButtonColorHint': 'Windows 上控制最小化、全屏 / 还原和关闭按钮的系统图标颜色；Linux 上控制自绘窗口按钮的文字颜色。留空时跟随主题。',
         'leftFeaturePages.plugins': '插件页面',
         'leftFeaturePages.automation': '自动化任务页面',
         'leftFeaturePages.more': '更多菜单',
@@ -1527,6 +1539,18 @@ window.__ModuleLoader__.load({
         'leftSidebar.hint': 'Sidebar wording, icons, workspace header, and the More button color are grouped here.',
         'leftFeaturePages.title': 'Left feature pages',
         'leftFeaturePages.hint': 'Adjust the background color, opacity, and blur of the sidebar Plugins and Automation pages and the More menu separately.',
+        'titlebar.title': 'Desktop title bar',
+        'titlebar.hint': 'Desktop only (Windows / Linux): adjust the background and button colors of the topmost desktop row (the Application / Edit menus and the window controls); changes apply immediately. Windows draws Minimize / Maximize / Close natively and uses Window button color for all three; Linux self-drawn controls are controlled too.',
+        'titlebar.background': 'Title bar background',
+        'titlebar.backgroundHint': 'Leave empty to follow the current theme’s sidebar background.',
+        'titlebar.opacity': 'Title bar background opacity',
+        'titlebar.opacityHint': 'Defaults to 100%; lower values reveal the content or theme background behind the title bar.',
+        'titlebar.blur': 'Title bar background blur',
+        'titlebar.blurHint': 'Blurs what is behind the title bar; usually needs opacity below 100% to be visible.',
+        'titlebar.menuTextColor': 'Application / Edit text color',
+        'titlebar.menuTextColorHint': 'Leave empty to follow the theme text color; the hover color uses this value too.',
+        'titlebar.windowButtonColor': 'Window button color',
+        'titlebar.windowButtonColorHint': 'Colors the native Minimize / Maximize / Close glyphs on Windows and the self-drawn controls on Linux. Leave empty to follow the theme.',
         'leftFeaturePages.plugins': 'Plugins page',
         'leftFeaturePages.automation': 'Automation page',
         'leftFeaturePages.more': 'More menu',
@@ -1674,6 +1698,11 @@ window.__ModuleLoader__.load({
       pluginsHeaderBg: '',
       pluginsHeaderBgOpacity: 20,
       pluginsHeaderBgBlur: 0,
+      titlebarBg: '',
+      titlebarBgOpacity: 100,
+      titlebarBgBlur: 0,
+      titlebarMenuTextColor: '',
+      titlebarButtonColor: '',
       pluginsRefreshLabel: '',
       pluginsAddLabel: '',
       pluginsToolbarTextColor: '',
@@ -1898,6 +1927,11 @@ window.__ModuleLoader__.load({
         pluginsHeaderBg: isHexColor(input.pluginsHeaderBg) ? input.pluginsHeaderBg : '',
         pluginsHeaderBgOpacity: clampNumber(input.pluginsHeaderBgOpacity, 0, 100, 20),
         pluginsHeaderBgBlur: clampNumber(input.pluginsHeaderBgBlur, 0, 24, 0),
+        titlebarBg: isHexColor(input.titlebarBg) ? input.titlebarBg : '',
+        titlebarBgOpacity: clampNumber(input.titlebarBgOpacity, 0, 100, 100),
+        titlebarBgBlur: clampNumber(input.titlebarBgBlur, 0, 24, 0),
+        titlebarMenuTextColor: isHexColor(input.titlebarMenuTextColor) ? input.titlebarMenuTextColor : '',
+        titlebarButtonColor: isHexColor(input.titlebarButtonColor) ? input.titlebarButtonColor : '',
         pluginsToolbarTextColor: isHexColor(input.pluginsToolbarTextColor) ? input.pluginsToolbarTextColor : '',
         automationControlsBg: isHexColor(input.automationControlsBg) ? input.automationControlsBg : '',
         automationControlsBgOpacity: clampNumber(input.automationControlsBgOpacity, 0, 100, 20),
@@ -6042,6 +6076,58 @@ ${selector} > * {
         : 'var(--dsw-alias-hovercard-bg)'
       const sessionHoverOpacity = clampNumber(settings.sessionHoverBgOpacity, 0, 100, 100)
       const sessionHoverBlur = clampNumber(settings.sessionHoverBgBlur, 0, 24, 0)
+      const titlebarBg = isHexColor(settings.titlebarBg) ? settings.titlebarBg : ''
+      const titlebarBgOpacity = clampNumber(settings.titlebarBgOpacity, 0, 100, 100)
+      const titlebarBgBlur = clampNumber(settings.titlebarBgBlur, 0, 24, 0)
+      const titlebarMenuTextColor = isHexColor(settings.titlebarMenuTextColor)
+        ? settings.titlebarMenuTextColor
+        : ''
+      const titlebarButtonColor = isHexColor(settings.titlebarButtonColor)
+        ? settings.titlebarButtonColor
+        : ''
+      const titlebarSurfaceCustom = Boolean(titlebarBg) || titlebarBgOpacity < 100 || titlebarBgBlur > 0
+      let titlebarCss = ''
+      if (titlebarSurfaceCustom) {
+        const frameClass = moduleClass('ui-layout/AppFrame', 'frame')
+        if (frameClass) {
+          const titlebarFill = titlebarBg || 'var(--dsw-specific-sidebar-fill)'
+          titlebarCss += `
+html[data-windows-titlebar] .${frameClass} {
+  background: transparent !important;
+}
+html[data-windows-titlebar] .${frameClass}::before {
+  background: color-mix(in srgb, ${titlebarFill} ${titlebarBgOpacity}%, transparent) !important;
+  ${titlebarBgBlur > 0 ? `-webkit-backdrop-filter: blur(${titlebarBgBlur}px) saturate(1.12) !important; backdrop-filter: blur(${titlebarBgBlur}px) saturate(1.12) !important;` : ''}
+}
+`
+        }
+        // On Windows the caption buttons live in a native overlay above the
+        // renderer strip. Make that overlay transparent so the same custom
+        // background, opacity and blur are visible behind the buttons too.
+        titlebarCss += `
+body > span[style*="--dsw-specific-sidebar-fill"][style*="visibility: hidden"] {
+  background-color: transparent !important;
+}
+`
+      }
+      if (titlebarButtonColor) {
+        titlebarCss += `
+body > span[style*="--dsw-specific-sidebar-fill"][style*="visibility: hidden"] {
+  color: ${titlebarButtonColor} !important;
+}
+body > [data-window-controls] {
+  --dsw-alias-label-primary: ${titlebarButtonColor} !important;
+}
+`
+      }
+      if (titlebarMenuTextColor) {
+        titlebarCss += `
+body > [data-windows-menu] {
+  --dsw-alias-label-primary: ${titlebarMenuTextColor} !important;
+  --dsw-alias-label-secondary: ${titlebarMenuTextColor} !important;
+}
+`
+      }
       css += `
 body [data-global-panel]:has([data-plugin-panel]),
 body [data-global-panel]:has([data-testid="task-manager-page"]) {
@@ -6059,10 +6145,11 @@ body [data-menu-material][class*="moreMenu"] {
   --dsw-menu-surface-fill: color-mix(in srgb, ${settings.moreMenuBg} ${moreMenuOpacity}%, transparent) !important;
   --dsw-menu-backdrop-filter: blur(${moreMenuBlur}px) saturate(150%) !important;
 }
-body [data-plugin-panel] [data-plugin-bar]::before {
+body [data-plugin-panel] [data-plugin-bar] {
   background: color-mix(in srgb, ${pluginsHeaderColor} ${pluginsHeaderOpacity}%, transparent) !important;
   ${pluginsHeaderBlur > 0 ? `-webkit-backdrop-filter: blur(${pluginsHeaderBlur}px) saturate(1.12); backdrop-filter: blur(${pluginsHeaderBlur}px) saturate(1.12);` : ''}
 }
+${titlebarCss}
 body [data-plugin-toolbar] button {
   font-family: var(--dsw-font-family, var(--dsh-font-family-text-default, inherit)) !important;
   ${settings.pluginsToolbarTextColor ? `color: ${settings.pluginsToolbarTextColor} !important;` : ''}
@@ -9609,6 +9696,60 @@ ${settings.sessionHoverMetaColor ? `body div:has(> [class*="_hoverContent"]):has
               label: t('leftFeaturePages.blur'),
               editHint: t('range.editHint'),
               onChange: (value) => setTopValue('moreMenuBgBlur', value),
+            })
+          )
+        ),
+        h(StudioCard, { title: t('titlebar.title'), card: 'titlebar' },
+          h('p', { className: 'dfy-studio-hint' }, t('titlebar.hint')),
+          h(FieldRow, { label: t('titlebar.background'), hint: t('titlebar.backgroundHint') },
+            h(ColorField, {
+              t,
+              label: t('titlebar.background'),
+              value: settings.titlebarBg,
+              previewColor: 'var(--dsw-specific-sidebar-fill)',
+              allowInherit: true,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('titlebarBg', value),
+            })
+          ),
+          h(FieldRow, { label: t('titlebar.opacity'), hint: t('titlebar.opacityHint') },
+            h(RangeControl, {
+              value: settings.titlebarBgOpacity,
+              min: 0, max: 100, step: 1, unit: '%',
+              label: t('titlebar.opacity'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('titlebarBgOpacity', value),
+            })
+          ),
+          h(FieldRow, { label: t('titlebar.blur'), hint: t('titlebar.blurHint') },
+            h(RangeControl, {
+              value: settings.titlebarBgBlur,
+              min: 0, max: 24, step: 1, unit: 'px',
+              label: t('titlebar.blur'),
+              editHint: t('range.editHint'),
+              onChange: (value) => setTopValue('titlebarBgBlur', value),
+            })
+          ),
+          h(FieldRow, { label: t('titlebar.menuTextColor'), hint: t('titlebar.menuTextColorHint') },
+            h(ColorField, {
+              t,
+              label: t('titlebar.menuTextColor'),
+              value: settings.titlebarMenuTextColor,
+              previewColor: 'var(--dsw-alias-label-primary)',
+              allowInherit: true,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('titlebarMenuTextColor', value),
+            })
+          ),
+          h(FieldRow, { label: t('titlebar.windowButtonColor'), hint: t('titlebar.windowButtonColorHint') },
+            h(ColorField, {
+              t,
+              label: t('titlebar.windowButtonColor'),
+              value: settings.titlebarButtonColor,
+              previewColor: 'var(--dsw-alias-label-primary)',
+              allowInherit: true,
+              palette: colorPalette,
+              onChange: (value) => setTopValue('titlebarButtonColor', value),
             })
           )
         ),
