@@ -1,6 +1,6 @@
 # 大肥鱼工坊 / Big Fish workshop
 
-[GitHub 仓库](https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself) · 独立的 DSH 主题插件，不再依赖 `@dsh-awesome/dsh-custom-themes`。当前主题预设拥有整套界面外观：主页壁纸、Logo、品牌名称与铭牌、基础配色、Custom CSS、花字字体、各面板背景、透明效果、角饰、文案与运行状态。设置里只保留本插件的「大肥鱼工坊」入口。
+[GitHub 仓库](https://github.com/Light-Plume-Dream/dsh-theme-credited-by-yourself) · 独立的 DSH 主题插件，不再依赖 `@dsh-awesome/dsh-custom-themes`。当前主题预设拥有整套界面外观：主页壁纸、Logo、品牌名称与铭牌、基础配色、Custom CSS、花字字体、各面板背景、透明效果、角饰、文案与运行状态。设置里只保留本插件的「大肥鱼工坊」入口。
 
 ## 内置主题
 
@@ -12,10 +12,10 @@
 
 ## 下载与安装
 
-1. 打开 [GitHub 仓库](https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself)，点击 **Code → Download ZIP**，或者克隆仓库：
+1. 打开 [GitHub 仓库](https://github.com/Light-Plume-Dream/dsh-theme-credited-by-yourself)，点击 **Code → Download ZIP**，或者克隆仓库：
 
    ```bash
-   git clone https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself.git
+   git clone https://github.com/Light-Plume-Dream/dsh-theme-credited-by-yourself.git
    ```
 
 2. 如果下载的是 ZIP，请先解压。确认目录中包含 `package.json`、`cordis.patch.yml` 和 `client.js`（即仓库根目录）。
@@ -168,8 +168,8 @@ Windows 与 Unix 的文本换行差异不会改变素材哈希：同步脚本会
 
 ## GitHub
 
-- 仓库：<https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself>
-- 问题反馈：<https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself/issues>
+- 仓库：<https://github.com/Light-Plume-Dream/dsh-theme-credited-by-yourself>
+- 问题反馈：<https://github.com/Light-Plume-Dream/dsh-theme-credited-by-yourself/issues>
 - 下载与安装步骤见上方「下载与安装」。
 
 仓库只包含插件代码、主题源文件、构建后的运行资产和文档；不包含本地 `state/` 运行快照、API key、Cookie 或浏览器会话数据。代码许可证尚未指定；第三方主题素材和字体分别遵循 `theme/CREDITS.md` 与其中附带的许可文件。公开分发或再使用主题图片前，请先确认各素材的授权范围。

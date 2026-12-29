@@ -19,7 +19,7 @@ that web research or the template can answer.
 
 ## Source layout
 
-- Plugin repository: https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself
+- Plugin repository: https://github.com/Light-Plume-Dream/dsh-theme-credited-by-yourself
 - Template package: `theme/ai-presets/_template/theme.json` and its `assets/` folder
 - Final package: `theme/ai-presets/<id>/theme.json` plus that package's `assets/`
 - Sync script: `node scripts/sync-theme.mjs`

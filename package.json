@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-dafeiyu-studio",
-  "version": "1.49.0",
+  "version": "1.49.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -46,10 +46,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself.git"
+    "url": "git+https://github.com/Light-Plume-Dream/dsh-theme-credited-by-yourself.git"
   },
-  "homepage": "https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself#readme",
+  "homepage": "https://github.com/Light-Plume-Dream/dsh-theme-credited-by-yourself#readme",
   "bugs": {
-    "url": "https://github.com/Light-Plume-Dream/dsh-theme-credited-by-youself/issues"
+    "url": "https://github.com/Light-Plume-Dream/dsh-theme-credited-by-yourself/issues"
   }
 }
