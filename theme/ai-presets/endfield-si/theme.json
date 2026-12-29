@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "id": "endfield-si",
   "name": "终末地·祀",
   "theme": {
@@ -422,7 +422,16 @@
     "sessionHoverBgBlur": 0,
     "sessionHoverTitleColor": "",
     "sessionHoverTextColor": "",
-    "sessionHoverMetaColor": ""
+    "sessionHoverMetaColor": "",
+    "titlebarBg": "",
+    "titlebarBgOpacity": 100,
+    "titlebarBgBlur": 0,
+    "titlebarMenuTextColor": "",
+    "titlebarButtonColor": "",
+    "deliverableCardBg": "",
+    "deliverableCardBgOpacity": 100,
+    "deliverableCardBgBlur": 0,
+    "deliverableCardTextColor": ""
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",

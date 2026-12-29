@@ -32,7 +32,7 @@ a lowercase kebab-case `id` and a unique display name. Copy the template, do not
 
 `theme.json` contains:
 
-- `version`: package revision number; increment it whenever the package changes so browsers refresh it (the template currently starts at `5`)
+- `version`: package revision number; increment it whenever the package changes so browsers refresh it (the template currently starts at `6`)
 - `name`: user-visible theme name
 - `theme.appearance`: appearance settings (variables, backdrop, brand, hero)
 - `theme.customCss`: the theme's Custom CSS layer
@@ -214,7 +214,14 @@ The same card now exposes the inner surfaces:
   the matching button icons;
 - `sessionHoverBg` / `sessionHoverBgOpacity` / `sessionHoverBgBlur` and
   `sessionHoverTitleColor` / `sessionHoverTextColor` / `sessionHoverMetaColor`
-  control the info card shown while hovering a conversation under a workspace.
+  control the info card shown while hovering a conversation under a workspace;
+- `titlebarBg` / `titlebarBgOpacity` / `titlebarBgBlur`,
+  `titlebarMenuTextColor`, and `titlebarButtonColor` control the desktop title
+  bar on Windows / Linux desktop builds (no effect in the browser Web UI);
+- `deliverableCardBg` / `deliverableCardBgOpacity` / `deliverableCardBgBlur`
+  and `deliverableCardTextColor` style the delivered-file cards; the optional
+  `deliverableCardFont` asset sets their font. The Web UI remains the reference
+  for the rest of the settings.
 
 These defaults are neutral: leave colors empty and labels empty unless the theme
 needs a specific treatment. The current Big Fish preset uses 9% for

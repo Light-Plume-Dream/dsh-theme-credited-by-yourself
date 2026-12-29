@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "activeThemeKey": "大肥鱼·深海工坊",
   "themes": {
     "原版黑色": {
@@ -706,7 +706,16 @@
       "sessionHoverBgBlur": 0,
       "sessionHoverTitleColor": "",
       "sessionHoverTextColor": "",
-      "sessionHoverMetaColor": ""
+      "sessionHoverMetaColor": "",
+      "titlebarBg": "",
+      "titlebarBgOpacity": 100,
+      "titlebarBgBlur": 0,
+      "titlebarMenuTextColor": "",
+      "titlebarButtonColor": "",
+      "deliverableCardBg": "",
+      "deliverableCardBgOpacity": 100,
+      "deliverableCardBgBlur": 0,
+      "deliverableCardTextColor": ""
     },
     "原版黑色": {
       "labels": {
@@ -906,7 +915,16 @@
       "sessionHoverBgBlur": 0,
       "sessionHoverTitleColor": "",
       "sessionHoverTextColor": "",
-      "sessionHoverMetaColor": ""
+      "sessionHoverMetaColor": "",
+      "titlebarBg": "",
+      "titlebarBgOpacity": 100,
+      "titlebarBgBlur": 0,
+      "titlebarMenuTextColor": "",
+      "titlebarButtonColor": "",
+      "deliverableCardBg": "",
+      "deliverableCardBgOpacity": 100,
+      "deliverableCardBgBlur": 0,
+      "deliverableCardTextColor": ""
     },
     "暖纸": {
       "labels": {
@@ -1106,7 +1124,16 @@
       "sessionHoverBgBlur": 0,
       "sessionHoverTitleColor": "",
       "sessionHoverTextColor": "",
-      "sessionHoverMetaColor": ""
+      "sessionHoverMetaColor": "",
+      "titlebarBg": "",
+      "titlebarBgOpacity": 100,
+      "titlebarBgBlur": 0,
+      "titlebarMenuTextColor": "",
+      "titlebarButtonColor": "",
+      "deliverableCardBg": "",
+      "deliverableCardBgOpacity": 100,
+      "deliverableCardBgBlur": 0,
+      "deliverableCardTextColor": ""
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "name": "新主题（请修改名称）",
   "theme": {
     "appearance": {
@@ -418,7 +418,16 @@
     "sessionHoverBgBlur": 0,
     "sessionHoverTitleColor": "",
     "sessionHoverTextColor": "",
-    "sessionHoverMetaColor": ""
+    "sessionHoverMetaColor": "",
+    "titlebarBg": "",
+    "titlebarBgOpacity": 100,
+    "titlebarBgBlur": 0,
+    "titlebarMenuTextColor": "",
+    "titlebarButtonColor": "",
+    "deliverableCardBg": "",
+    "deliverableCardBgOpacity": 100,
+    "deliverableCardBgBlur": 0,
+    "deliverableCardTextColor": ""
   },
   "assets": {
     "themeBackdrop": "assets/theme-backdrop.webp",

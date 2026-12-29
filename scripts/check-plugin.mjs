@@ -35,6 +35,8 @@ await check('package manifest and DSH version requirement', async () => {
   assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-locale'))
   assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-settings-general'))
   assert.ok(typeof pkg.engines?.dsh === 'string' && pkg.engines.dsh.length > 0)
+  assert.match(pkg.engines.dsh, /0\.3\.0-rc\.4/u)
+  assert.match(pkg.engines.dsh, /0\.4\.0-rc\.1/u)
 })
 
 await check('runtime entry points and display resources exist', async () => {
@@ -140,6 +142,20 @@ await check('current Big Fish preset, official dynamic icons and inline dynamic 
     assert.equal(assetBytes.subarray(8, 12).toString(), 'WEBP')
     assert.ok(assetBytes.includes(Buffer.from('ANIM')) && assetBytes.includes(Buffer.from('ANMF')), `${sourceName} must contain animation frames`)
   }
+})
+
+await check('new titlebar and delivered-file defaults exist in every built-in preset', async () => {
+  const pack = readEmbeddedJson('BUILTIN_THEME_PACK', '\n    const BUILTIN_THEME_CSS')
+  const keys = [
+    'titlebarBg', 'titlebarBgOpacity', 'titlebarBgBlur',
+    'titlebarMenuTextColor', 'titlebarButtonColor',
+    'deliverableCardBg', 'deliverableCardBgOpacity', 'deliverableCardBgBlur',
+    'deliverableCardTextColor',
+  ]
+  for (const [name, preset] of Object.entries(pack.workshopPresets)) {
+    for (const key of keys) assert.ok(Object.hasOwn(preset, key), `${name} is missing ${key}`)
+  }
+  assert.equal(pack.version, 8)
 })
 
 await check('embedded AI theme packages match theme/ai-presets directories', async () => {

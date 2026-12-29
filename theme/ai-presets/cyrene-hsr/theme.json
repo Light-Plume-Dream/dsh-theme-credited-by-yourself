@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "id": "cyrene-hsr",
   "name": "星穹铁道·昔涟",
   "theme": {
@@ -422,7 +422,16 @@
     "sessionHoverBgBlur": 0,
     "sessionHoverTitleColor": "",
     "sessionHoverTextColor": "",
-    "sessionHoverMetaColor": ""
+    "sessionHoverMetaColor": "",
+    "titlebarBg": "",
+    "titlebarBgOpacity": 100,
+    "titlebarBgBlur": 0,
+    "titlebarMenuTextColor": "",
+    "titlebarButtonColor": "",
+    "deliverableCardBg": "",
+    "deliverableCardBgOpacity": 100,
+    "deliverableCardBgBlur": 0,
+    "deliverableCardTextColor": ""
   },
   "assets": {
     "themeBackdrop": "assets/themeBackdrop.webp",
